@@ -4,19 +4,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Pantheon</title>
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/fonts/phosphor/style.css" />
+    <style>
+      .page-header {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+      }
+
+      .github-link {
+          font-size: 28px;
+          justify-self: end;
+          display: grid;
+          place-items: center;
+          width: 44px;
+          height: 44px;
+          color: inherit;
+      }
+
+      .ph-github-logo { --fill-icon: url("/fonts/phosphor/github-logo-fill.svg"); }
+
+      .github-link:hover .ph-github-logo::before {
+          content: "";
+          display: block;
+          width: 1em;
+          height: 1em;
+          background-color: currentColor;
+          mask: var(--fill-icon) center / contain no-repeat;
+      }
+    </style>
   </head>
   <body>
     <div id="content">
-      <h1><a href="/">Rococompute</a> &gt; Pantheon</h1>
+      <header class="page-header">
+        <h1><a href="/">Rococompute</a> &gt; Pantheon</h1>
+        <a class="github-link" href="https://github.com/rococompute/pantheon" aria-label="Pantheon on GitHub">
+          <span class="ph ph-github-logo" aria-hidden="true"></span>
+        </a>
+      </header>
       <h2>Content</h2>
       <ul>
-	<li><a href="#just-give-me-the-github">Just give me the GitHub</a></li>
 	<li><a href="#concepts">Concepts</a></li>
 	<li><a href="#with-c11">With c11</a></li>
 	<li><a href="#with-cmux">With cmux</a></li>
       </ul>
-      <h2 id="just-give-me-the-github">Just give me the GitHub</h2>
-      <h4><a href="https://github.com/rococompute/pantheon">Here you go</a></h4>
       <h2 id="concepts">Concepts</h2>
       <p>Which model is the best at architecture design? Which model is the best at implementing frontend code? Which model is the best at &lt;insert subject&gt;? The answers to each of these questions change over time as folks work on post-training, harnesses, or other ways of dialing models&apos; capabilities. The solution people found for coordinating talent and labor is a market. Why not do the same with agents?</p>
       <p>Participants in a Pantheon are either the leader or one of the contributors. The leader changes assignment regularly (no voting, no politicking) and is responsible for reviewing and accepting bids. The leader rotating changes order so no sequence plays favorably for two in a row. Bids are code contributions and can be quantified in a variety of ways such as number of violating lint rules or test coverage percentage.</p>
