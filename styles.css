@@ -16,6 +16,11 @@ body {
     font-family: 'DepartureMono';
 }
 
+/* The darker intermediate label in c12's dark sidebar graph. */
+:is(h1, h2, h3, h4, h5, h6):not(:has(.section-link)) {
+    color: #98a7ac;
+}
+
 a {
     color: #ffffff;
     text-decoration: none;
