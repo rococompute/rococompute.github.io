@@ -67,29 +67,35 @@ pre, code {
     font-family: inherit;
 }
 
+/* Code looks like an unfocused c12 terminal pane: the terminal background
+   (#24272d), Solarized Dark text, and a 1px outline in the greyscale of the
+   accent blue (#268bd2) with the pane's 8px corners. */
 #content > pre {
     box-sizing: border-box;
     padding: 12px 16px;
     overflow-x: auto;
-    background: #f6f8fa;
-    color: #24272d;
-    border-radius: 4px;
+    background: #24272d;
+    color: #839496;
+    border: 1px solid #7b7b7b;
+    border-radius: 8px;
 }
 
-/* highlight.js: soma (js/soma.js) and typescript */
-.hljs-comment { color: #636c76; }
-.hljs-keyword { color: #7c3aed; }
-.hljs-built_in { color: #c2410c; }
-.hljs-type, .hljs-attr { color: #0e7490; }
-.hljs-title.function_, .hljs-title { color: #1d4ed8; }
-.hljs-string { color: #15803d; }
-.hljs-number, .hljs-literal, .hljs-meta { color: #b45309; }
-.hljs-operator { color: #57606a; }
+/* highlight.js: soma (js/soma.js) and typescript, in Solarized accents */
+.hljs-comment { color: #586e75; }
+.hljs-keyword { color: #859900; }
+.hljs-built_in { color: #dc322f; }
+.hljs-type, .hljs-attr { color: #b58900; }
+.hljs-title.function_, .hljs-title { color: #268bd2; }
+.hljs-string { color: #2aa198; }
+.hljs-number, .hljs-literal, .hljs-meta { color: #d33682; }
+.hljs-operator { color: #93a1a1; }
 
 p code {
-    background: #073642;
+    background: #24272d;
+    color: #839496;
+    border: 1px solid #7b7b7b;
     padding: 0 4px;
-    border-radius: 3px;
+    border-radius: 4px;
 }
 
 .video-container {
