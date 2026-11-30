@@ -40,6 +40,14 @@ a:hover {
     list-style-position: inside;
 }
 
+#content > ul.contents {
+    list-style-type: "\e12a  ";
+}
+
+#content > ul.contents > li::marker {
+    font-family: "Phosphor";
+}
+
 pre, code {
     font-family: inherit;
 }
