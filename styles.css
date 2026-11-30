@@ -40,6 +40,15 @@ a:hover {
     list-style-position: inside;
 }
 
+.section-link {
+    color: inherit;
+}
+
+.section-link[data-copied]::after {
+    content: " (link copied)";
+    font-size: 0.6em;
+}
+
 #content > ul.contents {
     list-style-type: "\e12a  ";
 }
