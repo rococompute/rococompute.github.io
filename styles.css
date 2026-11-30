@@ -92,10 +92,12 @@ h1 .ph-caret-right {
     opacity: 1;
 }
 
+/* Raised off the baseline so its capitals centre on the heading's. */
 .section-link[data-copied]::after {
     content: "Link copied";
     margin-inline-start: 0.6em;
     font-size: 0.6em;
+    vertical-align: 0.24em;
 }
 
 @media (prefers-reduced-motion: reduce) {
