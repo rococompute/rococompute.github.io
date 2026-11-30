@@ -49,9 +49,61 @@ h1 .ph-caret-right {
     color: inherit;
 }
 
+.section-link:hover {
+    text-decoration: none;
+}
+
+/* The copy icon after a section heading: shown on hover or focus, and
+   cross-faded to its filled variant while "Link copied" shows. */
+.section-copy {
+    position: relative;
+    display: inline-block;
+    margin-inline-start: 0.3em;
+    font-size: 0.8em;
+    opacity: 0;
+    transition: opacity 120ms ease;
+}
+
+.section-link:hover .section-copy,
+.section-link:focus-visible .section-copy,
+.section-link[data-copied] .section-copy {
+    opacity: 1;
+}
+
+.section-copy::before {
+    transition: opacity 200ms ease;
+}
+
+.section-copy::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    mask: url("/fonts/phosphor/copy-fill.svg") center / contain no-repeat;
+    opacity: 0;
+    transition: opacity 200ms ease;
+}
+
+.section-link[data-copied] .section-copy::before {
+    opacity: 0;
+}
+
+.section-link[data-copied] .section-copy::after {
+    opacity: 1;
+}
+
 .section-link[data-copied]::after {
-    content: " (link copied)";
+    content: "Link copied";
+    margin-inline-start: 0.6em;
     font-size: 0.6em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section-copy,
+    .section-copy::before,
+    .section-copy::after {
+        transition: none;
+    }
 }
 
 #content > ul.contents {

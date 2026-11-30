@@ -1,5 +1,15 @@
-// Clicking a section heading copies a link to that section.
-// Without clipboard access the click falls through to a normal #anchor jump.
+// Section headings copy a link to their section when clicked. Hovering shows
+// a copy icon after the heading; a successful copy fills the icon and shows
+// "Link copied" for a moment. Without clipboard access the click falls
+// through to a normal #anchor jump.
+document.querySelectorAll('a.section-link').forEach(function (link) {
+  var icon = document.createElement('span');
+  icon.className = 'ph ph-copy section-copy';
+  icon.setAttribute('aria-hidden', 'true');
+  link.append(icon);
+  link.title = 'Copy link to this section';
+});
+
 document.addEventListener('click', function (event) {
   var link = event.target.closest('a.section-link');
   if (!link || !navigator.clipboard) return;
