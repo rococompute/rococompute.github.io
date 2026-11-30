@@ -108,13 +108,23 @@ h1 .ph-caret-right {
     }
 }
 
+/* Contents entries: a caret-double-right icon centred on the entry's text.
+   ::marker ignores vertical-align, so the icon is drawn with ::before. */
 #content > ul.contents {
-    list-style-type: "\e12a  ";
+    list-style: none;
 }
 
-#content > ul.contents > li::marker {
+/* Keep the row spacing the 20px marker gave. */
+#content > ul.contents > li {
+    line-height: 23px;
+}
+
+#content > ul.contents > li::before {
+    content: "\e12a";
     font-family: "Phosphor";
     font-size: 20px;
+    margin-inline-end: 0.5em;
+    vertical-align: -0.15em;
 }
 
 pre, code {
