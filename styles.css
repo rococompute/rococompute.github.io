@@ -40,6 +40,11 @@ a:hover {
     list-style-position: inside;
 }
 
+/* Breadcrumb separator: centre the caret on the capital letters. */
+h1 .ph-caret-right {
+    vertical-align: -0.07em;
+}
+
 .section-link {
     color: inherit;
 }
