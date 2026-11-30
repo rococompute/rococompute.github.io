@@ -4,10 +4,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Kykeon</title>
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/fonts/phosphor/style.css" />
+    <style>
+      .page-header {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+      }
+
+      .github-link {
+          font-size: 28px;
+          justify-self: end;
+          display: grid;
+          place-items: center;
+          width: 44px;
+          height: 44px;
+          color: inherit;
+      }
+
+      .ph-github-logo { --fill-icon: url("/fonts/phosphor/github-logo-fill.svg"); }
+
+      .github-link:hover .ph-github-logo::before {
+          content: "";
+          display: block;
+          width: 1em;
+          height: 1em;
+          background-color: currentColor;
+          mask: var(--fill-icon) center / contain no-repeat;
+      }
+    </style>
   </head>
   <body>
     <div id="content">
-      <h1><a href="/">Rococompute</a> &gt; Kykeon</h1>
+      <header class="page-header">
+        <h1><a href="/">Rococompute</a> &gt; Kykeon</h1>
+        <a class="github-link" href="https://github.com/rococompute/kykeon" aria-label="Kykeon on GitHub">
+          <span class="ph ph-github-logo" aria-hidden="true"></span>
+        </a>
+      </header>
       <h2 id="what-is-kykeon">What is kykeon?</h2>
       <p>Kykeon is a project for <a href="#formally-verified">formally verified</a> <a href="#coding-agents">coding agent</a> <a href="#unikernels">unikernels</a></p>
       <h2 id="formally-verified">Formally verified?</h2>

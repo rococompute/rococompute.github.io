@@ -8,20 +8,51 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/typescript.min.js" integrity="sha384-ORwtVEfrCZ0gzGacgmfv1wOtxcPIaVfHKwq8dKQjObRwx3qpKjsSg1ldTu1PEgXd" crossorigin="anonymous" defer></script>
     <script src="/js/soma.js" defer></script>
     <script>document.addEventListener('DOMContentLoaded', function () { if (window.hljs) hljs.highlightAll(); });</script>
+    <link rel="stylesheet" href="/fonts/phosphor/style.css" />
+    <style>
+      .page-header {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+      }
+
+      .github-link {
+          font-size: 28px;
+          justify-self: end;
+          display: grid;
+          place-items: center;
+          width: 44px;
+          height: 44px;
+          color: inherit;
+      }
+
+      .ph-github-logo { --fill-icon: url("/fonts/phosphor/github-logo-fill.svg"); }
+
+      .github-link:hover .ph-github-logo::before {
+          content: "";
+          display: block;
+          width: 1em;
+          height: 1em;
+          background-color: currentColor;
+          mask: var(--fill-icon) center / contain no-repeat;
+      }
+    </style>
   </head>
   <body>
     <div id="content">
-      <h1><a href="/">Rococompute</a> &gt; Soma</h1>
+      <header class="page-header">
+        <h1><a href="/">Rococompute</a> &gt; Soma</h1>
+        <a class="github-link" href="https://github.com/rococompute/soma" aria-label="Soma on GitHub">
+          <span class="ph ph-github-logo" aria-hidden="true"></span>
+        </a>
+      </header>
       <h2>Content</h2>
       <ul>
-	<li><a href="#just-give-me-the-github">Just give me the GitHub</a></li>
 	<li><a href="#context">Context</a></li>
 	<li><a href="#language">Language</a></li>
 	<li><a href="#extensions">Extensions</a></li>
 	<li><a href="#expectations">Expectations</a></li>
       </ul>
-      <h2 id="just-give-me-the-github">Just give me the GitHub</h2>
-      <h4><a href="https://github.com/rococompute/soma">Here you go</a></h4>
       <h2 id="context">Context</h2>
       <p>Dynamically typed languages, where you don't tell the computer whether a variable is a number or a string, are good for expressiveness and readability. However, being sure of certain behaviors requires tools like static analysis in your application code or representing abstracted states with formal verification. Eventually, the repo looks less like the codification of business logic and more like a salad of microservices, which defeats the original benefit of an expressive language.</p>
       <p>On the other end of the typing spectrum, are dependently typed languages such as <a href="https://lean-lang.org/">Lean</a>, <a href="https://rocq-prover.org/">Rocq</a>, <a href="https://github.com/agda/agda">Agda</a>, <a href="https://idris-lang.org/">Idris</a>, <a href="https://fstar-lang.org/">F*</a>, <a href="https://github.com/bendlang/bend/blob/main/paper/BendTT.pdf">Bend</a>. While historically used for proving theorems in math, there's an important difference to the developer experience in statically typed languages. In Rust or Haskell, once whatever you wrote compiles, the program usually accomplishes what was intended. In dependently typed languages, once it compiles, the program implies a truthiness about the program that was written (hence why some have used swarms to get passing Lean proofs, it suggests a truth about the world if it didn&apos;t <a href="https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/">exploit a bug in the kernel</a>).</p>
