@@ -4,19 +4,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>solo5-mac</title>
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/fonts/phosphor/style.css" />
+    <style>
+      .page-header {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+      }
+
+      .github-link {
+          font-size: 28px;
+          justify-self: end;
+          display: grid;
+          place-items: center;
+          width: 44px;
+          height: 44px;
+          color: inherit;
+      }
+
+      .ph-github-logo { --fill-icon: url("/fonts/phosphor/github-logo-fill.svg"); }
+
+      .github-link:hover .ph-github-logo::before {
+          content: "";
+          display: block;
+          width: 1em;
+          height: 1em;
+          background-color: currentColor;
+          mask: var(--fill-icon) center / contain no-repeat;
+      }
+    </style>
   </head>
   <body>
     <div id="content">
-      <h1><a href="/">Rococompute</a> &gt; solo5-mac</h1>
+      <header class="page-header">
+        <h1><a href="/">Rococompute</a> &gt; solo5-mac</h1>
+        <a class="github-link" href="https://github.com/orgs/rococompute/repositories?q=mirage+OR+solo5" aria-label="solo5-mac repositories on GitHub">
+          <span class="ph ph-github-logo" aria-hidden="true"></span>
+        </a>
+      </header>
       <h2>Content</h2>
       <ul>
-	<li><a href="#just-give-me-the-github">Just give me the GitHub</a></li>
 	<li><a href="#tldr">TLDR</a></li>
 	<li><a href="#unikernels">Unikernels</a></li>
 	<li><a href="#verified-security">Verified security</a></li>
       </ul>
-      <h2 id="just-give-me-the-github">Just give me the GitHub</h2>
-      <h4><a href="https://github.com/rococompute/https://github.com/orgs/rococompute/repositories?q=mirage+OR+solo5">Here you go</a></h4>
       <h2 id="tldr">TLDR</h2>
       <p>In order to leverage <a href="https://mirage.io/">MirageOS</a> unikernels, some changes were needed to <a href="https://github.com/Solo5/solo5">solo5</a> (a secure environment for running unikernels) to work on an ARM-based Macbook. The rest of this page explains what and why unikernels as well as how it ties into the <a href="/">rococompute</a> stack.</p>
       <h2 id="unikernels">Unikernels</h2>
