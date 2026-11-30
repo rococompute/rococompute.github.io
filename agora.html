@@ -5,6 +5,7 @@
     <title>agora</title>
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/fonts/phosphor/style.css" />
+    <script src="/js/section-links.js" defer></script>
     <style>
       .page-header {
           display: grid;
@@ -42,8 +43,14 @@
           <span class="ph ph-github-logo" aria-hidden="true"></span>
         </a>
       </header>
-      <h2 id="demo">Demo</h2>
-      <p>Below is a screen recording of <a href="">c12</a> (a fork of <a href="">c11</a>) with Agora.</p>
+      <ul class="contents">
+	<li><a href="#demo">Demo</a></li>
+	<li><a href="#c12">c12</a></li>
+      </ul>
+      <h2 id="demo"><a class="section-link" href="#demo">Demo</a></h2>
+      <p>Below is a screen recording of <a href="#c12">c12</a> with Agora.</p>
       <p>Coming soon!</p>
+      <h2 id="c12"><a class="section-link" href="#c12">c12</a></h2>
+      <p>c12 is a fork of <a href="https://github.com/Stage-11-Agentics/c11">c11</a> that includes simpler styling as well as a graph view for the sidebar.</p>
   </body>
 </html>
