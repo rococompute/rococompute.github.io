@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>kykeon</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      h2, h3, h4 {
+	  align-self: flex-start;
+	  margin-left: calc(max(50vw - 425px, 0px));
+      }
+
+      ul {
+	  align-self: flex-start;
+	  margin-left: calc(max(50vw - 400px, 0px));
+      }
+    </style>
+  </head>
+  <body>
+    <div id="content">
+      <h1><a href="/">rococompute</a> &gt; kykeon</h1>
+      <h2>content</h2>
+      <ul>
+	<li><a href="#what-is-kykeon">what is kykeon?</a></li>
+	<li><a href="#formally-verified">formally verified?</a></li>
+	<li><a href="#coding-agents">coding agents?</a></li>
+	<li><a href="#unikernels">unikernels?</a></li>
+      </ul>
+      <h2 id="what-is-kykeon">what is kykeon?</h2>
+      <p>kykeon is a project containing formally verified coding agent unikernels</p>
+      <h2 id="formally-verified">formally verified?</h2>
+      <p>kykeon is written in <a href="/soma.html">soma</a>, a fork of Rocq which inherits its theorem proving capabilities</p>
+      <h2 id="coding-agents">coding agents?</h2>
+      <p>Everyone can and is developing their own harnesses or custom agents. Rather than jump into creating <a href="https://xkcd.com/927/">yet another harness</a>, kykeon stands on the shoulders of giants by leveraging existing common coding agent CLIs such as Claude Code or Codex. Assuming frontier labs are among the largest consumers of their own tokens, these CLIs will continue to improve over time.</p>
+      <h2 id="unikernels">unikernels?</h2>
+      <p>A reason for forking Rocq instead of Lean is that Rocq's defined in OCaml, making it possible to integrate natively libraries such as <a href="/solo5-mac.html">MirageOS and Solo5</a>.</p>
+  </body>
+</html>
