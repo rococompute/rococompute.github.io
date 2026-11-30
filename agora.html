@@ -5,14 +5,45 @@
     <title>agora</title>
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/fonts/phosphor/style.css" />
+    <style>
+      .page-header {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+      }
+
+      .github-link {
+          font-size: 28px;
+          justify-self: end;
+          display: grid;
+          place-items: center;
+          width: 44px;
+          height: 44px;
+          color: inherit;
+      }
+
+      .ph-github-logo { --fill-icon: url("/fonts/phosphor/github-logo-fill.svg"); }
+
+      .github-link:hover .ph-github-logo::before {
+          content: "";
+          display: block;
+          width: 1em;
+          height: 1em;
+          background-color: currentColor;
+          mask: var(--fill-icon) center / contain no-repeat;
+      }
+    </style>
   </head>
   <body>
     <div id="content">
-      <h1><a href="/">Rococompute</a> <span class="ph ph-caret-right" aria-hidden="true"></span> Agora</h1>
+      <header class="page-header">
+        <h1><a href="/">Rococompute</a> <span class="ph ph-caret-right" aria-hidden="true"></span> Agora</h1>
+        <a class="github-link" href="https://github.com/rococompute/agora" aria-label="Agora on GitHub">
+          <span class="ph ph-github-logo" aria-hidden="true"></span>
+        </a>
+      </header>
       <h2 id="demo">Demo</h2>
       <p>Below is a screen recording of <a href="">c12</a> (a fork of <a href="">c11</a>) with Agora.</p>
       <p>Coming soon!</p>
-      <h2 id="source">Source</h2>
-      <p>You can view the source <a href="https://github.com/rococompute/agora">here</a>.</p>
   </body>
 </html>
