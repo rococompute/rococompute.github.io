@@ -2,7 +2,7 @@
 <html>
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>soma</title>
+    <title>Soma</title>
     <link rel="stylesheet" href="/styles.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/typescript.min.js" integrity="sha384-ORwtVEfrCZ0gzGacgmfv1wOtxcPIaVfHKwq8dKQjObRwx3qpKjsSg1ldTu1PEgXd" crossorigin="anonymous" defer></script>
@@ -11,22 +11,22 @@
   </head>
   <body>
     <div id="content">
-      <h1><a href="/">rococompute</a> &gt; soma</h1>
-      <h2>content</h2>
+      <h1><a href="/">Rococompute</a> &gt; Soma</h1>
+      <h2>Content</h2>
       <ul>
 	<li><a href="#just-give-me-the-github">Just give me the GitHub</a></li>
-	<li><a href="#context">context</a></li>
-	<li><a href="#language">language</a></li>
-	<li><a href="#extensions">extensions</a></li>
-	<li><a href="#expectations">expectations</a></li>
+	<li><a href="#context">Context</a></li>
+	<li><a href="#language">Language</a></li>
+	<li><a href="#extensions">Extensions</a></li>
+	<li><a href="#expectations">Expectations</a></li>
       </ul>
       <h2 id="just-give-me-the-github">Just give me the GitHub</h2>
       <h4><a href="https://github.com/rococompute/soma">Here you go</a></h4>
-      <h2 id="context">context</h2>
+      <h2 id="context">Context</h2>
       <p>Dynamically typed languages, where you don't tell the computer whether a variable is a number or a string, are good for expressiveness and readability. However, being sure of certain behaviors requires tools like static analysis in your application code or representing abstracted states with formal verification. Eventually, the repo looks less like the codification of business logic and more like a salad of microservices, which defeats the original benefit of an expressive language.</p>
       <p>On the other end of the typing spectrum, are dependently typed languages such as <a href="https://lean-lang.org/">Lean</a>, <a href="https://rocq-prover.org/">Rocq</a>, <a href="https://github.com/agda/agda">Agda</a>, <a href="https://idris-lang.org/">Idris</a>, <a href="https://fstar-lang.org/">F*</a>, <a href="https://github.com/bendlang/bend/blob/main/paper/BendTT.pdf">Bend</a>. While historically used for proving theorems in math, there's an important difference to the developer experience in statically typed languages. In Rust or Haskell, once whatever you wrote compiles, the program usually accomplishes what was intended. In dependently typed languages, once it compiles, the program implies a truthiness about the program that was written (hence why some have used swarms to get passing Lean proofs, it suggests a truth about the world if it didn&apos;t <a href="https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/">exploit a bug in the kernel</a>).</p>
       <p>Where dependently typed languages have failed to enter mainstream programming can be reduced to two reasons. Firstly, the verbosity and concepts made for a steep learning curve (especially if you weren&apos;t from a formal math background); this is resolved by LLMs and coding agents. Second, there aren't many bridges between dependently typed languages and general purpose programming. At best, you were either verifying a different program (introducing "yet another language") or you were extracting into a different language to then be plugged into the code that&apos;s actually doing stuff.</p>
-      <h2 id="language">language</h2>
+      <h2 id="language">Language</h2>
       <p>Let's start by noticing a feature from TypeScript where, by being a <a href="https://education.launchcode.org/intro-to-web-dev-curriculum/modern-js/reading/supersets/index.html">superset</a> of JavaScript, vanilla JavaScript is valid TypeScript:</p>
       <pre><code class="language-typescript">// valid TypeScript
 const square = x =&gt; x * x;
@@ -50,7 +50,7 @@ typed_square (-3)%Z.   (* rejected at compile-time *)</code></pre>
 gradual_square 2048.   (* 4194304%N *)
 gradual_square 123.    (* rejected at compile-time *)</code></pre>
       <p>As you can see, we were able to incrementally specify what the program was doing from squaring an arbitrary value to squaring a number that&apos;s <i>even</i>; this is what's meant by "gradual dependent types".</p>
-      <h2 id="extensions">extensions</h2>
+      <h2 id="extensions">Extensions</h2>
       <p>The last example showing the <code>gradual_square</code> function is accomplishable after defining an extension for the <code>Even</code> class which can look like:</p>
       <pre><code>Class Even (x : N) := even_proof : N.even x = true.
 #[export] Hint Extern 1 (Even _) =&gt; exact eq_refl : typeclass_instances.</code></pre>
@@ -330,7 +330,7 @@ Soma definition or term:
   let ts := tokens (chars text) 0 0 0 nil in
   forms (Succ (List.length ts)) (Succ (Succ (2 * List.length ts))) ts.</code></pre>
       </details>
-      <h2 id="expectations">expectations</h2>
+      <h2 id="expectations">Expectations</h2>
       <p>When writing programs, there are some properties you care about and some that you don&apos;t mind being modified (you may have an external API with an exact schema but you don&apos;t care if data is stored locally in DuckDB or Mongo).</p>
       <p>Taken from an <a href="https://github.com/rococompute/soma/blob/gradual/examples/example_projects/sexp_html/pages/pages.exp">example web application</a>, we have the expectation clicking on the counter always monotonously increases.</p>
       <pre><code class="language-soma">(** So the state of any app of pages/ is strictly increasing: there is no
