@@ -93,7 +93,11 @@ topographic map with Three.js, only once 3D is chosen).
   that long after the pointer leaves the marker, and while the pointer is
   on the card (the page uses 1 s); with the pointer on a card, its marker
   shows as pinned (marker, card and link), so the card highlights and a
-  click follows its link without the marker clicked first. A marker out of
+  click follows its link without the marker clicked first. A marker grows
+  into its pinned look (and back) over 250 ms, the two footprints
+  cross-fading, rather than at once; the card takes the pointer only once
+  it has settled where it belongs (80 ms), and reads its own
+  pointerenter/pointerleave. A marker out of
   sight (behind the camera, off the stage, or behind the terrain, found
   by marching the sight line over the heightfield) takes no hover or
   click. Its `markerTone` draws every marker in

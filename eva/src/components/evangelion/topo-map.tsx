@@ -2367,6 +2367,20 @@ export function EvaTopoMap({
     if (!displayedMarkerId) setCardHovered(false);
   }, [displayedMarkerId]);
   const focusedMarkerId = cardHovered && displayedMarkerId ? displayedMarkerId : pinnedMarkerId;
+  // The card's own pointerenter/pointerleave, not React's: React derives
+  // them from pointerover/out on the card's contents, and misses the leave
+  // when those contents are replaced under the pointer.
+  const cardPointer = useRef({ enter: () => {}, leave: () => {} });
+  cardPointer.current = {
+    enter: () => {
+      setCardHovered(true);
+      if (tooltip === "hover" && tooltipLinger > 0 && hoveredMarkerId) holdHover();
+    },
+    leave: () => {
+      setCardHovered(false);
+      if (tooltip === "hover" && tooltipLinger > 0 && hoveredMarkerId) leaveMarker(hoveredMarkerId);
+    },
+  };
 
   const selectMarker = useCallback(
     (id: string | null) => {
@@ -2705,6 +2719,18 @@ export function EvaTopoMap({
   const markerBtnRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const zoneLabelRefs = useRef<Map<string, HTMLSpanElement>>(new Map());
   const calloutRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = calloutRef.current;
+    if (!el) return;
+    const enter = () => cardPointer.current.enter();
+    const leave = () => cardPointer.current.leave();
+    el.addEventListener("pointerenter", enter);
+    el.addEventListener("pointerleave", leave);
+    return () => {
+      el.removeEventListener("pointerenter", enter);
+      el.removeEventListener("pointerleave", leave);
+    };
+  }, []);
   const leaderPathRef = useRef<SVGPathElement>(null);
 
   const initialPitchRad = Math.max(
@@ -3212,6 +3238,50 @@ export function EvaTopoMap({
     scene.add(gaugeGroup);
     let overlayDisposables: (THREE.BufferGeometry | THREE.Material)[] = [];
     const rotatingMarkers: { mesh: THREE.Object3D; terrainY: number; altOff: number; wx: number; wz: number; angle: number }[] = [];
+    // rococompute.github.io: a marker grows into its pinned look (and back)
+    // over LOCK_MS rather than at once. Each marker's progress (0 plain, 1
+    // pinned) outlives overlay rebuilds, so a rebuild picks up where it was.
+    const LOCK_MS = 250;
+    const lockAmount = new Map<string, number>();
+    const lockParts: {
+      id: string;
+      target: number;
+      holder: THREE.Object3D;
+      coreMat: THREE.MeshBasicMaterial;
+      dropMat: THREE.LineDashedMaterial | null;
+      small: THREE.Object3D;
+      smallMat: THREE.LineBasicMaterial;
+      big: THREE.Object3D;
+      bigMat: THREE.LineBasicMaterial;
+    }[] = [];
+    const PIN_SCALE = 0.11 / 0.28; // the pin's octahedron, as a share of the pinned one
+    const applyLock = (p: (typeof lockParts)[number], amount: number) => {
+      const e = amount * amount * (3 - 2 * amount);
+      p.holder.scale.setScalar(PIN_SCALE + (1 - PIN_SCALE) * e);
+      p.coreMat.opacity = 0.16 + 0.08 * e;
+      if (p.dropMat) p.dropMat.opacity = 0.62 + 0.28 * e;
+      p.small.scale.setScalar(1 + (0.34 / 0.16 - 1) * e);
+      p.smallMat.opacity = 0.72 * (1 - e);
+      p.small.visible = e < 1;
+      p.big.scale.setScalar(0.16 / 0.34 + (1 - 0.16 / 0.34) * e);
+      p.bigMat.opacity = 0.92 * e;
+      p.big.visible = e > 0;
+    };
+    /** Steps each marker toward its look; whether any moved this frame. */
+    const stepLocks = (dt: number, snap: boolean) => {
+      let moving = false;
+      for (const p of lockParts) {
+        let a = lockAmount.get(p.id) ?? p.target;
+        if (a !== p.target) {
+          const step = snap ? 1 : (dt * 1000) / LOCK_MS;
+          a = p.target > a ? Math.min(p.target, a + step) : Math.max(p.target, a - step);
+          lockAmount.set(p.id, a);
+          applyLock(p, a);
+          moving = true;
+        }
+      }
+      return moving;
+    };
     const markerAnchors = new Map<string, { wx: number; wz: number; terrainY: number; altOff: number }>();
     const zoneLabelAnchors = new Map<string, THREE.Vector3>();
 
@@ -3221,6 +3291,7 @@ export function EvaTopoMap({
       for (const d of overlayDisposables) d.dispose();
       overlayDisposables = [];
       rotatingMarkers.length = 0;
+      lockParts.length = 0;
       markerAnchors.clear();
       zoneLabelAnchors.clear();
     };
@@ -3257,7 +3328,11 @@ export function EvaTopoMap({
 
           markerAnchors.set(m.id, { wx, wz, terrainY, altOff });
 
-          const { edges, core } = buildMarkerGeometry(m.shape ?? (isLocked ? "octahedron" : "pin"));
+          // rococompute.github.io: without a shape of its own, a marker is
+          // the pinned octahedron scaled down to the pin's size, so it can
+          // grow into its pinned look and back (lockParts)
+          const sizes = !m.shape;
+          const { edges, core } = buildMarkerGeometry(m.shape ?? "octahedron");
           const edgeMat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.96 });
           const coreMat = new THREE.MeshBasicMaterial({
             color,
@@ -3273,12 +3348,13 @@ export function EvaTopoMap({
           rotatingMarkers.push({ mesh: holder, terrainY, altOff, wx, wz, angle: Math.atan2(wx, -wz) });
           overlayDisposables.push(edges, core, edgeMat, coreMat);
 
+          let dropMat: THREE.LineDashedMaterial | null = null;
           if (topY - groundY > 0.1) {
             const dropGeo = new THREE.BufferGeometry().setFromPoints([
               new THREE.Vector3(wx, topY - 0.1, wz),
               new THREE.Vector3(wx, groundY + 0.03, wz),
             ]);
-            const dropMat = new THREE.LineDashedMaterial({
+            dropMat = new THREE.LineDashedMaterial({
               color,
               dashSize: 0.12,
               gapSize: 0.09,
@@ -3291,16 +3367,37 @@ export function EvaTopoMap({
             overlayDisposables.push(dropGeo, dropMat);
           }
 
-          const retGeo = buildFootprintReticle(isLocked ? 0.34 : 0.16, isLocked);
-          const retMat = new THREE.LineBasicMaterial({
-            color: isLocked ? new THREE.Color(s.tones.red) : color,
-            transparent: true,
-            opacity: isLocked ? 0.92 : 0.72,
-          });
-          const retLines = new THREE.LineSegments(retGeo, retMat);
-          retLines.position.set(wx, groundY + 0.035, wz);
-          overlayGroup.add(retLines);
-          overlayDisposables.push(retGeo, retMat);
+          if (!sizes) {
+            const retGeo = buildFootprintReticle(isLocked ? 0.34 : 0.16, isLocked);
+            const retMat = new THREE.LineBasicMaterial({
+              color: isLocked ? new THREE.Color(s.tones.red) : color,
+              transparent: true,
+              opacity: isLocked ? 0.92 : 0.72,
+            });
+            const retLines = new THREE.LineSegments(retGeo, retMat);
+            retLines.position.set(wx, groundY + 0.035, wz);
+            overlayGroup.add(retLines);
+            overlayDisposables.push(retGeo, retMat);
+            continue;
+          }
+          // rococompute.github.io: both footprints, the plain one and the
+          // pinned one, cross-fading as each scales into the other's size
+          const smallGeo = buildFootprintReticle(0.16, false);
+          const smallMat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.72 });
+          const small = new THREE.LineSegments(smallGeo, smallMat);
+          const bigGeo = buildFootprintReticle(0.34, true);
+          const bigMat = new THREE.LineBasicMaterial({ color: new THREE.Color(s.tones.red), transparent: true, opacity: 0.92 });
+          const big = new THREE.LineSegments(bigGeo, bigMat);
+          for (const r of [small, big]) {
+            r.position.set(wx, groundY + 0.035, wz);
+            overlayGroup.add(r);
+          }
+          overlayDisposables.push(smallGeo, smallMat, bigGeo, bigMat);
+          const part = { id: m.id, target: isLocked ? 1 : 0, holder, coreMat, dropMat, small, smallMat, big, bigMat };
+          lockParts.push(part);
+          // where it was before this rebuild (first drawn: already there)
+          if (!lockAmount.has(m.id)) lockAmount.set(m.id, part.target);
+          applyLock(part, lockAmount.get(m.id)!);
         }
       }
 
@@ -3405,6 +3502,13 @@ export function EvaTopoMap({
     let lastLeaderD = "";
     let lastCalloutVisible = false;
     let lastCalloutTransform = "";
+    // rococompute.github.io: a card takes the pointer only once it has been
+    // shown a moment (CALLOUT_SETTLE_MS) for its marker: its first frames
+    // place it by the last card's size, and could put it under the pointer
+    const CALLOUT_SETTLE_MS = 80;
+    let calloutFor: string | null = null;
+    let calloutShownAt = 0;
+    let calloutSettling = false;
     let calloutW = 200;
     let calloutH = 52;
     const lastMarkerStyles = new Map<string, string>();
@@ -3621,7 +3725,9 @@ export function EvaTopoMap({
       const gaugeChanged = nextGaugeVisible !== prevGaugeVisible;
       prevGaugeVisible = nextGaugeVisible;
       const markersAnimating = !still && rotatingMarkers.length > 0;
-      const shouldRender = dirtyFrame || camMoving || autoSpin || spikeAnimating || gaugeChanged || markersAnimating;
+      const locksMoving = stepLocks(dt, still); // rococompute.github.io
+      const shouldRender =
+        dirtyFrame || camMoving || autoSpin || spikeAnimating || gaugeChanged || markersAnimating || locksMoving;
 
       if (shouldRender) {
         dirtyFrame = false;
@@ -3759,8 +3865,18 @@ export function EvaTopoMap({
             if (!lastCalloutVisible) {
               lastCalloutVisible = true;
               callout.style.opacity = "1";
-              callout.style.removeProperty("pointer-events"); // rococompute.github.io: hoverable while shown
               leader.style.opacity = "1";
+            }
+            // rococompute.github.io: hoverable once settled for this marker
+            if (tipId !== calloutFor) {
+              calloutFor = tipId;
+              calloutShownAt = now;
+              calloutSettling = true;
+              callout.style.pointerEvents = "none";
+            }
+            if (calloutSettling && now - calloutShownAt >= CALLOUT_SETTLE_MS) {
+              calloutSettling = false;
+              callout.style.removeProperty("pointer-events");
             }
             if (nextTransform !== lastCalloutTransform) {
               lastCalloutTransform = nextTransform;
@@ -3774,6 +3890,8 @@ export function EvaTopoMap({
             lastCalloutVisible = false;
             callout.style.opacity = "0";
             callout.style.pointerEvents = "none"; // rococompute.github.io: not while hidden
+            calloutFor = null;
+            calloutSettling = false;
             leader.style.opacity = "0";
           }
         }
@@ -3785,6 +3903,8 @@ export function EvaTopoMap({
         autoSpin ||
         spikeAnimating ||
         markersAnimating ||
+        locksMoving ||
+        calloutSettling ||
         (!still && sa.phase === "active" && curSpikes.length > 0);
       if (keepTicking) {
         raf = requestAnimationFrame(tick);
@@ -4293,17 +4413,9 @@ export function EvaTopoMap({
             data-pinned={isDisplayedPinned ? "" : undefined}
             data-link={isDisplayedPinned && displayedMarker?.href ? "" : undefined}
             data-hoverable={tooltip === "hover" && tooltipLinger > 0 && displayedMarker ? "" : undefined}
-            onPointerEnter={() => {
-              setCardHovered(true);
-              if (tooltip === "hover" && tooltipLinger > 0 && hoveredMarkerId) holdHover();
-            }}
-            onPointerLeave={() => {
-              setCardHovered(false);
-              if (tooltip === "hover" && tooltipLinger > 0 && hoveredMarkerId) leaveMarker(hoveredMarkerId);
-            }}
             role="status"
             aria-live="polite"
-            style={{ opacity: 0 }}
+            style={{ opacity: 0, pointerEvents: "none" }}
           >
             {displayedMarker ? (() => {
               const link = isDisplayedPinned ? displayedMarker.href : undefined;
