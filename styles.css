@@ -59,7 +59,7 @@ a:hover {
     list-style-position: inside;
 }
 
-/* Breadcrumb separator and the project icon after the name: centre them
+/* Breadcrumb separator and the project icon before the name: centre them
    on the capital letters. */
 h1 .ph-caret-right,
 h1 .project-icon {

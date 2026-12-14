@@ -180,7 +180,7 @@ export interface EvaTopoMarker {
   shape?: TopoMarkerShape;
   /** Pins this marker initially if no controlled selection is set */
   locked?: boolean;
-  /** rococompute.github.io: an icon shown right of the label in the tooltip card, as SVG path data on a 256 x 256 grid */
+  /** rococompute.github.io: an icon shown left of the label in the tooltip card, as SVG path data on a 256 x 256 grid */
   icon?: string;
   /** rococompute.github.io: once pinned, the card links here, its PINNED tag an arrow instead */
   href?: string;
@@ -4213,12 +4213,12 @@ export function EvaTopoMap({
               <>
                 <div className="eu-tm-callout-head">
                   <span className="eu-tm-callout-title">
-                    <span className="eu-tm-callout-name">{displayedMarker.label}</span>
                     {displayedMarker.icon ? (
                       <svg className="eu-tm-callout-icon" viewBox="0 0 256 256" aria-hidden="true">
                         <path d={displayedMarker.icon} fill="currentColor" />
                       </svg>
                     ) : null}
+                    <span className="eu-tm-callout-name">{displayedMarker.label}</span>
                   </span>
                   {isDisplayedPinned ? (
                     <span className="eu-tm-callout-tag">
