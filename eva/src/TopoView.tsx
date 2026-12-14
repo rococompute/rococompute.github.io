@@ -29,7 +29,7 @@ const TERRAINS: Record<string, TopoSurface> = {
 // project's page. Their colours are in src/projects.ts.
 const SITES: Record<string, { x: number; z: number }> = {
   agora: { x: -0.42, z: -0.38 },
-  pantheon: { x: -0.7, z: 0.18 },
+  market: { x: -0.7, z: 0.18 },
   kykeon: { x: 0.12, z: -0.05 },
   browser: { x: 0.55, z: -0.5 },
   solo5: { x: 0.48, z: 0.48 },

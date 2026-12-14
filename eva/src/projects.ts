@@ -12,7 +12,7 @@ export interface Project {
 export const PROJECTS: Project[] = [
   { id: "agora", name: "AGORA", tagline: "Runtime for secure and verifiable agentic work", page: "/agora.html", tone: "blue" },
   { id: "kykeon", name: "KYKEON", tagline: "Coding agents in formally verified unikernels", page: "/kykeon.html", tone: "mint" },
-  { id: "pantheon", name: "PANTHEON", tagline: "Labor market for agents", page: "/pantheon.html", tone: "orange" },
+  { id: "market", name: "MARKET", tagline: "Labor market for agents", page: "/market.html", tone: "orange" },
   { id: "soma", name: "SOMA", tagline: "Language with gradual dependent types", page: "/soma.html", tone: "magenta" },
   { id: "solo5", name: "SOLO5-MAC", tagline: "MirageOS on macOS", page: "/solo5-mac.html", tone: "yellow" },
   { id: "browser", name: "BROWSER", tagline: "Web browsers in unikernels", page: "/browser.html", tone: "violet" },

@@ -31,7 +31,7 @@ topographic map with Three.js, only once 3D is chosen).
   `evangelion-area-chart.css`, both unchanged) stacked and expanded, drawn
   as the solo5-mac page's diagram of VMs, containers and unikernels draws
   a stack:
-  solo5-mac, then Soma, then Browser, Kykeon and Pantheon in thirds, then
+  solo5-mac, then Soma, then Browser, Kykeon and Market in thirds, then
   Agora, each in its project's colour and labelled, their thicknesses
   swelling and thinning as they drift. On each page its own project's
   part is filled and the others are outlined links to their pages,
@@ -51,7 +51,7 @@ topographic map with Three.js, only once 3D is chosen).
   first paint (a layout effect) rather than only after it, so it never
   shows a frame at the 560 px it starts at (on the next page, coming by
   the stack, that frame showed as a shortened copy of the filled part).
-- `src/strips.tsx` is the Pantheon page's offset strips: EVA-UI's
+- `src/strips.tsx` is the Market page's offset strips: EVA-UI's
   `sync/offset-strips.tsx` and `sync/model.ts` (with
   `evangelion-sync.css`, all unchanged) with the docs demo's three
   channels (no caption, scale note, channel labels or state tags),

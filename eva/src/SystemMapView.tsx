@@ -9,14 +9,14 @@ import { project } from "./projects";
 const ROLES: Record<string, string> = {
   agora: "RUNTIME",
   kykeon: "AGENTS",
-  pantheon: "MARKET",
+  market: "MARKET",
   soma: "LANGUAGE",
   solo5: "MIRAGEOS",
   browser: "UNGOOGLED CHROMIUM",
 };
 
 // Clockwise from the upper right.
-const ORDER = ["agora", "pantheon", "soma", "solo5", "browser", "kykeon"];
+const ORDER = ["agora", "market", "soma", "solo5", "browser", "kykeon"];
 const PROJECTS = ORDER.map((id) => project(id)!);
 
 const nodes: SystemMapNode[] = [
@@ -50,9 +50,9 @@ const system: EvaSystemMapData = {
 // 500 px and narrower: a tall rectangle in two columns instead of the
 // hexagon, so the map fits a phone's width without scrolling sideways.
 // Kykeon and Agora are the top corners, Browser on the left above the centre,
-// Pantheon on the right below it, and solo5-mac and Soma the bottom
+// Market on the right below it, and solo5-mac and Soma the bottom
 // corners. Each point is a group's centre in drawing units, the PROJECTS
-// plate at 0,0. Browser and Pantheon sit a little further out than the
+// plate at 0,0. Browser and Market sit a little further out than the
 // corners so the bars from the centre to Kykeon and Soma pass beside
 // them, not through them.
 // The nodes there are narrower (PHONE_NOTE_WIDTH), their descriptions on
@@ -69,7 +69,7 @@ const tall = (reach: number): Record<string, { x: number; y: number }> => ({
   kykeon: { x: -CORNER, y: -reach },
   agora: { x: CORNER, y: -reach },
   browser: { x: -SIDE, y: -reach * 0.4 },
-  pantheon: { x: SIDE, y: reach * 0.4 },
+  market: { x: SIDE, y: reach * 0.4 },
   solo5: { x: -CORNER, y: reach },
   soma: { x: CORNER, y: reach },
 });

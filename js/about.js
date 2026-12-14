@@ -8,7 +8,7 @@
 // the icon, as wide as the content column, scrolling with the page.
 (() => {
   const BLURBS = {
-    "/agora.html": `<p>Agora provides a runtime and service for <a href="/kykeon.html">Kykeon</a> unikernels in <a href="/pantheon.html">Pantheon</a> markets.</p>`,
+    "/agora.html": `<p>Agora provides a runtime and service for <a href="/kykeon.html">Kykeon</a> unikernels in <a href="/market.html">Market</a> markets.</p>`,
     "/browser.html": `<p>It's <a href="https://github.com/ungoogled-software/ungoogled-chromium">ungoogled-chromium</a> in a <a href="https://github.com/solo5/solo5">solo5</a> unikernel.</p>`,
     "/kykeon.html": `<p>Kykeon is a project for <a href="#coding-agents">coding agents</a> in <a href="#formally-verified">formally verified</a> <a href="#unikernels">unikernels</a>.</p>`,
     "/solo5-mac.html": `<p>To use <a href="https://mirage.io/">MirageOS</a> unikernels on an ARM-based Macbook, some changes were done to <a href="https://github.com/Solo5/solo5">Solo5</a> (a secure environment for running unikernels).</p>`,

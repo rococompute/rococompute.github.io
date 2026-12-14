@@ -5,7 +5,7 @@
 // unikernels draws a stack: four layers
 // of blocks, one on another, in each project's colour and labelled in the
 // middle. From the bottom: solo5-mac, Soma, then Browser, Kykeon and
-// Pantheon side by side (a third of the width each), and Agora on top.
+// Market side by side (a third of the width each), and Agora on top.
 // Each layer's thickness swells and thins along it, slowly moving, so the
 // stack breathes (held still with reduced motion).
 //
@@ -66,7 +66,7 @@ const LAYERS: { key: string; label: string }[][] = [
   [
     { key: "browser", label: "browser" },
     { key: "kykeon", label: "kykeon" },
-    { key: "pantheon", label: "pantheon" },
+    { key: "market", label: "market" },
   ],
   [{ key: "agora", label: "agora" }],
 ];
@@ -291,7 +291,7 @@ if (root) {
   root.setAttribute("role", "group");
   root.setAttribute(
     "aria-label",
-    "The stack: solo5-mac at the bottom, Soma on it, Browser, Kykeon and Pantheon side by side on Soma, and Agora on top",
+    "The stack: solo5-mac at the bottom, Soma on it, Browser, Kykeon and Market side by side on Soma, and Agora on top",
   );
   createRoot(root).render(
     <StrictMode>

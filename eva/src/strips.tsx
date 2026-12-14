@@ -1,4 +1,4 @@
-// The Pantheon page's offset strips (built into ../js/eva/eva-strips.js by
+// The Market page's offset strips (built into ../js/eva/eva-strips.js by
 // vite.pages.config.ts): EVA-UI's EvaOffsetStrips with its docs demo's
 // three channels and 30° limit, without its caption, scale note, channel
 // labels or state tags, cycling on its own instead of by buttons.
@@ -19,7 +19,7 @@ const GREEN_HOLD_MS = 500;
 const RED_HOLD_MS = 1000;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function PantheonStrips() {
+function MarketStrips() {
   const [scenario, setScenario] = useState<SyncScenario>("locked");
   const model = useSyncModel(CHANNELS, {
     scenario,
@@ -81,6 +81,6 @@ const root = document.getElementById("offset-strips");
 if (root)
   createRoot(root).render(
     <StrictMode>
-      <PantheonStrips />
+      <MarketStrips />
     </StrictMode>,
   );
