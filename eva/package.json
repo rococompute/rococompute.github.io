@@ -1,0 +1,23 @@
+{
+  "name": "rococompute-eva",
+  "private": true,
+  "description": "EVA-UI's System Map and Topographic Map for the home page's Projects section, built into ../js/eva",
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "0.170.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.0.0"
+  }
+}

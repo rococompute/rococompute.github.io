@@ -1,0 +1,21 @@
+# EVA-UI maps for the home page
+
+The Projects section of `index.html` shows EVA-UI's System Map when its
+2D/3D control is on 2D and its Topographic Map on 3D. This folder builds
+them into `../js/eva/`, which the page loads and GitHub Pages serves:
+`eva-maps.js` and `eva-maps.css`, plus chunks fetched on demand (the
+topographic map with Three.js, only once 3D is chosen).
+
+    npm install
+    npm run build      # rewrites ../js/eva; commit it with the source change
+
+- `src/main.tsx` mounts into `#project-maps` and follows the
+  `project-view` radio buttons.
+- `src/projects.ts` lists the projects; `src/SystemMapView.tsx` and
+  `src/TopoView.tsx` lay them out.
+- `src/site.css` sets EVA-UI's colour and font variables to the site's
+  palette and DepartureMono.
+- `src/components/evangelion/` is EVA-UI's source as its shadcn registry
+  ships it (https://www.ff.bio/ui/evangelion, MIT License). The one
+  change: `TOPO_SKIN.original` in `topo-map.tsx` carries the site's
+  palette, as the canvas can't read CSS variables.

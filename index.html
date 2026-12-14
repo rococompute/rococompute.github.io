@@ -5,6 +5,7 @@
     <title>Rococompute</title>
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/fonts/phosphor/style.css" />
+    <link rel="stylesheet" href="/js/eva/eva-maps.css" />
     <style>
       .home-header {
           display: grid;
@@ -279,6 +280,9 @@
         <label class="eu-seg-item"><input type="radio" name="project-view" value="2d" checked />2D</label>
         <label class="eu-seg-item"><input type="radio" name="project-view" value="3d" />3D</label>
       </div>
+      <!-- EVA-UI's System Map (2D) or Topographic Map (3D), built from eva/ -->
+      <div id="project-maps" class="rc-maps"></div>
+      <script type="module" src="/js/eva/eva-maps.js"></script>
       <ul role="list">
         <li><span class="ph ph-desktop-tower" aria-hidden="true"></span><a href="/agora.html">Runtime for secure and verifiable agentic work</a></li>
         <li><span class="ph ph-cpu" aria-hidden="true"></span><a href="/kykeon.html">Coding agents in formally verified unikernels</a></li>

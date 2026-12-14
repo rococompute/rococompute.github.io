@@ -1,0 +1,54 @@
+/* EVA-UI's maps in the site's palette (styles.css): the page background, the
+   accent blue, Solarized green for frames and accents, Solarized tones for
+   status, the body greys for text, DepartureMono for every face. */
+.rc-maps {
+  --eva-telop: "DepartureMono";
+  --eva-mono: "DepartureMono";
+  --eva-mincho: "DepartureMono";
+  --eva-serif: "DepartureMono";
+  --eva-geist: "DepartureMono";
+  --eva-geist-mono: "DepartureMono";
+  --font-geist-sans: "DepartureMono";
+  --font-geist-mono: "DepartureMono";
+
+  --eu-accent: #859900;
+  --eu-accent-ink: #24272d;
+  --eu-border: rgba(133, 153, 0, 0.5);
+  --eu-border-soft: rgba(133, 153, 0, 0.24);
+  --eu-ink: #93a1a1;
+  --eu-muted: #839496;
+  --eu-surface-2: #2a2e35;
+  --eu-mint: #2aa198;
+  --eu-blue: #268bd2;
+  --eu-alert: #dc322f;
+
+  margin-bottom: 1.5em;
+}
+
+.rc-maps .eu-sysmap {
+  --sm-frame: #859900;
+  --sm-ink: #24272d;
+  --sm-ok: #268bd2;
+  --sm-ok-ink: #24272d;
+  --sm-warn: #b58900;
+  --sm-warn-ink: #24272d;
+  --sm-fail: #dc322f;
+  --sm-fail-ink: #24272d;
+  --sm-fail-block: rgba(220, 50, 47, 0.45);
+  --sm-idle: #2aa198;
+  --sm-idle-ink: #24272d;
+  --sm-off: #24272d;
+  --sm-off-line: #586e75;
+  --sm-off-ink: #839496;
+  --sm-select: #ffffff;
+}
+
+.rc-maps .eu-tm {
+  --tm-bg: #24272d;
+  --tm-yellow: #b58900;
+}
+
+.rc-maps-loading {
+  padding: 1em 0;
+  color: #839496;
+}
