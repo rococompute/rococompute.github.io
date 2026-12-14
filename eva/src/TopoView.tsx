@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { terrainLoaded, terrainReset } from "./flight";
+import { markerScreens, terrainLoaded, terrainReset } from "./flight";
 import { EvaTopoMap, type EvaTopoMarker, type TopoSurface, type TopoTerrainFeature } from "./components/evangelion/topo-map";
 import { ICONS } from "./icons";
 import { PROJECTS } from "./projects";
@@ -81,6 +81,7 @@ export default function TopoView({
       previewMarkerId={preview}
       markerTone={blue ? "blue" : undefined}
       onSurfaceLoad={terrainLoaded}
+      markerScreens={markerScreens}
       height="auto"
       wheelZoom
       // a marker's card stays a second after the pointer leaves, so the

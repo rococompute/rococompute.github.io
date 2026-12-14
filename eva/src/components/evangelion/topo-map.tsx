@@ -388,6 +388,10 @@ export interface EvaTopoMapProps {
   /** rococompute.github.io: shows this marker's card as if its marker were
    *  hovered, until it is null again (the card then lingers as on leaving). */
   previewMarkerId?: string | null;
+  /** rococompute.github.io: filled, each frame the markers are drawn, with
+   *  where each marker (by id) projects on the stage, in sight or not, and
+   *  whether it is behind the camera (where x and y point away from it) */
+  markerScreens?: Map<string, { x: number; y: number; behind: boolean }>;
   tooltipLinger?: number;
   /** rococompute.github.io: draw every marker in this tone instead of its own, without rebuilding the terrain (as a new `markers` would) */
   markerTone?: TopoTone;
@@ -2258,6 +2262,7 @@ export function EvaTopoMap({
   wheelZoom = false,
   tooltipLinger = 0,
   previewMarkerId = null,
+  markerScreens,
   markerTone,
   controlsPortal = null,
   step,
@@ -2345,6 +2350,8 @@ export function EvaTopoMap({
     [tooltipLinger],
   );
   useEffect(() => () => window.clearTimeout(lingerRef.current), []);
+  const markerScreensRef = useRef(markerScreens);
+  markerScreensRef.current = markerScreens;
   // rococompute.github.io: previewMarkerId hovers its marker, and leaves it
   const previewedRef = useRef<string | null>(null);
   useEffect(() => {
@@ -3608,6 +3615,7 @@ export function EvaTopoMap({
       };
     };
 
+    const viewVec = new THREE.Vector3();
     // rococompute.github.io: whether terrain stands between the camera and
     // a point (a marker's top), marching the sight line over the heightfield
     const sight = new THREE.Vector3();
@@ -3821,6 +3829,17 @@ export function EvaTopoMap({
             const spY = evalSpikesAt(anchor.wx, anchor.wz, curSpikes, sa.blend);
             projectVec.set(anchor.wx, anchor.terrainY + spY + anchor.altOff, anchor.wz);
             const pt = projectToScreen(projectVec);
+            // rococompute.github.io: where it projects, seen or not
+            const screens = markerScreensRef.current;
+            if (screens) {
+              const behind = viewVec.copy(projectVec).applyMatrix4(camera.matrixWorldInverse).z > 0;
+              const at = screens.get(id);
+              if (at) {
+                at.x = pt.x;
+                at.y = pt.y;
+                at.behind = behind;
+              } else screens.set(id, { x: pt.x, y: pt.y, behind });
+            }
             // rococompute.github.io: a marker out of sight (behind the
             // camera, off the stage, or behind the terrain) takes no hover
             // or click

@@ -100,7 +100,9 @@ topographic map with Three.js, only once 3D is chosen).
   pointerenter/pointerleave. `previewMarkerId` shows a marker's card as
   if hovered (the home page, coming back from a project's page, flies the
   project's name onto it: `window.rcShowCard` in `src/main.tsx`, which
-  also holds the map still meanwhile). A marker out of
+  also holds the map still meanwhile). `markerScreens` is filled each
+  frame with where every marker projects, in sight or not (the move from
+  2D to 3D aims its cards by it, `src/flight.ts`). A marker out of
   sight (behind the camera, off the stage, or behind the terrain, found
   by marching the sight line over the heightfield) takes no hover or
   click. Its `markerTone` draws every marker in

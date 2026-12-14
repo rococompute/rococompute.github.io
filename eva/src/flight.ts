@@ -57,6 +57,7 @@ type NodeText = {
 type Node = { box: Box; points: [number, number][]; stroke: number; text: NodeText };
 
 interface Card {
+  id: string;
   page: string;
   tone: string;
   /** its own marker's colours as a 3D card: border, and name */
@@ -93,7 +94,14 @@ let terrainAt = 0;
 /** A 3D map is mounting: its terrain isn't in yet. */
 export function terrainReset() {
   terrainIn = false;
+  markerScreens.clear();
 }
+
+/** Where each 3D marker (by project id) projects on the 3D map's stage, in
+ *  sight or not: the map fills it each frame (topo-map.tsx, markerScreens).
+ *  Its hotspots only follow the markers in sight, so a card aimed at a
+ *  marker out of view would aim at wherever its hotspot was left. */
+export const markerScreens = new Map<string, { x: number; y: number; behind: boolean }>();
 export function terrainLoaded() {
   terrainIn = true;
   terrainAt = performance.now();
@@ -113,14 +121,24 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 
 /** Where the 3D map puts a marker's card (topo-map.tsx, the hover card):
  *  beside the marker, flipped left past 56% of the width, kept on screen.
- *  Also draws the card's leader line. */
-function place(card: Card, hotspot: HTMLElement | undefined, stage: DOMRect): Box | null {
-  const r = hotspot?.getBoundingClientRect();
-  if (!r) return null;
-  const { w: cw, h: ch } = card.size;
-  const sx = r.left + r.width / 2 - stage.left;
-  const sy = r.top + r.height / 2 - stage.top;
+ *  Also draws the card's leader line, to the marker even out of view (the
+ *  card then on the edge nearest it). */
+function place(card: Card, stage: DOMRect): Box | null {
+  const at = markerScreens.get(card.id);
+  if (!at) return null;
   const { width: w, height: h } = stage;
+  let sx = at.x;
+  let sy = at.y;
+  if (at.behind) {
+    // behind the camera, its projection points away from it: turned round,
+    // well past the stage's edge that way
+    const dx = w / 2 - sx;
+    const dy = h / 2 - sy;
+    const far = (2 * Math.max(w, h)) / Math.max(1, Math.hypot(dx, dy));
+    sx = w / 2 + dx * far;
+    sy = h / 2 + dy * far;
+  }
+  const { w: cw, h: ch } = card.size;
   const fitsRight = sx + 48 + cw <= w - 14;
   const fitsLeft = sx - 48 - cw >= 14;
   const flipLeft = !fitsRight && fitsLeft ? true : sx > w * 0.56;
@@ -139,12 +157,10 @@ function place(card: Card, hotspot: HTMLElement | undefined, stage: DOMRect): Bo
   return { x: stage.left + bx, y: stage.top + by, w: cw, h: ch };
 }
 
-/** Each card's 3D place, from the 3D map's hotspots (in PROJECTS's order,
- *  as its markers are). */
+/** Each card's 3D place, from where the 3D map's markers project. */
 function places(cards: Card[]): (Box | null)[] {
   const stage = document.querySelector<HTMLElement>("#project-maps .eu-tm-stage")?.getBoundingClientRect();
-  const hotspots = [...document.querySelectorAll<HTMLElement>("#project-maps .eu-tm-hotspot")];
-  return cards.map((c, i) => (stage ? place(c, hotspots[i], stage) : null));
+  return cards.map((c) => (stage ? place(c, stage) : null));
 }
 
 /** A 2D node's box on screen, its border included, and its outline as
@@ -252,6 +268,7 @@ function build(): { layer: HTMLElement; cards: Card[] } {
     el.dataset.tone = "blue";
     const zero = { x: 0, y: 0, w: 0, h: 0 };
     return {
+      id: p.id,
       page: p.page,
       tone: p.tone,
       own,
@@ -430,7 +447,7 @@ export function startFlight(target: View, done: (view: View) => void, blue: (on:
   if (target === "3d") terrainReset();
   step("on");
 
-  const ready3d = () => terrainSettled(150) && Boolean(document.querySelector("#project-maps .eu-tm-hotspot"));
+  const ready3d = () => terrainSettled(150) && markerScreens.size > 0;
   const ready2d = () => Boolean(document.querySelector("#project-maps .eu-sm-slab"));
 
   // the cards' part as heading for 2D (reshaping and recolouring at their
