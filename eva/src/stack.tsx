@@ -1,7 +1,8 @@
-// The solo5-mac page's stack (built into ../js/eva/eva-stack.js by
-// vite.pages.config.ts): EVA-UI's EvaAreaChart, stacked and expanded (each
-// layer's share of the height at every x), drawn as the page's diagram of
-// virtual machines, containers and unikernels draws a stack: four layers
+// The project pages' stack, at the top of each (built into
+// ../js/eva/eva-stack.js by vite.pages.config.ts): EVA-UI's EvaAreaChart,
+// stacked and expanded (each layer's share of the height at every x), drawn
+// as the solo5-mac page's diagram of virtual machines, containers and
+// unikernels draws a stack: four layers
 // of blocks, one on another, in each project's colour and labelled in the
 // middle. From the bottom: solo5-mac, Soma, then Browser, Kykeon and
 // Pantheon side by side (a third of the width each), and Agora on top.

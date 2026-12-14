@@ -9,7 +9,7 @@ import { defineConfig } from "vite";
 // (soma.html), src/connectors.tsx into eva-connectors.js and
 // eva-connectors.css (browser.html), src/flow.tsx into eva-flow.js and
 // eva-flow.css (agora.html) and src/stack.tsx into eva-stack.js and
-// eva-stack.css (solo5-mac.html, with the level bars), sharing a React chunk. Run after vite.config.ts's build,
+// eva-stack.css (every project page, at the top), sharing a React chunk. Run after vite.config.ts's build,
 // which empties ../js/eva (`npm run build` runs both).
 export default defineConfig({
   plugins: [react()],

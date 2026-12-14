@@ -1,5 +1,5 @@
-/* The solo5-mac page's stack (src/stack.tsx): EVA-UI's area chart as
-   blocks, as the page's stack diagram draws them. Each layer in its
+/* The project pages' stack (src/stack.tsx): EVA-UI's area chart as
+   blocks, as the solo5-mac page's stack diagram draws them. Each layer in its
    project's colour (src/projects.ts's tones, styles.css's Solarized), solid;
    the chart's lines in the page's background, as the gaps between layers;
    labels in DepartureMono in the background colour, like the home page's 2D

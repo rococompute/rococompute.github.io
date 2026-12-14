@@ -26,10 +26,11 @@ topographic map with Three.js, only once 3D is chosen).
   moving each second to F(8 + N) mod 100 percent (21, 34, 55, ...), N the
   seconds since the page loaded. `src/levels.css` gives it the site's
   palette and the few base EVA-UI rules it needs.
-- `src/stack.tsx` is the solo5-mac page's stack, at the top of the page
-  (its level bars are at the bottom): EVA-UI's `area-chart.tsx` (with
+- `src/stack.tsx` is the project pages' stack, at the top of each (their
+  own widgets are at the bottom): EVA-UI's `area-chart.tsx` (with
   `evangelion-area-chart.css`, both unchanged) stacked and expanded, drawn
-  as the page's diagram of VMs, containers and unikernels draws a stack:
+  as the solo5-mac page's diagram of VMs, containers and unikernels draws
+  a stack:
   solo5-mac, then Soma, then Browser, Kykeon and Pantheon in thirds, then
   Agora, each in its project's colour and labelled, their thicknesses
   swelling and thinning as they drift. The middle layer is three series,

@@ -13,6 +13,8 @@
     <script src="/js/section-links.js" defer></script>
     <link rel="stylesheet" href="/js/eva/eva-scope.css" />
     <script type="module" src="/js/eva/eva-scope.js"></script>
+    <link rel="stylesheet" href="/js/eva/eva-stack.css" />
+    <script type="module" src="/js/eva/eva-stack.js"></script>
     <style>
       .page-header {
           display: grid;
@@ -51,6 +53,7 @@
           <span class="ph ph-github-logo" aria-hidden="true"></span>
         </a>
       </header>
+      <div id="stack" class="rc-stack"></div>
       <h2 id="context"><a class="section-link" href="#context">Context</a></h2>
       <p>Dynamically typed languages, where you don't tell the computer whether a variable is a number or a string, are good for expressiveness and readability. However, being sure of certain behaviors requires tools like static analysis in your application code or representing abstracted states with formal verification. Eventually, the repo looks less like the codification of business logic and more like a salad of microservices, which defeats the original benefit of an expressive language.</p>
       <p>On the other end of the typing spectrum, are dependently typed languages such as <a href="https://lean-lang.org/">Lean</a>, <a href="https://rocq-prover.org/">Rocq</a>, <a href="https://github.com/agda/agda">Agda</a>, <a href="https://idris-lang.org/">Idris</a>, <a href="https://fstar-lang.org/">F*</a>, <a href="https://github.com/bendlang/bend/blob/main/paper/BendTT.pdf">Bend</a>. While historically used for proving theorems in math, there's an important difference to the developer experience in statically typed languages. In Rust or Haskell, once whatever you wrote compiles, the program usually accomplishes what was intended. In dependently typed languages, once it compiles, the program implies a truthiness about the program that was written (hence why some have used swarms to get passing Lean proofs, it suggests a truth about the world if it didn&apos;t <a href="https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/">exploit a bug in the kernel</a>).</p>
