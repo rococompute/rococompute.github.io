@@ -187,3 +187,63 @@ html[data-map-switched] #map-views > .eu-tm-floating-views:not(.rc-views-leaving
 .rc-maps .eu-tm-callout[data-tone="orange"] .eu-tm-callout-tag { background: #cb4b16; }
 .rc-maps .eu-tm-callout[data-tone="violet"] .eu-tm-callout-tag { background: #6c71c4; }
 .rc-maps .eu-tm-callout[data-tone="magenta"] .eu-tm-callout-tag { background: #d33682; }
+
+/* Moving between the maps (src/flight.ts, <html data-flight>), 3D → 2D:
+   the 3D map's own card and lines give way to the copies over the page
+   ("blue", "cards"), the map takes no pointer and fades out ("out"), and the
+   2D map comes in hidden ("fly") until the copies reach its nodes ("land"),
+   when the nodes show and the rest of it fades in. 2D → 3D runs backwards:
+   the rest of the 2D map fades out under the copies ("unland"), the 3D map
+   comes in hidden ("unfly") and fades in once the copies reach it ("in"). */
+html[data-flight] #project-maps { pointer-events: none; }
+html[data-flight] #project-maps .eu-tm-callout,
+html[data-flight] #project-maps .eu-tm-leader-svg,
+html[data-flight] #project-maps .eu-tm-brackets { visibility: hidden; }
+html[data-flight="out"] #project-maps { opacity: 0; transition: opacity 0.35s ease-in; }
+html[data-flight="unfly"] #project-maps { opacity: 0; }
+html[data-flight="in"] #project-maps { transition: opacity 0.35s ease-out; }
+html[data-flight="fly"] #project-maps .eu-sysmap-svg > * { opacity: 0; }
+html[data-flight="land"] #project-maps .eu-sysmap-svg > :not(.eu-sm-slab) {
+  animation: rc-flight-fade 0.45s ease-out both;
+}
+html[data-flight="unland"] #project-maps .eu-sysmap-svg > :not(.eu-sm-slab) {
+  animation: rc-flight-fade 0.45s ease-in reverse both;
+}
+@keyframes rc-flight-fade {
+  from { opacity: 0; }
+}
+
+.rc-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  min-height: 0;
+  pointer-events: none;
+}
+.rc-flight > .eu-tm {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: none;
+  overflow: visible;
+}
+.rc-flight .eu-tm-leader-path { stroke: #268bd2; }
+.rc-flight .eu-tm-leader-svg { transition: opacity 0.3s; }
+html:is([data-flight="out"], [data-flight="fly"], [data-flight="land"], [data-flight="unland"], [data-flight="unfly"]) .rc-flight .eu-tm-leader-svg { opacity: 0; }
+html[data-flight="unland"] .rc-flight .eu-tm-leader-svg,
+html[data-flight="unfly"] .rc-flight .eu-tm-leader-svg { transition: none; }
+.rc-flight .rc-flight-card {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: none;
+  overflow: hidden;
+  animation: rc-flight-fade 0.15s ease-out;
+}
+.rc-flight .rc-flight-card .eu-tm-callout-detail { color: var(--rc-detail, #839496); }
+/* the first frame, before they're placed */
+.rc-flight-card:not([style*="translate"]) { visibility: hidden; }
+.rc-flight[data-leaving] .rc-flight-card { opacity: 0; transition: opacity 0.2s ease-out; }
+/* 2D → 3D, the cards take the nodes' place as the rest of the 2D map goes */
+.rc-flight[data-arriving] .rc-flight-card { animation: rc-flight-fade 0.2s ease-in 0.25s both; }
+.rc-flight[data-arrived] .rc-flight-card { animation: none; }

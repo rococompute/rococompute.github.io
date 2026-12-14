@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { terrainLoaded } from "./flight";
 import { EvaTopoMap, type EvaTopoMarker, type TopoSurface, type TopoTerrainFeature } from "./components/evangelion/topo-map";
 import { ICONS } from "./icons";
 import { PROJECTS } from "./projects";
@@ -48,7 +49,9 @@ const markers: EvaTopoMarker[] = PROJECTS.map((p) => ({
 
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function TopoView() {
+/** `blue`: the page is moving between the maps (src/flight.ts): every marker
+ *  is blue and the map doesn't turn. */
+export default function TopoView({ blue = false }: { blue?: boolean }) {
   const [terrain] = useState(() => {
     const ids = Object.keys(TERRAINS);
     return ids[Math.floor(Math.random() * ids.length)];
@@ -63,7 +66,9 @@ export default function TopoView() {
       markers={markers}
       controls
       fullscreen={false}
-      autoRotate={still ? false : 3}
+      autoRotate={still || blue ? false : 3}
+      markerTone={blue ? "blue" : undefined}
+      onSurfaceLoad={terrainLoaded}
       height="auto"
       wheelZoom
       controlsPortal={document.getElementById("map-views")}

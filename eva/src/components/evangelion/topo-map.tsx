@@ -384,6 +384,8 @@ export interface EvaTopoMapProps {
   controlsPortal?: HTMLElement | null;
   /** rococompute.github.io: zoom on a plain wheel or trackpad scroll, not only with Ctrl/⌘ or a pinch (default false) */
   wheelZoom?: boolean;
+  /** rococompute.github.io: draw every marker in this tone instead of its own, without rebuilding the terrain (as a new `markers` would) */
+  markerTone?: TopoTone;
   ariaLabel?: string;
   className?: string;
 }
@@ -2249,6 +2251,7 @@ export function EvaTopoMap({
   resolution = 196,
   contourLevels = 22,
   wheelZoom = false,
+  markerTone,
   controlsPortal = null,
   step,
   relief = 1,
@@ -2778,6 +2781,7 @@ export function EvaTopoMap({
   }, [resolvedSpikes, spikeSig]);
 
   const liveRef = useRef({
+    markerTone,
     skin,
     effectiveContourLevels,
     normalizedWaterLevel,
@@ -2809,6 +2813,7 @@ export function EvaTopoMap({
   });
   useEffect(() => {
     liveRef.current = {
+      markerTone,
       skin,
       effectiveContourLevels,
       normalizedWaterLevel,
@@ -3187,6 +3192,7 @@ export function EvaTopoMap({
     const rebuildOverlay = () => {
       disposeOverlay();
       const {
+        markerTone: toneAll,
         skin: s,
         markers: list,
         showMarkers: markersVisible,
@@ -3209,7 +3215,7 @@ export function EvaTopoMap({
           const altOff = Math.max(0.08, a2w(m.altitude ?? 0));
           const groundY = terrainY + evalSpikesAt(wx, wz, curSpikes, spikeAnimRef.current.blend);
           const topY = groundY + altOff;
-          const toneHex = s.tones[m.tone ?? "amber"];
+          const toneHex = s.tones[toneAll ?? m.tone ?? "amber"];
           const color = new THREE.Color(toneHex);
           const isLocked = m.id === pinId;
 
@@ -3759,6 +3765,7 @@ export function EvaTopoMap({
     effectiveContourLevels,
     normalizedWaterLevel,
     resolvedMarkers,
+    markerTone,
     showMarkers,
     showLabels,
     displayedMarkerId,
@@ -4178,7 +4185,7 @@ export function EvaTopoMap({
                   className="eu-tm-hotspot"
                   data-locked={pinned ? "" : undefined}
                   data-hover={active && !pinned ? "" : undefined}
-                  data-tone={m.tone ?? "amber"}
+                  data-tone={markerTone ?? m.tone ?? "amber"}
                   aria-pressed={pinned}
                   aria-label={`${m.label}, coordinates ${m.px.toFixed(2)}, ${m.pz.toFixed(2)}`}
                   onPointerEnter={() => {

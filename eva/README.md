@@ -89,7 +89,15 @@ topographic map with Three.js, only once 3D is chosen).
   the view and zoom buttons into instead of over the map (the page puts
   them in its header). Its tones add orange, violet and magenta, so each
   project's marker has its own colour (`src/site.css` colours their
-  leader lines, brackets and cards). The 3D view button reads ABOVE, and there is no TOP
+  leader lines, brackets and cards). Its `markerTone` draws every marker in
+  one tone without rebuilding the terrain: switching to 2D, the markers
+  turn blue and `src/flight.ts` moves their cards onto the 2D map's
+  nodes before the rest of it fades in; switching to 3D runs that
+  backwards (the map's `onSurfaceLoad` tells it when the terrain the
+  cards aim for is in). `src/main.tsx` also gives the loading screen
+  (`js/hex-loader.js`) `window.rcMarkers()`, where the 3D markers in view
+  stand on screen and their colours, so the screen's last frame can colour
+  the cell nearest each and glide it into its marker as it fades. The 3D view button reads ABOVE, and there is no TOP
   button.
 - `system-map.tsx` takes `linkNodes`: a node with an `href` is drawn as
   an SVG link to it instead of a selectable button, and any other node

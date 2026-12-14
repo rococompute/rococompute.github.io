@@ -5,8 +5,9 @@
 // index.html hides the control; the control's choice applies again if the
 // window widens. The view shown is mirrored on <body data-view>, which
 // index.html uses to spread the 3D map across the whole window.
-import { lazy, StrictMode, Suspense, useEffect, useState } from "react";
+import { lazy, StrictMode, Suspense, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { flyTo2D, flyTo3D, terrainSettled } from "./flight";
 import SystemMapView from "./SystemMapView";
 import "./site.css";
 
@@ -45,14 +46,48 @@ function slideViewsOut() {
   live.after(ghost);
 }
 
+// Switching between the maps, the projects travel from one to the other
+// (src/flight.ts): the 3D map's markers are blue (`blue`) while they do, and
+// the move swaps the maps over midway. Switching back midway stops the move.
 function ProjectMaps() {
   const [picked, setPicked] = useState(chosen);
   const [isNarrow, setNarrow] = useState(narrow.matches);
+  const [blue, setBlue] = useState(false);
+  const stopFlight = useRef<(() => void) | null>(null);
   useEffect(() => {
     const update = () => {
       document.documentElement.dataset.mapSwitched = "";
-      if (chosen() === "2d") slideViewsOut();
-      setPicked(chosen());
+      const next = chosen();
+      stopFlight.current?.();
+      stopFlight.current = null;
+      setBlue(false);
+      const shown3d = document.querySelector("#project-maps .eu-tm-hotspot");
+      const shown2d = document.querySelector("#project-maps .eu-sm-slab");
+      const moving = !reduceMotion.matches && !narrow.matches && hasWebGL;
+      const landed = () => {
+        stopFlight.current = null;
+      };
+      if (next === "2d") slideViewsOut();
+      if (next === "2d" && shown3d && moving) {
+        setBlue(true);
+        stopFlight.current = flyTo2D(() => {
+          setBlue(false);
+          setPicked("2d");
+        }, landed);
+        return;
+      }
+      if (next === "3d" && shown2d && moving) {
+        stopFlight.current = flyTo3D(
+          () => {
+            setBlue(true);
+            setPicked("3d");
+          },
+          () => setBlue(false),
+          landed,
+        );
+        return;
+      }
+      setPicked(next);
     };
     const resize = () => setNarrow(narrow.matches);
     radios().forEach((r) => r.addEventListener("change", update));
@@ -68,12 +103,41 @@ function ProjectMaps() {
   }, [view]);
   return view === "3d" ? (
     <Suspense fallback={<div className="rc-maps-loading">LOADING TERRAIN…</div>}>
-      <TopoView />
+      <TopoView blue={blue} />
     </Suspense>
   ) : (
     <SystemMapView />
   );
 }
+
+// For the loading screen (js/hex-loader.js): where the 3D map's markers that
+// can be seen stand on screen, each with its colour (TOPO_SKIN.original's
+// tones), once its terrain is in; null until then, or when 3D isn't showing.
+const TONES: Record<string, string> = {
+  blue: "#268bd2",
+  mint: "#2aa198",
+  yellow: "#b58900",
+  orange: "#cb4b16",
+  violet: "#6c71c4",
+  magenta: "#d33682",
+};
+declare global {
+  interface Window {
+    rcMarkers?: () => { id: number; x: number; y: number; color: string }[] | null;
+  }
+}
+window.rcMarkers = () => {
+  if (document.body.dataset.view !== "3d" || !terrainSettled(150)) return null;
+  const spots = [...document.querySelectorAll<HTMLElement>("#project-maps .eu-tm-hotspot")];
+  if (!spots.length) return null;
+  return spots.flatMap((s, id) => {
+    const r = s.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const seen = s.style.opacity !== "0" && x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight;
+    return seen ? [{ id, x, y, color: TONES[s.dataset.tone ?? ""] ?? TONES.blue }] : [];
+  });
+};
 
 const host = document.getElementById("project-maps");
 if (host) {
