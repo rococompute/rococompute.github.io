@@ -33,9 +33,12 @@ topographic map with Three.js, only once 3D is chosen).
   cycling on their own: LOCKED until all three have been green
   for 0.5 s, then LOST until at least two have been red for 1 s, and
   again. `src/strips.css` gives it the site's palette.
-- `vite.pages.config.ts` builds those two apart from the maps, into
-  `../js/eva/eva-levels.*` and `eva-strips.*` with a shared React chunk
-  (`eva-pages-*`), so those pages don't load the maps.
+- `src/wave.tsx` is the Kykeon page's waveform: EVA-UI's `waveform.tsx`
+  (with `evangelion-waveform.css`, both unchanged) bare, full width, at
+  phase 0. `src/wave.css` gives it the site's palette.
+- `vite.pages.config.ts` builds those three apart from the maps, into
+  `../js/eva/eva-levels.*`, `eva-strips.*` and `eva-wave.*` with a shared
+  React chunk (`eva-pages-*`), so those pages don't load the maps.
 - `src/site.css` sets EVA-UI's colour and font variables to the site's
   palette and DepartureMono.
 - `src/components/evangelion/` is EVA-UI's source as its shadcn registry
