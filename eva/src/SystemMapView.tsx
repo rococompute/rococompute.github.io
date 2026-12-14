@@ -42,7 +42,6 @@ const system: EvaSystemMapData = {
   nodes,
   links,
   groups: PROJECTS.map((p, i) => ({ id: p.id, label: ROLES[p.id], code: `R${i + 1}` })),
-  plate: { code: "RC-06", lines: ["SITE : ROCOCOMPUTE", `PROJECTS : ${PROJECTS.length}`] },
 };
 
 export default function SystemMapView() {
