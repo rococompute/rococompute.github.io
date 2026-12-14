@@ -110,7 +110,8 @@ topographic map with Three.js, only once 3D is chosen).
   markers' colours (`src/projects.ts` has each project's tone) over the
   3D map fading in, its markers in those colours throughout (the map's
   `onSurfaceLoad` tells it when the terrain the cards aim for is in). It is one timeline that plays either way, with
-  both maps up until it ends, so switching back midway turns it round
+  both maps up until it ends (the 3D layer never fully transparent, so
+  the browser paints it before it fades in rather than as it does), so switching back midway turns it round
   where it is. `src/main.tsx` also gives the loading screen
   (`js/hex-loader.js`) `window.rcMarkers()`, where the 3D markers in view
   stand on screen and their colours, so the screen's last frame can colour

@@ -38,6 +38,7 @@ const END = 2650; // the rest of the 2D map in
 // heading for 3D (the cards' part, read backwards):
 const RESHAPE = 1850; // the nodes become cards from LAND to here, then fly
 const LEADERS = 750; // the cards in their 3D places at OUT; the leaders in by here
+const TOPO_UNSEEN = 0.004; // the 3D layer's least opacity, below what shows
 const TERRAIN_WAIT_MS = 3000; // longest wait for the 3D map's terrain
 
 type Rgba = [number, number, number, number];
@@ -451,7 +452,10 @@ export function startFlight(target: View, done: (view: View) => void, blue: (on:
       (1 - (toNodes ? clamp((t - OUT) / (FLY - OUT)) : clamp((t - LEADERS) / (OUT - LEADERS))));
     layer.style.setProperty("--rc-cards", String(cardsOp));
     layer.style.setProperty("--rc-leaders", String(leadersOp));
-    maps?.style.setProperty("--rc-topo", String(1 - clamp((t - OUT) / (FLY - OUT))));
+    // never quite 0: the browser doesn't paint a layer it can't see, and
+    // painting the whole 3D layer the frame it first shows stalls the
+    // fade-in (~100 ms); at 0.4% it is painted from the start, unseen
+    maps?.style.setProperty("--rc-topo", String(Math.max(TOPO_UNSEEN, 1 - clamp((t - OUT) / (FLY - OUT)))));
     maps?.style.setProperty("--rc-nodes", t >= LAND ? "1" : "0");
     maps?.style.setProperty("--rc-rest", String(clamp((t - LAND) / (END - LAND))));
     const k = toNodes ? span(OUT, FLY) : span(RESHAPE, LAND);
