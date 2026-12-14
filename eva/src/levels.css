@@ -8,7 +8,8 @@
   --eu-accent: #859900;
   --eu-muted: #839496;
   --eu-mint: #2aa198;
-  --eu-alert: #dc322f;
+  /* the threshold line and the disks below it: the home page's green */
+  --eu-alert: #859900;
   margin: 1.5em 0;
 }
 

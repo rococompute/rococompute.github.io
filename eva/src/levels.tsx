@@ -4,8 +4,9 @@
 // the page's width and without its box, heading, threshold label or disk
 // labels (those stay as the disks' accessible names), except the threshold
 // moves: each second it goes to F(N) mod 100 percent, N the whole seconds
-// since the page loaded, and the disks below it turn red. src/levels.css
-// slides the line between levels.
+// since the page loaded, and the disks below it turn the site's green
+// (EVA-UI's red there). src/levels.css sets the colours and slides the line
+// between levels.
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { EvaLevelBars } from "./components/evangelion/level-bars";
