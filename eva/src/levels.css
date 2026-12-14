@@ -1,0 +1,25 @@
+/* EVA-UI's level bars in the site's palette and DepartureMono (src/site.css
+   does the same for the maps), plus the rules from EVA-UI's base stylesheet
+   (evangelion.css) that the level bars use, which the site doesn't load. */
+@import "./components/evangelion/styles/evangelion-meter.css";
+
+.rc-levels {
+  --eva-telop: "DepartureMono";
+  --eu-accent: #859900;
+  --eu-border: rgba(133, 153, 0, 0.5);
+  --eu-surface: #2a2e35;
+  --eu-muted: #839496;
+  --eu-mint: #2aa198;
+  --eu-alert: #dc322f;
+  margin: 1.5em 0;
+}
+
+.rc-levels .eu-txt-alert { color: var(--eu-alert) !important; }
+.rc-levels .eu-life-head { display: flex; justify-content: space-between; font: 700 12px/1 var(--eva-telop), sans-serif; letter-spacing: 0.08em; color: var(--eu-accent); margin-bottom: 12px; }
+.rc-levels .eu-safety-line { position: absolute; inset-inline: -4px; top: 44%; height: 2px; background: var(--eu-alert); }
+.rc-levels .eu-life-segs { display: grid; gap: 3px; width: 100%; }
+.rc-levels .eu-life-seg { height: 10px; background: #160a0a; }
+.rc-levels .eu-life-seg[data-lit="true"] { background: var(--eu-mint); }
+.rc-levels .eu-life-seg[data-lit="true"][data-bad="true"] { background: var(--eu-alert); }
+.rc-levels .eu-life-lbl { font: 700 11px/1 var(--eva-telop), sans-serif; color: var(--eu-muted); }
+.rc-levels .eu-life-lbl[data-bad="true"] { color: var(--eu-alert); }

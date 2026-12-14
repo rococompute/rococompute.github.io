@@ -19,6 +19,13 @@ topographic map with Three.js, only once 3D is chosen).
   link as HTML headings over the top of the 2D map; `src/site.css` hides
   the map's own SVG file block, so the file-block changes to
   `system-map.tsx` below are currently unseen.
+- `src/levels.tsx` is the solo5-mac page's level bars: EVA-UI's
+  `level-bars.tsx` (with `progress.tsx` and `evangelion-meter.css`, which
+  it uses, both unchanged) showing the Fibonacci sequence mod 100, one
+  column per second since the page loaded. `vite.levels.config.ts` builds
+  it on its own into `../js/eva/eva-levels.js` and `eva-levels.css`, so
+  the solo5-mac page doesn't load the maps; `src/levels.css` gives it the
+  site's palette and the few base EVA-UI rules it needs.
 - `src/site.css` sets EVA-UI's colour and font variables to the site's
   palette and DepartureMono.
 - `src/components/evangelion/` is EVA-UI's source as its shadcn registry
