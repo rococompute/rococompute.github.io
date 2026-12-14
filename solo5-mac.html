@@ -47,7 +47,6 @@
           <span class="ph ph-github-logo" aria-hidden="true"></span>
         </a>
       </header>
-      <div id="fib-levels" class="rc-levels"></div>
       <h2 id="tldr"><a class="section-link" href="#tldr">TLDR</a></h2>
       <p>In order to leverage <a href="https://mirage.io/">MirageOS</a> unikernels, some changes were needed to <a href="https://github.com/Solo5/solo5">Solo5</a> (a secure environment for running unikernels) to work on an ARM-based Macbook. The rest of this page explains what and why unikernels as well as how it ties into the <a href="/">Rococompute</a> stack.</p>
       <h2 id="unikernels"><a class="section-link" href="#unikernels">Unikernels</a></h2>
@@ -64,6 +63,7 @@
       <h2 id="verified-security"><a class="section-link" href="#verified-security">Verified security</a></h2>
       <p>The justification behind having <a href="/soma.html">Soma</a> start as a fork of Rocq is that Rocq itself is written in OCaml, meaning plugging in tools such as MirageOS (it itself an OCaml project) can be more a native feature of the stack instead of a separate tool incorporated with "yet another language".</p>
       <p>In conjunction with a <a href="/soma.html#context">dependently typed language</a>, the goal is to fully verify the code-generated products (namely applications running in unikernels) instead of augmenting formal verification to existing tools. Standing on top of the shoulders of giants (ie <a href="https://reasonml.github.io/">ReasonML</a>), Soma can eventually be a verifiable isomorphic programming framework.</p>
+      <div id="fib-levels" class="rc-levels"></div>
     </div>
   </body>
 </html>
