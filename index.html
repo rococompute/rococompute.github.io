@@ -21,6 +21,11 @@
           .home-header .eu-seg { grid-row: 2; grid-column: 1 / -1; margin-bottom: 1em; }
       }
 
+      /* Wider than a tablet: the content takes 80% of the screen. */
+      @media (min-width: 1025px) {
+          #content { max-width: 80vw; }
+      }
+
       .home-header h1 {
           font-size: min(2em, 9vw);
       }
