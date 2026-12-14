@@ -3896,13 +3896,13 @@ export function EvaTopoMap({
   const viewOptions: { id: TopoViewPreset; label: string }[] = hasLayers
     ? [
         { id: "3d", label: "ABOVE" }, // rococompute.github.io: was "3D"
-        { id: "top", label: "TOP" },
+        // rococompute.github.io: no TOP view button
         { id: "low", label: "LOW" },
         { id: "stack", label: "STACK" },
       ]
     : [
         { id: "3d", label: "ABOVE" }, // rococompute.github.io: was "3D"
-        { id: "top", label: "TOP" },
+        // rococompute.github.io: no TOP view button
         { id: "low", label: "LOW" },
       ];
 
