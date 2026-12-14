@@ -1,4 +1,5 @@
 import { EvaSystemMap, type EvaSystemMapData, type SystemMapLink, type SystemMapNode } from "./components/evangelion/system-map";
+import { ICONS } from "./icons";
 import { project } from "./projects";
 
 // The projects laid out like EVA-UI's Fleet example (systemMapFleet): a hub
@@ -31,6 +32,7 @@ PROJECTS.forEach((p) => {
     status: "ok",
     meta: [p.tagline.toUpperCase()],
     href: p.page,
+    icon: ICONS[p.id],
   });
   links.push({ from: "hub", to: p.id, weight: 3 });
 });

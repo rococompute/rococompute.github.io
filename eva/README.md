@@ -21,4 +21,6 @@ topographic map with Three.js, only once 3D is chosen).
   palette, as the canvas can't read CSS variables; and `system-map.tsx`'s
   corner block reads a clicked node as its name alone, without "NODE : "
   or the KIND and STATUS lines, and links a node's optional `href` under
-  it as CLICK HERE TO LEARN MORE.
+  it as CLICK HERE TO LEARN MORE; a node's optional `icon` (SVG path
+  data) is drawn left of its label. `src/icons.ts` holds the project
+  list's Phosphor icons (MIT License) as path data.
