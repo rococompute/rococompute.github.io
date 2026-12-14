@@ -1,17 +1,17 @@
 // "What is this?": the popover the info icon in every page's header opens
 // (<button class="info-toggle" popovertarget="about">, in each page beside
 // the octocat; styles.css styles both). On a project page with a short
-// "what is it" section (BLURBS: the heading's id), it shows that section's
-// text; elsewhere, the site's short, medium and long answers, as EVA-UI's
+// answer of its own (BLURBS, by the page's path), it shows that; elsewhere,
+// the site's short, medium and long answers, as EVA-UI's
 // Accordion: native <details> sharing a name, so one opens at a time. Load
 // it after the header; it adds the popover to #content and places it under
 // the icon, as wide as the content column, scrolling with the page.
 (() => {
   const BLURBS = {
-    "/agora.html": "what-is-it",
-    "/browser.html": "what-is-it",
-    "/kykeon.html": "what-is-kykeon",
-    "/solo5-mac.html": "tldr",
+    "/agora.html": `<p>Agora provides a runtime and service for <a href="/kykeon.html">Kykeon</a> unikernels in <a href="/pantheon.html">Pantheon</a> markets.</p>`,
+    "/browser.html": `<p>It's <a href="https://github.com/ungoogled-software/ungoogled-chromium">ungoogled-chromium</a> in a <a href="https://github.com/solo5/solo5">solo5</a> unikernel.</p>`,
+    "/kykeon.html": `<p>Kykeon is a project for <a href="#coding-agents">coding agents</a> in <a href="#formally-verified">formally verified</a> <a href="#unikernels">unikernels</a>.</p>`,
+    "/solo5-mac.html": `<p>In order to leverage <a href="https://mirage.io/">MirageOS</a> unikernels, some changes were needed to <a href="https://github.com/Solo5/solo5">Solo5</a> (a secure environment for running unikernels) to work on an ARM-based Macbook. The rest of this page explains what and why unikernels as well as how it ties into the <a href="/">Rococompute</a> stack.</p>`,
   };
   const toggle = document.querySelector(".info-toggle");
   const content = document.getElementById("content");
@@ -22,20 +22,6 @@
   about.setAttribute("aria-label", "What is this?");
   about.setAttribute("popover", "");
 
-  // the page's own short answer: what follows its heading, up to the next
-  // heading (the page is parsed by the time it's opened)
-  const blurb = () => {
-    const heading = document.getElementById(BLURBS[location.pathname] ?? "");
-    if (heading?.tagName !== "H2") return null;
-    const panel = document.createElement("div");
-    panel.className = "eu-acc-panel";
-    panel.style.padding = "12px 14px 14px";
-    panel.style.borderTop = "0";
-    for (let n = heading.nextElementSibling; n && !/^H[1-6]$/.test(n.tagName); n = n.nextElementSibling) {
-      if (n.tagName === "P") panel.append(n.cloneNode(true));
-    }
-    return panel.childElementCount ? panel : null;
-  };
   const own = BLURBS[location.pathname];
   const accordion = `
     <details class="eu-acc-item" name="length" open>
@@ -60,22 +46,19 @@
     </div>
     </details>
 `;
-  about.innerHTML = own ? "" : accordion;
+  if (own) {
+    // the page's own short answer, in one panel
+    const panel = document.createElement("div");
+    panel.className = "eu-acc-panel";
+    panel.style.padding = "12px 14px 14px";
+    panel.style.borderTop = "0";
+    panel.innerHTML = own;
+    about.append(panel);
+  } else about.innerHTML = accordion;
   const header = toggle.closest("header");
   if (header) header.after(about);
   else content.prepend(about);
 
-  // filled when first opened, so the section is there to copy
-  if (own)
-    about.addEventListener(
-      "beforetoggle",
-      () => {
-        const panel = blurb();
-        if (panel) about.append(panel);
-        else about.innerHTML = accordion;
-      },
-      { once: true },
-    );
 
   const place = () => {
     const icon = toggle.getBoundingClientRect();
@@ -90,6 +73,10 @@
     if (e.newState === "open") place();
   });
   about.addEventListener("toggle", (e) => toggle.setAttribute("aria-expanded", String(e.newState === "open")));
+  // a link in it closes it as it's followed (to this page's sections too)
+  about.addEventListener("click", (e) => {
+    if (e.target instanceof Element && e.target.closest("a[href]") && about.matches(":popover-open")) about.hidePopover();
+  });
   addEventListener("resize", () => {
     if (about.matches(":popover-open")) place();
   });
