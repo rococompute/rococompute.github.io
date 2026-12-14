@@ -1,8 +1,10 @@
 // Shows the Projects map the 2D/3D segmented control asks for: EVA-UI's
 // System Map for 2D, its Topographic Map for 3D. The topographic map and
 // Three.js are a separate chunk, fetched the first time 3D is chosen.
-// Narrower than a tablet the map is always 2D (index.html hides the control
-// there); the control's choice applies again if the window widens.
+// Narrower than a tablet, or without WebGL, the map is always 2D and
+// index.html hides the control; the control's choice applies again if the
+// window widens. The view shown is mirrored on <body data-view>, which
+// index.html uses to spread the 3D map across the whole window.
 import { lazy, StrictMode, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import SystemMapView from "./SystemMapView";
@@ -14,6 +16,15 @@ const radios = () => [...document.querySelectorAll<HTMLInputElement>('input[name
 const chosen = () => radios().find((r) => r.checked)?.value ?? "2d";
 // Keep in step with index.html's (max-width: 767px) rule.
 const narrow = window.matchMedia("(max-width: 767px)");
+const hasWebGL = (() => {
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
+  } catch {
+    return false;
+  }
+})();
+if (!hasWebGL) document.documentElement.dataset.no3d = "";
 
 function ProjectMaps() {
   const [picked, setPicked] = useState(chosen);
@@ -28,7 +39,10 @@ function ProjectMaps() {
       narrow.removeEventListener("change", resize);
     };
   }, []);
-  const view = isNarrow ? "2d" : picked;
+  const view = isNarrow || !hasWebGL ? "2d" : picked;
+  useEffect(() => {
+    document.body.dataset.view = view;
+  }, [view]);
   return view === "3d" ? (
     <Suspense fallback={<div className="rc-maps-loading">LOADING TERRAIN…</div>}>
       <TopoView />
