@@ -1,0 +1,53 @@
+/* EVA-UI's logic flow in the site's palette (styles.css, Solarized): mint
+   cells and lines that fall to the green of the solo5-mac page's levels,
+   on the page background without the CRT tube's black and vignette. Its
+   text is skeleton bars: src/skeleton.woff (scripts/skeleton-font.py) draws
+   every character as a bar as wide as DepartureMono's, and a space blank. */
+@font-face {
+  font-family: "Rococompute Skeleton";
+  src: url("./skeleton.woff") format("woff");
+}
+.rc-flow {
+  --eva-type: "Rococompute Skeleton";
+  margin: 1.5em 0;
+}
+.rc-flow-frame { height: 380px; }
+.rc-flow .eu-flow {
+  --eu-flow-mint: #2aa198;
+  --eu-flow-mint-ink: #2aa198;
+  --eu-flow-mint-line: #2aa198;
+  --eu-flow-mint-glow: rgba(42, 161, 152, 0.45);
+  --eu-flow-red: #859900;
+  --eu-flow-red-ink: #859900;
+  --eu-flow-red-line: #859900;
+  --eu-flow-red-glow: rgba(133, 153, 0, 0.45);
+  background: transparent;
+}
+.rc-flow .eu-flow::after { display: none; }
+
+/* Undoing, the packets run back up their links, at the undo's pace. */
+.rc-flow-frame[data-undo] .eu-flow .eu-flow-packet {
+  animation-name: eu-flow-packet-rev;
+  animation-duration: calc(var(--eu-flow-travel, 200ms) / 2);
+}
+.rc-flow-frame[data-undo] .eu-flow .eu-flow-packet[data-dir="rev"] { animation-name: eu-flow-packet; }
+
+@media (max-width: 600px) {
+  .rc-flow-frame { height: 240px; }
+}
+
+/* Only the text inside a border stays (the tags on the stacks, the listings
+   in their boxes): no stack names (DMAsys, SYNCsys, KRsys), MAIN banner,
+   Q-prog title or Q-prog's section notes beside its box. The labels beside
+   the cells shrink to nothing rather than go, since the links start at
+   their ends: they then start beside the cell, as they do from EVA-UI's
+   unlabelled cells. */
+.rc-flow :is(.eu-flow-name, .eu-flow-banner, .eu-flow-listing-title) { display: none; }
+.rc-flow .eu-flow-listing-side .eu-flow-section { visibility: hidden; }
+.rc-flow .eu-flow .eu-flow-label { font-size: 0; }
+
+/* hidden for the frame it takes to measure the nodes and spread them */
+.rc-flow-frame[data-measuring] { visibility: hidden; }
+
+/* the trace panel's copies of Q-prog's ports (src/flow.tsx) leave no mark */
+.rc-flow .react-flow__node[data-id="trace"] .eu-flow-port { display: none; }

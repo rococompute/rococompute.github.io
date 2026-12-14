@@ -49,9 +49,22 @@ topographic map with Three.js, only once 3D is chosen).
 - `src/wave.tsx` is the Kykeon page's waveform: EVA-UI's `waveform.tsx`
   (with `evangelion-waveform.css`, both unchanged) bare, full width, at
   phase 0. `src/wave.css` gives it the site's palette.
-- `vite.pages.config.ts` builds those five apart from the maps, into
-  `../js/eva/eva-levels.*`, `eva-strips.*`, `eva-wave.*`, `eva-scope.*`
-  and `eva-connectors.*` with a shared React chunk (`eva-pages-*`), so those pages don't load the maps.
+- `src/flow.tsx` is the Agora page's logic flow: EVA-UI's `flow.tsx`
+  (with `evangelion-flow.css`, both unchanged; it runs on React Flow,
+  `@xyflow/react`, MIT License) on its sample graph, playing its docs
+  demo's intrusion in a loop: the intrusion at the demo's pace, a 0.5 s
+  hold, undone in reverse at twice the pace, packets running
+  backwards, and another 0.5 s hold. The trace panel on the right is
+  moved clear of Q-prog and shortened, and falls and recovers with
+  Q-prog instead of always showing fallen; every node is framed whole,
+  spread sideways to fill the frame's width. Only bordered text shows (no
+  names, banner, title, notes or cell labels), and that as skeleton bars:
+  `src/skeleton.woff`, built by `scripts/skeleton-font.py`.
+  `src/flow.css` gives it the site's palette, cells falling to the
+  solo5-mac page's green rather than red.
+- `vite.pages.config.ts` builds those six apart from the maps, into
+  `../js/eva/eva-levels.*`, `eva-strips.*`, `eva-wave.*`, `eva-scope.*`,
+  `eva-connectors.*` and `eva-flow.*` with a shared React chunk (`eva-pages-*`), so those pages don't load the maps.
 - `src/site.css` sets EVA-UI's colour and font variables to the site's
   palette and DepartureMono.
 - `src/components/evangelion/` is EVA-UI's source as its shadcn registry
