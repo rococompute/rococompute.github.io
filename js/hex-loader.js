@@ -148,16 +148,12 @@
         }
       }
     }
-    // the cells standing for the 3D map's markers, in their colours, ringed
-    // in white (Agora's blue is the field's own)
+    // the cells standing for the 3D map's markers, in their colours
     for (const p of pegs || []) {
       ctx.beginPath();
       hexPath(p.x, p.y, r * 0.9);
       ctx.fillStyle = p.color;
       ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = "#ffffff";
-      ctx.stroke();
     }
     // the mesh on top
     ctx.lineWidth = 1;
@@ -239,9 +235,6 @@
         lc.closePath();
         lc.fillStyle = p.color;
         lc.fill();
-        lc.lineWidth = 1.5 * (1 - e);
-        lc.strokeStyle = "#ffffff";
-        if (e < 1) lc.stroke();
       }
       if (t < 1) requestAnimationFrame(frame);
       else layer.remove();
