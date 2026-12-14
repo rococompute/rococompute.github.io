@@ -15,10 +15,10 @@ topographic map with Three.js, only once 3D is chosen).
   `src/TopoView.tsx` lay them out; the 3D map picks one of four
   terrains EVA-UI's docs preview offers (not its flat plane) at random
   each time it mounts.
-- `src/SystemMapView.tsx` shows a clicked node's name, description and
-  link as HTML headings over the top of the 2D map; `src/site.css` hides
-  the map's own SVG file block, so the file-block changes to
-  `system-map.tsx` below are currently unseen.
+- `src/SystemMapView.tsx` shows a clicked node's name (with its icon) and
+  link, or the centre's description, as HTML headings over the top of the
+  2D map; `src/site.css` hides the map's own SVG file block, so the
+  file-block changes to `system-map.tsx` below are currently unseen.
 - `src/levels.tsx` is the solo5-mac page's level bars: EVA-UI's
   `level-bars.tsx` (with `progress.tsx` and `evangelion-meter.css`, which
   it uses, both unchanged) drawn as EVA-UI's docs example (five disks
@@ -46,6 +46,9 @@ topographic map with Three.js, only once 3D is chosen).
   the view and zoom buttons into instead of over the map (the page puts
   them in its header). The 3D view button reads ABOVE, and there is no TOP
   button.
+- `system-map.tsx` nodes take an optional `note`, a line wrapped under
+  the label (the 2D map puts each project's description there); in the
+  clusters layout group hubs then grow to fit it, `noteWidth` wide.
 - `system-map.tsx` also takes `groupAt`: fixed centres for the clusters
   layout's groups, which the 2D map uses at 500 px and narrower to stand
   the projects in a tall two-column rectangle instead of a hexagon.

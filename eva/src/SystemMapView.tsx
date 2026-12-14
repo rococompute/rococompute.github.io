@@ -32,6 +32,7 @@ PROJECTS.forEach((p) => {
     hub: true,
     status: "ok",
     meta: [p.tagline.toUpperCase()],
+    note: p.tagline,
     href: p.page,
     icon: ICONS[p.id],
   });
@@ -47,12 +48,12 @@ const system: EvaSystemMapData = {
 };
 
 // What the clicked node shows, as page headings over the top of the map
-// (src/site.css hides the map's own SVG file block): its name as an h2, its
-// description as an h3, and a link to its page; a project's Phosphor icon
-// follows its name.
-const INFO: Record<string, { title: string; description: string; href?: string; icon?: string }> = {
+// (src/site.css hides the map's own SVG file block): its name as an h2 with
+// a project's Phosphor icon after it, and a project's link, or the centre's
+// description as an h3. A project's description is in its node instead.
+const INFO: Record<string, { title: string; description?: string; href?: string; icon?: string }> = {
   hub: { title: "PROJECTS", description: "Click on a node to learn more" },
-  ...Object.fromEntries(PROJECTS.map((p) => [p.id, { title: p.name, description: p.tagline, href: p.page, icon: ICONS[p.id] }])),
+  ...Object.fromEntries(PROJECTS.map((p) => [p.id, { title: p.name, href: p.page, icon: ICONS[p.id] }])),
 };
 
 // 500 px and narrower: a tall rectangle in two columns instead of the
@@ -63,8 +64,11 @@ const INFO: Record<string, { title: string; description: string; href?: string; 
 // plate at 0,0. Soma and Kykeon sit a little further out than the corners
 // so the bars from the centre to Browser and Pantheon pass beside them, not
 // through them.
-const CORNER = 80;
-const SIDE = 108;
+// The nodes there are narrower (PHONE_NOTE_WIDTH), their descriptions on
+// up to three lines.
+const PHONE_NOTE_WIDTH = 160;
+const CORNER = 88;
+const SIDE = 127;
 const TALL: Record<string, { x: number; y: number }> = {
   browser: { x: -CORNER, y: -300 },
   agora: { x: CORNER, y: -300 },
@@ -89,6 +93,7 @@ export default function SystemMapView() {
       <EvaSystemMap
         {...system}
         groupAt={isPhone ? TALL : undefined}
+        noteWidth={isPhone ? PHONE_NOTE_WIDTH : 215}
         onSelect={(node) => setSelected(node?.id ?? null)}
         aria-label="Rococompute projects as a system map"
       />
@@ -102,7 +107,7 @@ export default function SystemMapView() {
               </svg>
             ) : null}
           </h2>
-          <h3>{info.description}</h3>
+          {info.description ? <h3>{info.description}</h3> : null}
           {info.href ? <a href={info.href}>Click here to learn more</a> : null}
         </div>
       ) : null}

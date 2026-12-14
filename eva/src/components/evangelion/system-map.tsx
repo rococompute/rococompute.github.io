@@ -66,6 +66,12 @@ export interface SystemMapNode {
   value?: string;
   /** extra lines for the file block when the node is selected */
   meta?: string[];
+  /**
+   * rococompute.github.io: a line of text under the label, wrapped to the
+   * slab's width. In the clusters layout, group hubs grow to hold the
+   * longest one (see `noteWidth`).
+   */
+  note?: string;
   /** rococompute.github.io: an icon drawn right of the label, as SVG path data on a 256 x 256 grid */
   icon?: string;
   /** rococompute.github.io: a link the file block offers under the meta lines when the node is selected */
@@ -112,6 +118,8 @@ export interface EvaSystemMapData {
    * round it; the drawing is then not widened to 640 units.
    */
   groupAt?: Record<string, { x: number; y: number }>;
+  /** rococompute.github.io: the width, in drawing units, of group hubs whose nodes carry a `note` (default 190) */
+  noteWidth?: number;
 }
 
 export interface EvaSystemMapProps extends EvaSystemMapData {
@@ -287,6 +295,23 @@ function layoutTriad(data: EvaSystemMapData, compact: boolean): Layout {
   };
 }
 
+/* rococompute.github.io: notes under slab labels */
+// side margin for notes, wide enough to clear a cut corner
+const NOTE_PAD = 30;
+const NOTE_LEAD = 1.3;
+const noteFsOf = (fs: number) => Math.max(8.5, fs * 0.74);
+/** greedy word wrap by the site font's advance (0.676 em with letter-spacing) */
+function wrapNote(note: string, width: number, fs: number): string[] {
+  const per = Math.max(4, Math.floor(width / (fs * 0.676)));
+  const lines: string[] = [];
+  for (const word of note.split(/\s+/).filter(Boolean)) {
+    const last = lines[lines.length - 1];
+    if (last !== undefined && last.length + 1 + word.length <= per) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  return lines;
+}
+
 function slabSize(count: number) {
   if (count <= 12) return { w: 96, h: 40, fs: 13 };
   if (count <= 24) return { w: 84, h: 34, fs: 12 };
@@ -322,7 +347,13 @@ function layoutClusters(data: EvaSystemMapData, compact: boolean, mode: "cluster
   const core = data.nodes.find((n) => n.id === data.center);
   const outer = data.nodes.filter((n) => n.id !== data.center);
   const size = slabSize(outer.length);
-  const hubSize = { w: Math.round(size.w * 1.22), h: Math.round(size.h * 1.22) };
+  // rococompute.github.io: hubs with notes are as wide as `noteWidth` and
+  // as tall as the label and the longest note's lines need
+  const hubFs = size.fs + 1;
+  const noteRows = Math.max(0, ...outer.map((n) => (n.note ? wrapNote(n.note, (data.noteWidth ?? 190) - NOTE_PAD, noteFsOf(hubFs)).length : 0)));
+  const hubSize = noteRows
+    ? { w: data.noteWidth ?? 190, h: Math.round(hubFs * 1.3 + noteRows * noteFsOf(hubFs) * NOTE_LEAD + 22) }
+    : { w: Math.round(size.w * 1.22), h: Math.round(size.h * 1.22) };
   const coreBox = core ? { x: 0, y: 0, w: Math.max(150, core.label.length * 13 + 40), h: 44 } : null;
   const placed: Placed[] = [];
   const frames: Frame[] = [];
@@ -567,6 +598,7 @@ export function EvaSystemMap({
   plate,
   layout = "auto",
   groupAt,
+  noteWidth,
   selected,
   defaultSelected = null,
   onSelect,
@@ -579,9 +611,9 @@ export function EvaSystemMap({
 }: EvaSystemMapProps) {
   const kind = resolveLayout({ nodes, center, layout });
   const L = useMemo(() => {
-    const data = { nodes, links, groups, center, layout, groupAt };
+    const data = { nodes, links, groups, center, layout, groupAt, noteWidth };
     return kind === "triad" ? layoutTriad(data, compact) : layoutClusters(data, compact, kind);
-  }, [nodes, links, groups, center, layout, kind, compact, groupAt]);
+  }, [nodes, links, groups, center, layout, kind, compact, groupAt, noteWidth]);
 
   const [internalSel, setInternalSel] = useState<string | null>(defaultSelected);
   const sel = selected !== undefined ? selected : internalSel;
@@ -884,7 +916,15 @@ export function EvaSystemMap({
           }
           const big = L.kind === "triad";
           const hasValue = !!n.value && p.h >= p.fs * 2.3;
-          const ly = hasValue ? p.y - p.fs * 0.12 : p.y + p.fs * 0.36;
+          // rococompute.github.io: with a note, the label and the note's
+          // lines are centred together as one block (cap heights ~0.72 em)
+          const noteFs = noteFsOf(p.fs);
+          const noteLines = n.note ? wrapNote(n.note, p.w - NOTE_PAD, noteFs) : [];
+          const noteGap = p.fs * 0.6;
+          const block = p.fs * 0.72 + (noteLines.length ? noteGap + noteFs * 0.72 + (noteLines.length - 1) * noteFs * NOTE_LEAD : 0);
+          const ly = noteLines.length
+            ? p.y - block / 2 + p.fs * 0.72
+            : hasValue ? p.y - p.fs * 0.12 : p.y + p.fs * 0.36;
           const vfs = big ? 12 : Math.max(8.5, p.fs * 0.74);
           // the label sits off any cut corner so it reads centred in the solid part
           const lift = big && p.cuts.length === 1 ? (p.cuts[0].startsWith("t") ? p.h * 0.1 : -p.h * 0.1) : 0;
@@ -970,6 +1010,18 @@ export function EvaSystemMap({
                   </>
                 );
               })()}
+              {noteLines.map((line, i) => (
+                <text
+                  key={i}
+                  className="eu-sm-slab-value eu-sm-slab-note"
+                  x={f1(p.x)}
+                  y={f1(ly + lift + noteGap + noteFs * 0.72 + i * noteFs * NOTE_LEAD)}
+                  textAnchor="middle"
+                  style={{ "--fs": noteFs } as CSSProperties}
+                >
+                  {line}
+                </text>
+              ))}
               {hasValue && (
                 <text
                   className="eu-sm-slab-value"
