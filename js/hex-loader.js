@@ -14,6 +14,10 @@
 // The script makes its own overlay, so the page shows as usual without
 // JavaScript or with reduced motion. Load it at the top of <body>, without
 // defer, so the field is up before the page draws. A click or key skips it.
+//
+// While it covers the page, <html data-loading> is set; when it starts to
+// fade, that goes and an "rc-loaded" event fires on window (index.html's
+// info icon waits for it).
 (() => {
   const DURATION = 1; // seconds for the front to cover the page
   const HOLD = 0.4; // seconds the covered field stays before fading
@@ -61,6 +65,7 @@
     overlay.remove();
     return;
   }
+  document.documentElement.dataset.loading = "";
 
   // value noise for the front's edge: hashed lattice, smoothstep blend
   const hash2 = (x, y) => {
@@ -252,6 +257,8 @@
     removeEventListener("keydown", finish);
     overlay.classList.add("hex-loader-done");
     setTimeout(() => overlay.remove(), FADE);
+    delete document.documentElement.dataset.loading;
+    dispatchEvent(new Event("rc-loaded"));
   };
   const tick = (now) => {
     if (!start) start = last = now;

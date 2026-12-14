@@ -6,6 +6,22 @@
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/fonts/phosphor/style.css" />
     <link rel="stylesheet" href="/js/eva/eva-maps.css" />
+    <script>
+      // Coming from a content page (a link from one, or back to this page
+      // after leaving it for one), the info icon starts out of its place, to
+      // slide back in (the script at the end of <body>). Set here, before the
+      // header draws.
+      (() => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        let from = sessionStorage.getItem("rc-left-home") !== null;
+        sessionStorage.removeItem("rc-left-home");
+        try {
+          const r = new URL(document.referrer);
+          if (r.origin === location.origin && !/^\/(index\.html)?$/.test(r.pathname)) from = true;
+        } catch {}
+        if (from) document.documentElement.dataset.infoSlide = "wait";
+      })();
+    </script>
     <style>
       .home-header {
           display: grid;
@@ -71,6 +87,59 @@
       }
 
       .info-toggle[aria-expanded="true"] { color: #859900; }
+
+      /* Content pages have no info icon: leaving for one, it slides out of
+         its place to the right; coming back, it slides in from the right
+         (html[data-info-slide], the script in <head> and js/to-project.js). It is clipped to its place meanwhile, so it doesn't cross
+         the octocat. */
+      html[data-info-slide] .info-toggle { clip-path: inset(0); }
+      /* its width, and the space to the right of it in its place */
+      .info-toggle .ph-info { --rc-info-off: calc(100% + 8px); }
+      html[data-info-slide="wait"] .info-toggle .ph-info { transform: translateX(var(--rc-info-off)); }
+      html[data-info-slide="in"] .info-toggle .ph-info {
+          animation: rc-info-in 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      html[data-info-slide="out"] .info-toggle .ph-info {
+          animation: rc-info-out 0.25s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+      }
+      @keyframes rc-info-in {
+          from { transform: translateX(var(--rc-info-off)); }
+      }
+      @keyframes rc-info-out {
+          to { transform: translateX(var(--rc-info-off)); }
+      }
+
+      /* Leaving for a project's page (js/to-project.js): all but the title
+         and the octocat fades, as the project's icon and name, lifted into
+         .rc-fly over the page, move into the title after the caret. In the
+         title, its new end's icon and name stay unseen (.rc-fly-dest) until
+         a copy of the title (.rc-fly-title, showing only them) lands on
+         them. */
+      html[data-leaving] :is(#project-maps, .home-header .map-tools) {
+          opacity: 0;
+          transition: opacity 350ms ease;
+          pointer-events: none;
+      }
+      .rc-fly {
+          position: fixed;
+          inset: 0;
+          z-index: 1001;
+          pointer-events: none;
+      }
+      .rc-fly > svg {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          overflow: visible;
+      }
+      .rc-fly-dest { visibility: hidden; }
+      .rc-fly-title {
+          position: fixed;
+          margin: 0;
+      }
+      .rc-fly-title > :not(.rc-fly-dest) { visibility: hidden; }
+      .rc-fly-title > .rc-fly-dest { visibility: visible; }
 
       /* EVA-UI's Tooltip in the site's palette: a dark slab under the icon
          with a green frame, on hover and keyboard focus. */
@@ -403,6 +472,7 @@
       <!-- EVA-UI's System Map (2D) or Topographic Map (3D), built from eva/ -->
       <div id="project-maps" class="rc-maps"></div>
       <script type="module" src="/js/eva/eva-maps.js"></script>
+      <script src="/js/to-project.js"></script>
     </div>
   </body>
 </html>

@@ -54,6 +54,12 @@ a:hover {
     }
 }
 
+/* A project page reached from the home page's move into its title
+   (js/arrive.js): all but the title stays unseen until the page unfurls. */
+html[data-arriving] #content > :not(.page-header) {
+    opacity: 0;
+}
+
 #content > ul {
     padding-inline-start: 0;
     list-style-position: inside;
