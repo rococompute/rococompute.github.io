@@ -3,11 +3,11 @@ import { EvaTopoMap, type EvaTopoMarker, type TopoSurface, type TopoTerrainFeatu
 import { ICONS } from "./icons";
 import { PROJECTS } from "./projects";
 
-// The terrain is one of the five EVA-UI's Topographic Map docs preview
-// offers, chosen at random each time the map mounts (each page load, and each
-// switch back to 3D). Himalayas, Hakone and Mt. Fuji are real elevation,
-// fetched as Terrarium tiles from AWS's open elevation dataset; Tokyo-3 is
-// the docs' procedural caldera; flat is a plane.
+// The terrain is one of four EVA-UI's Topographic Map docs preview offers
+// (all but its flat plane), chosen at random each time the map mounts (each
+// page load, and each switch back to 3D). Himalayas, Hakone and Mt. Fuji are
+// real elevation, fetched as Terrarium tiles from AWS's open elevation
+// dataset; Tokyo-3 is the docs' procedural caldera.
 const TOKYO3_FEATURES: TopoTerrainFeature[] = [
   { kind: "caldera", x: 0.02, z: 0.04, height: 1120, radius: 0.44, rim: 0.3 },
   { kind: "ridge", x: -0.1, z: -0.68, height: 1240, radius: 0.42, angle: 14, aspect: 3 },
@@ -21,7 +21,6 @@ const TERRAINS: Record<string, TopoSurface> = {
   tokyo3: { type: "custom", seed: 3, radiusKm: 10, range: [0, 1850], roughness: 0.56, octaves: 5, features: TOKYO3_FEATURES },
   hakone: { type: "geo", lat: 35.2324, lng: 139.0246, radiusKm: 9 },
   fuji: { type: "geo", lat: 35.3606, lng: 138.7274, radiusKm: 12 },
-  flat: "flat",
 };
 
 // The projects' markers, the same on every terrain: hover for the one-line

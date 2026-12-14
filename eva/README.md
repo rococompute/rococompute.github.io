@@ -12,8 +12,9 @@ topographic map with Three.js, only once 3D is chosen).
 - `src/main.tsx` mounts into `#project-maps` and follows the
   `project-view` radio buttons.
 - `src/projects.ts` lists the projects; `src/SystemMapView.tsx` and
-  `src/TopoView.tsx` lay them out; the 3D map picks one of the five
-  terrains EVA-UI's docs preview offers at random each time it mounts.
+  `src/TopoView.tsx` lay them out; the 3D map picks one of four
+  terrains EVA-UI's docs preview offers (not its flat plane) at random
+  each time it mounts.
 - `src/site.css` sets EVA-UI's colour and font variables to the site's
   palette and DepartureMono.
 - `src/components/evangelion/` is EVA-UI's source as its shadcn registry
