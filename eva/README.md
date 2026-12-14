@@ -103,7 +103,8 @@ topographic map with Three.js, only once 3D is chosen).
   click. Its `markerTone` draws every marker in
   one tone without rebuilding the terrain: switching to 2D, the markers
   turn blue and `src/flight.ts` gives their cards the 2D map's node
-  form where they are, then moves them onto its nodes before the rest of
+  form where they are (the icon and name growing into the node's,
+  centred, the detail line giving way to the node's wrapped note), then moves them onto its nodes before the rest of
   it fades in; switching to 3D runs that the other way, the nodes
   taking a card's shape where they are, then moving as they take their
   markers' colours (`src/projects.ts` has each project's tone) over the

@@ -5,8 +5,10 @@
 //   2. all six marker cards show at once, where the 3D map would put each
 //      one's card on hover, leader line and all;
 //   3. the 3D map fades away as the cards, where they are, take the 2D map's
-//      node form: its size, cut corner and centred text, blue fill, dark
-//      text, green border; then they move to their nodes;
+//      node form: its size, cut corner, blue fill, dark text, green
+//      border, and its text (the icon and name growing into the node's,
+//      centred, the detail line giving way to the node's note); then they
+//      move to their nodes;
 //   4. the nodes show in their place and the rest of the 2D map fades in.
 // 2D → 3D runs the other way, also changing shape before moving: the rest
 // of the 2D map fades out; the nodes, where they are, take a card's shape
@@ -40,7 +42,18 @@ const TERRAIN_WAIT_MS = 3000; // longest wait for the 3D map's terrain
 
 type Rgba = [number, number, number, number];
 type Box = { x: number; y: number; w: number; h: number };
-type Node = { box: Box; points: [number, number][]; stroke: number };
+/** A node's text, from its box's top left, as the card's text becomes it:
+ *  its icon, its name (and the name's size in pixels), and its note's lines
+ *  (copied into the card) and their bounds. */
+type NodeText = {
+  icon: Box | null;
+  name: Box | null;
+  nameFs: number;
+  note: Box | null;
+  notes: SVGTextElement[];
+  ctm: DOMMatrix;
+};
+type Node = { box: Box; points: [number, number][]; stroke: number; text: NodeText };
 
 interface Card {
   page: string;
@@ -53,6 +66,17 @@ interface Card {
   /** its size as a 3D card, and its text's */
   size: { w: number; h: number };
   text: { w: number; h: number; left: number; top: number };
+  /** the parts of its text that become the node's, where they sit in the
+   *  3D card (from its top left), and the name's size in pixels and width
+   *  with the node's letter-spacing */
+  parts: { icon: SVGSVGElement | null; name: HTMLElement; detail: HTMLElement };
+  at: { icon: Box | null; name: Box; detail: Box };
+  nameFs: number;
+  nameW: number;
+  /** the node's note, copied in as the card's detail gives way to it */
+  note: SVGSVGElement;
+  noteG: SVGGElement;
+  noted: boolean;
 }
 
 const root = document.documentElement;
@@ -136,7 +160,43 @@ function node(page: string): Node | null {
     const p = shape.points.getItem(i).matrixTransform(ctm);
     points.push([(p.x - box.x) / box.w, (p.y - box.y) / box.h]);
   }
-  return { box, points, stroke };
+  return { box, points, stroke, text: nodeText(shape, ctm, box) };
+}
+
+function nodeText(shape: SVGPolygonElement, ctm: DOMMatrix, box: Box): NodeText {
+  const slab = shape.parentElement!;
+  const rel = (r: DOMRect): Box => ({ x: r.left - box.x, y: r.top - box.y, w: r.width, h: r.height });
+  const label = slab.querySelector<SVGTextElement>("text.eu-sm-slab-label");
+  // the icon's own square (system-map.tsx: translate, then scale from 256),
+  // not its glyph's bounds, to match the card's icon box
+  const iconPath = slab.querySelector<SVGGraphicsElement>(".eu-sm-slab-icon");
+  let icon: Box | null = null;
+  const m = iconPath?.transform.baseVal.consolidate()?.matrix;
+  if (m) {
+    const o = new DOMPoint(m.e, m.f).matrixTransform(ctm);
+    const size = m.a * 256 * ctm.a;
+    icon = { x: o.x - box.x, y: o.y - box.y, w: size, h: size };
+  }
+  const notes = [...slab.querySelectorAll<SVGTextElement>("text.eu-sm-slab-note")];
+  let note: Box | null = null;
+  for (const n of notes) {
+    const r = rel(n.getBoundingClientRect());
+    note = note
+      ? (() => {
+          const x = Math.min(note.x, r.x);
+          const y = Math.min(note.y, r.y);
+          return { x, y, w: Math.max(note.x + note.w, r.x + r.w) - x, h: Math.max(note.y + note.h, r.y + r.h) - y };
+        })()
+      : r;
+  }
+  return {
+    icon,
+    name: label ? rel(label.getBoundingClientRect()) : null,
+    nameFs: label ? (parseFloat(getComputedStyle(label).fontSize) || 0) * ctm.a : 0,
+    note,
+    notes,
+    ctm,
+  };
 }
 
 /** The cards, as 3D cards (blue), measured and not yet shown. */
@@ -175,13 +235,54 @@ function build(): { layer: HTMLElement; cards: Card[] } {
     const leader = document.createElementNS("http://www.w3.org/2000/svg", "path");
     leader.setAttribute("class", "eu-tm-leader-path");
     svg.append(leader);
+    const note = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    note.setAttribute("class", "rc-flight-note");
+    const noteG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    note.append(noteG);
+    el.append(note);
+    const parts = {
+      icon: el.querySelector<SVGSVGElement>(".eu-tm-callout-icon"),
+      name: el.querySelector<HTMLElement>(".eu-tm-callout-name")!,
+      detail: el.querySelector<HTMLElement>(".eu-tm-callout-detail")!,
+    };
     el.dataset.tone = p.tone;
     const name = el.querySelector(".eu-tm-callout-name");
     const own = { border: rgba(getComputedStyle(el).borderTopColor), name: rgba(name ? getComputedStyle(name).color : "rgb(38,139,210)") };
     el.dataset.tone = "blue";
-    return { page: p.page, tone: p.tone, own, el, body, leader, size: { w: el.offsetWidth, h: el.offsetHeight }, text };
+    const zero = { x: 0, y: 0, w: 0, h: 0 };
+    return {
+      page: p.page,
+      tone: p.tone,
+      own,
+      el,
+      body,
+      leader,
+      size: { w: el.offsetWidth, h: el.offsetHeight },
+      text,
+      parts,
+      at: { icon: null, name: zero, detail: zero },
+      nameFs: 12,
+      nameW: 0,
+      note,
+      noteG,
+      noted: false,
+    };
   });
   for (const c of cards) c.body.style.width = `${c.text.w}px`;
+  for (const c of cards) {
+    const r = c.el.getBoundingClientRect();
+    const at = (e: Element): Box => {
+      const q = e.getBoundingClientRect();
+      return { x: q.left - r.left, y: q.top - r.top, w: q.width, h: q.height };
+    };
+    const { icon, name, detail } = c.parts;
+    c.at = { icon: icon ? at(icon) : null, name: at(name), detail: at(detail) };
+    c.nameFs = parseFloat(getComputedStyle(name).fontSize) || 12;
+    // its width with the node's letter-spacing (system-map: 0.04em)
+    name.style.letterSpacing = "0.04em";
+    c.nameW = name.getBoundingClientRect().width;
+    name.style.removeProperty("letter-spacing");
+  }
   return { layer, cards };
 }
 
@@ -231,9 +332,7 @@ function draw(c: Card, k: number, col: number, own: boolean, u: number, from: Bo
   s.clipPath = `polygon(${to.points
     .map(([px, py]) => `${(lerp(Math.round(px), px, k) * 100).toFixed(2)}% ${(lerp(Math.round(py), py, k) * 100).toFixed(2)}%`)
     .join(",")})`;
-  // the text drifts to the middle, where the node's text is
-  const t = c.text;
-  c.body.style.transform = `translate(${(k * ((b.w - t.w) / 2 - t.left)).toFixed(1)}px, ${(k * ((b.h - t.h) / 2 - t.top)).toFixed(1)}px)`;
+  text(c, k, b, to, lerp(l.borderW, to.stroke, col));
 }
 
 /** A card in its plain 3D look, blue or its marker's colour, at `box`. */
@@ -241,8 +340,61 @@ function plain(c: Card, box: Box, own: boolean) {
   c.el.dataset.tone = own ? c.tone : "blue";
   const s = c.el.style;
   for (const p of ["width", "height", "background-color", "border-color", "border-width", "--rc-tone", "--rc-detail", "clip-path"]) s.removeProperty(p);
-  c.body.style.removeProperty("transform");
   s.transform = `translate(${box.x}px, ${box.y}px)`;
+  text(c, 0);
+}
+
+/** The card's text `k` of the way from a 3D card's (0) to its node's (1),
+ *  in the card's box `b` (border `bw`): the icon and name move and grow to
+ *  the node's, centred, and the detail line gives way to the node's note. */
+function text(c: Card, k: number, b?: Box, to?: Node, bw = 0) {
+  const { icon, name, detail } = c.parts;
+  const T = to?.text;
+  if (k === 0 || !b || !T) {
+    for (const e of [icon, name, detail]) e?.style.removeProperty("transform");
+    name.style.removeProperty("letter-spacing");
+    detail.style.removeProperty("opacity");
+    c.note.style.opacity = "0";
+    return;
+  }
+  const box = to.box;
+  // the node's text sits in its box as the card's (now `b`) will, middle
+  // to middle
+  const dx = (b.w - box.w) / 2;
+  const dy = (b.h - box.h) / 2;
+  const move = (e: HTMLElement | SVGSVGElement, from: Box, goal: Box, scale: number, w1 = from.w) => {
+    const s = lerp(1, scale, k);
+    const w = lerp(from.w, w1, k) * s;
+    const h = from.h * s;
+    const cx = lerp(from.x + from.w / 2, goal.x + dx + goal.w / 2, k);
+    const cy = lerp(from.y + from.h / 2, goal.y + dy + goal.h / 2, k);
+    e.style.transform = `translate(${(cx - w / 2 - from.x).toFixed(2)}px, ${(cy - h / 2 - from.y).toFixed(2)}px) scale(${s.toFixed(4)})`;
+  };
+  if (icon && c.at.icon && T.icon) move(icon, c.at.icon, T.icon, T.icon.h / c.at.icon.h);
+  if (T.name && T.nameFs) {
+    const scale = T.nameFs / c.nameFs;
+    name.style.letterSpacing = `${lerp(0.08, 0.04, k).toFixed(4)}em`;
+    move(name, c.at.name, T.name, scale, c.nameW);
+  }
+  if (T.note) move(detail, c.at.detail, T.note, 1);
+  detail.style.opacity = String(1 - k);
+  // the note, copied once, placed as the node's is in its box
+  if (!c.noted && T.notes.length) {
+    c.noted = true;
+    for (const n of T.notes) {
+      const copy = n.cloneNode(true) as SVGTextElement;
+      const look = getComputedStyle(n);
+      copy.removeAttribute("class");
+      copy.style.font = look.font;
+      copy.style.letterSpacing = look.letterSpacing;
+      copy.style.fill = "var(--rc-detail)";
+      c.noteG.append(copy);
+    }
+  }
+  const m = T.ctm;
+  c.note.style.left = c.note.style.top = `${-bw}px`;
+  c.noteG.setAttribute("transform", `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e - box.x + dx} ${m.f - box.y + dy})`);
+  c.note.style.opacity = String(0.8 * k);
 }
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
