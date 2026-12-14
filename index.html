@@ -109,7 +109,9 @@
       .info-toggle .ph-info { --rc-info-off: calc(100% + 8px); }
       html[data-info-slide="wait"] .info-toggle .ph-info { transform: translateX(var(--rc-info-off)); }
       html[data-info-slide="in"] .info-toggle .ph-info {
-          animation: rc-info-in 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+          /* an even ease-out: a sharper one covers half the way in the first
+             few frames, which reads as a snap */
+          animation: rc-info-in 0.45s cubic-bezier(0.33, 1, 0.68, 1);
       }
       html[data-info-slide="out"] .info-toggle .ph-info {
           animation: rc-info-out 0.25s cubic-bezier(0.55, 0, 1, 0.45) forwards;
