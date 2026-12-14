@@ -1,5 +1,4 @@
-// The six projects of the home page's list, for both maps. The links between
-// them are what each project's page says it builds on.
+// The six projects, for both maps: name, one-line description, and page.
 export interface Project {
   id: string;
   name: string;

@@ -26,5 +26,5 @@ topographic map with Three.js, only once 3D is chosen).
   same optional `icon`, shown left of the name in their card, and an
   optional `href`: once pinned, the card links there and its PINNED tag
   becomes Phosphor's arrow-up-right.
-  `src/icons.ts` holds the project
-  list's Phosphor icons (MIT License) as path data.
+  `src/icons.ts` holds each project's
+  Phosphor icon (MIT License) as path data.

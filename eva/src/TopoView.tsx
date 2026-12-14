@@ -3,7 +3,7 @@ import { ICONS } from "./icons";
 import { PROJECTS } from "./projects";
 
 // Each project is a peak in one procedural landscape, with its marker on top:
-// hover for its line from the list, click to pin it, then click the pinned
+// hover for its one-line description, click to pin it, then click the pinned
 // card to open the project's page.
 const SITES: Record<string, { x: number; z: number; height: number; tone: EvaTopoMarker["tone"] }> = {
   agora: { x: -0.42, z: -0.38, height: 0.62, tone: "blue" },

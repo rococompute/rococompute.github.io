@@ -25,17 +25,6 @@
           font-size: min(2em, 9vw);
       }
 
-      #content li {
-          display: grid;
-          grid-template-columns: auto 1fr;
-          align-items: center;
-          column-gap: 0.2em;
-      }
-
-      #content li > .ph {
-          font-size: 24px;
-      }
-
       .header-actions {
           display: flex;
           align-items: center;
@@ -92,14 +81,7 @@
 
       .ph-info { --fill-icon: url("/fonts/phosphor/info-fill.svg"); }
       .ph-github-logo { --fill-icon: url("/fonts/phosphor/github-logo-fill.svg"); }
-      .ph-desktop-tower { --fill-icon: url("/fonts/phosphor/desktop-tower-fill.svg"); }
-      .ph-cpu { --fill-icon: url("/fonts/phosphor/cpu-fill.svg"); }
-      .ph-storefront { --fill-icon: url("/fonts/phosphor/storefront-fill.svg"); }
-      .ph-magic-wand { --fill-icon: url("/fonts/phosphor/magic-wand-fill.svg"); }
-      .ph-circuitry { --fill-icon: url("/fonts/phosphor/circuitry-fill.svg"); }
-      .ph-google-chrome-logo { --fill-icon: url("/fonts/phosphor/google-chrome-logo-fill.svg"); }
 
-      #content li:hover > .ph::before,
       .github-link:hover .ph-github-logo::before,
       .info-toggle:hover .ph-info::before,
       .info-toggle[aria-expanded="true"] .ph-info::before {
@@ -379,14 +361,6 @@
       <!-- EVA-UI's System Map (2D) or Topographic Map (3D), built from eva/ -->
       <div id="project-maps" class="rc-maps"></div>
       <script type="module" src="/js/eva/eva-maps.js"></script>
-      <ul role="list">
-        <li><span class="ph ph-desktop-tower" aria-hidden="true"></span><a href="/agora.html">Runtime for secure and verifiable agentic work</a></li>
-        <li><span class="ph ph-cpu" aria-hidden="true"></span><a href="/kykeon.html">Coding agents in formally verified unikernels</a></li>
-        <li><span class="ph ph-storefront" aria-hidden="true"></span><a href="/pantheon.html">Labor market for agents</a></li>
-        <li><span class="ph ph-magic-wand" aria-hidden="true"></span><a href="/soma.html">Language with gradual dependent types</a></li>
-        <li><span class="ph ph-circuitry" aria-hidden="true"></span><a href="/solo5-mac.html">MirageOS on macOS</a></li>
-        <li><span class="ph ph-google-chrome-logo" aria-hidden="true"></span><a href="/browser.html">Web browsers in unikernels</a></li>
-      </ul>
     </div>
   </body>
 </html>
