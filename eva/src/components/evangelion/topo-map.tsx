@@ -377,6 +377,8 @@ export interface EvaTopoMapProps {
   footer?: ReactNode;
   /** Viewport height in px or CSS length (default 520) */
   height?: number | string;
+  /** rococompute.github.io: zoom on a plain wheel or trackpad scroll, not only with Ctrl/⌘ or a pinch (default false) */
+  wheelZoom?: boolean;
   ariaLabel?: string;
   className?: string;
 }
@@ -2232,6 +2234,7 @@ export function EvaTopoMap({
   unit = "M",
   resolution = 196,
   contourLevels = 22,
+  wheelZoom = false,
   step,
   relief = 1,
   waterLevel,
@@ -3845,9 +3848,13 @@ export function EvaTopoMap({
     const stage = stageRef.current;
     if (!stage || !interactive) return;
     const onWheel = (e: WheelEvent) => {
-      if (!e.ctrlKey && !e.metaKey && Math.abs(e.deltaY) < 4) return;
-      if (e.ctrlKey || e.metaKey) {
+      if (!wheelZoom && !e.ctrlKey && !e.metaKey && Math.abs(e.deltaY) < 4) return;
+      if (wheelZoom || e.ctrlKey || e.metaKey) {
         e.preventDefault();
+        // Line-based wheels (Firefox) report ~3 per notch; scale to pixels.
+        // A plain scroll moves ~100 px a notch, far more than a pinch, so it
+        // zooms at 30% of the pinch rate.
+        const deltaY = (e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY) * (e.ctrlKey || e.metaKey ? 1 : 0.3);
         const aspect = Math.max(0.65, stageSizeRef.current.w / Math.max(1, stageSizeRef.current.h));
         const c = camState.current;
         const {
@@ -3859,13 +3866,13 @@ export function EvaTopoMap({
         } = liveRef.current;
         const maxD = computeMaxDist(c.goalPitch, aspect, layersPresent && curView !== "top", layerCeil, hwNow, hdNow);
         const stepScale = Math.max(0.45, c.goalDist / 6.0);
-        c.goalDist = Math.max(MIN_DIST, Math.min(maxD, c.goalDist + e.deltaY * 0.009 * stepScale));
+        c.goalDist = Math.max(MIN_DIST, Math.min(maxD, c.goalDist + deltaY * 0.009 * stepScale));
         sceneHooksRef.current.markDirty?.();
       }
     };
     stage.addEventListener("wheel", onWheel, { passive: false });
     return () => stage.removeEventListener("wheel", onWheel);
-  }, [interactive, isFullscreen]);
+  }, [interactive, isFullscreen, wheelZoom]);
 
   const displayedMarker = resolvedMarkers.find((m) => m.id === displayedMarkerId) ?? null;
   const isDisplayedPinned = Boolean(displayedMarker && displayedMarker.id === pinnedMarkerId);
