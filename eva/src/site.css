@@ -107,3 +107,6 @@
 }
 .rc-maps .eu-tm-stage { flex: 1 1 auto; }
 .rc-maps .eu-sysmap-svg { height: 100%; }
+
+/* The 3D map's cards leave out the coordinate line (GRID … · VAL …). */
+.rc-maps .eu-tm-callout-meta { display: none; }
