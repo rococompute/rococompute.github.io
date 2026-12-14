@@ -145,3 +145,22 @@
 }
 #map-views:empty { display: none; }
 #map-views .eu-tm-floating-views { position: static; }
+
+/* Switching views, the buttons slide out from the left edge of their place
+   and back into it (src/main.tsx): in when 3D is chosen, out when 2D is. */
+#map-views { overflow-x: clip; }
+html[data-map-switched] #map-views > .eu-tm-floating-views:not(.rc-views-leaving) {
+  animation: rc-views-in 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+#map-views > .rc-views-leaving {
+  animation: rc-views-out 0.25s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+@keyframes rc-views-in {
+  from { transform: translateX(-100%); }
+}
+@keyframes rc-views-out {
+  to { transform: translateX(-100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-map-switched] #map-views > .eu-tm-floating-views:not(.rc-views-leaving) { animation: none; }
+}

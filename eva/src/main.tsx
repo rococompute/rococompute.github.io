@@ -26,11 +26,34 @@ const hasWebGL = (() => {
 })();
 if (!hasWebGL) document.documentElement.dataset.no3d = "";
 
+// The 3D map's view and zoom buttons (in #map-views, beside the 2D/3D
+// control) slide in from the left when 3D is chosen and back out to the
+// left when 2D is (src/site.css). Coming in is CSS on their mount, once the
+// reader has switched (not on the page's first 3D view); going out, they
+// are already gone from the page when the 2D map mounts, so a copy stands
+// in and slides away in their place.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+function slideViewsOut() {
+  const live = document.querySelector<HTMLElement>("#map-views > .eu-tm-floating-views:not(.rc-views-leaving)");
+  if (!live || reduceMotion.matches) return;
+  const ghost = live.cloneNode(true) as HTMLElement;
+  ghost.classList.add("rc-views-leaving");
+  ghost.setAttribute("aria-hidden", "true");
+  ghost.inert = true;
+  ghost.addEventListener("animationend", () => ghost.remove(), { once: true });
+  live.style.display = "none";
+  live.after(ghost);
+}
+
 function ProjectMaps() {
   const [picked, setPicked] = useState(chosen);
   const [isNarrow, setNarrow] = useState(narrow.matches);
   useEffect(() => {
-    const update = () => setPicked(chosen());
+    const update = () => {
+      document.documentElement.dataset.mapSwitched = "";
+      if (chosen() === "2d") slideViewsOut();
+      setPicked(chosen());
+    };
     const resize = () => setNarrow(narrow.matches);
     radios().forEach((r) => r.addEventListener("change", update));
     narrow.addEventListener("change", resize);
