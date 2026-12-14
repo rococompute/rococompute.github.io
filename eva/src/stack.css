@@ -39,6 +39,8 @@
 }
 .rc-stack :is(.eu-ac-grid, .eu-ac-tick, .eu-ac-cursor, .eu-ac-tip) { display: none; }
 .rc-stack .eu-ac-line { stroke: #24272d; }
+/* a part filling or emptying, going to another project's page */
+.rc-stack .eu-ac-area { transition: fill-opacity 450ms ease; }
 
 /* the series, bottom to top (src/stack.tsx's LAYERS), and the parts */
 .rc-stack .eu-ac-series:nth-of-type(1), .rc-stack-part[data-key="solo5"] { --tone: #b58900; }
@@ -69,11 +71,26 @@
   stroke: var(--tone);
   stroke-width: 2px;
   stroke-linejoin: round;
-  transition: fill-opacity 150ms ease;
+  transition: fill-opacity 450ms ease;
 }
-.rc-stack-part[data-here] .rc-stack-shape { fill: none; }
-a.rc-stack-part .rc-stack-shape { pointer-events: all; }
-a.rc-stack-part:is(:hover, :focus-visible) .rc-stack-shape { fill-opacity: 0.5; }
+.rc-stack-part[data-here] .rc-stack-shape { fill-opacity: 1; }
+a.rc-stack-part[href] .rc-stack-shape { pointer-events: all; }
+a.rc-stack-part[href]:not([data-here]):is(:hover, :focus-visible) .rc-stack-shape {
+  fill-opacity: 0.5;
+  transition-duration: 150ms;
+}
+/* the ripple from where a part was clicked, inside the part */
+.rc-stack-ripple {
+  fill: #fff;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+  animation: rc-stack-ripple 600ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+@keyframes rc-stack-ripple {
+  from { transform: scale(0); opacity: 0.45; }
+  to { transform: scale(1); opacity: 0; }
+}
 a.rc-stack-part:focus { outline: none; }
 /* no underline (styles.css's links): the part filling says it's a link */
 a.rc-stack-part { text-decoration: none; }
@@ -83,7 +100,10 @@ a.rc-stack-part { text-decoration: none; }
   text-anchor: middle;
   dominant-baseline: central;
   pointer-events: none;
-  transition: fill 150ms ease;
+  transition: fill 450ms ease;
 }
 .rc-stack-part[data-here] .rc-stack-label { fill: #24272d; }
-a.rc-stack-part:is(:hover, :focus-visible) .rc-stack-label { fill: #fff; }
+a.rc-stack-part[href]:not([data-here]):is(:hover, :focus-visible) .rc-stack-label {
+  fill: #fff;
+  transition-duration: 150ms;
+}

@@ -35,13 +35,22 @@ topographic map with Three.js, only once 3D is chosen).
   Agora, each in its project's colour and labelled, their thicknesses
   swelling and thinning as they drift. On each page its own project's
   part is filled and the others are outlined links to their pages,
-  filling half way under the pointer. The middle layer is three series,
+  filling half way under the pointer. Clicked, a part ripples as it fills
+  and the page's own part empties, while `../js/project-page.js`
+  (`window.rcSwitchTo`) rolls the page up under the stack and slides the
+  title's name into its caret; the next page gets the stack's drawing and
+  clock (`window.rcStackSave`, `window.rcStackClock`), so the stack
+  carries on through the load with no loading screen, and its name slides
+  out of the caret as its page unfurls. The middle layer is three series,
   each nonzero over its own third, sampled every pixel so the step between
   them stands upright under a bar. The chart fills only the page's part;
   the outlines, links, labels and bars lie over it, on the chart's curve
   (its exported `linePath`). `src/stack.css` gives it the site's palette,
   the chart's lines in the page background as the gaps, without its card,
-  grid, ticks or tooltip.
+  grid, ticks or tooltip. `area-chart.tsx` measures its width before its
+  first paint (a layout effect) rather than only after it, so it never
+  shows a frame at the 560 px it starts at (on the next page, coming by
+  the stack, that frame showed as a shortened copy of the filled part).
 - `src/strips.tsx` is the Pantheon page's offset strips: EVA-UI's
   `sync/offset-strips.tsx` and `sync/model.ts` (with
   `evangelion-sync.css`, all unchanged) with the docs demo's three

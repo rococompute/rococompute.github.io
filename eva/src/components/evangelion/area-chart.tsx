@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import "./styles/evangelion-area-chart.css";
 
 /**
@@ -130,9 +130,13 @@ export function EvaAreaChart({
   const [hover, setHover] = useState<number | null>(null);
   const [range, setRange] = useState(ranges ? ranges[0].points : 0);
 
-  useEffect(() => {
+  // rococompute.github.io: measured before the first paint (a layout
+  // effect, and at once), not only by the observer after it, so the chart
+  // never shows a frame at the 560 px it starts at
+  useLayoutEffect(() => {
     const el = plotRef.current;
     if (!el) return;
+    setWidth(Math.max(240, Math.round(el.clientWidth)));
     const ro = new ResizeObserver(([e]) => setWidth(Math.max(240, Math.round(e.contentRect.width))));
     ro.observe(el);
     return () => ro.disconnect();

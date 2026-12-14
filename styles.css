@@ -59,6 +59,17 @@ a:hover {
 html[data-arriving] #content > :not(.page-header) {
     opacity: 0;
 }
+/* ...but for the stack, coming by it from another project page */
+html[data-switching] #content > #stack {
+    opacity: 1;
+}
+
+/* js/project-page.js: the title's icon and name, sliding into or out of
+   the caret */
+.rc-title-slot,
+.rc-title-slot-in {
+    display: inline-block;
+}
 
 #content > ul {
     padding-inline-start: 0;
