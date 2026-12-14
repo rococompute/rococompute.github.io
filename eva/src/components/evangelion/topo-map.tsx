@@ -181,7 +181,13 @@ export interface EvaTopoMarker {
   locked?: boolean;
   /** rococompute.github.io: an icon shown left of the label in the tooltip card, as SVG path data on a 256 x 256 grid */
   icon?: string;
+  /** rococompute.github.io: once pinned, the card links here, its PINNED tag an arrow instead */
+  href?: string;
 }
+
+/** rococompute.github.io: Phosphor's arrow-up-right (regular, MIT License), for a pinned card that links */
+const ARROW_UP_RIGHT =
+  "M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z";
 
 export interface EvaTopoSpike {
   id?: string;
@@ -4182,11 +4188,14 @@ export function EvaTopoMap({
             className="eu-tm-callout"
             data-tone={displayedMarker?.tone ?? "red"}
             data-pinned={isDisplayedPinned ? "" : undefined}
+            data-link={isDisplayedPinned && displayedMarker?.href ? "" : undefined}
             role="status"
             aria-live="polite"
             style={{ opacity: 0 }}
           >
-            {displayedMarker ? (
+            {displayedMarker ? (() => {
+              const link = isDisplayedPinned ? displayedMarker.href : undefined;
+              const body = (
               <>
                 <div className="eu-tm-callout-head">
                   <span className="eu-tm-callout-title">
@@ -4197,14 +4206,34 @@ export function EvaTopoMap({
                     ) : null}
                     <span className="eu-tm-callout-name">{displayedMarker.label}</span>
                   </span>
-                  {isDisplayedPinned ? <span className="eu-tm-callout-tag">PINNED</span> : null}
+                  {isDisplayedPinned ? (
+                    <span className="eu-tm-callout-tag">
+                      {link ? (
+                        <svg className="eu-tm-callout-arrow" viewBox="0 0 256 256" aria-hidden="true">
+                          <path d={ARROW_UP_RIGHT} fill="currentColor" />
+                        </svg>
+                      ) : (
+                        "PINNED"
+                      )}
+                    </span>
+                  ) : null}
                 </div>
                 <div className="eu-tm-callout-meta">{selectedMetaLine}</div>
                 {displayedMarker.detail ? (
                   <div className="eu-tm-callout-detail">{displayedMarker.detail}</div>
                 ) : null}
               </>
-            ) : null}
+              );
+              // A pinned card that links: the stage's drag handling must not
+              // see the press, or it would capture the pointer and unpin.
+              return link ? (
+                <a className="eu-tm-callout-link" href={link} onPointerDown={(e) => e.stopPropagation()}>
+                  {body}
+                </a>
+              ) : (
+                body
+              );
+            })() : null}
           </div>
 
           {elevationRuler && (

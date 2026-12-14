@@ -23,6 +23,8 @@ topographic map with Three.js, only once 3D is chosen).
   or the KIND and STATUS lines, and links a node's optional `href` under
   it as CLICK HERE TO LEARN MORE; a node's optional `icon` (SVG path
   data) is drawn left of its label. `topo-map.tsx`'s markers take the
-  same optional `icon`, shown left of the name in their card.
+  same optional `icon`, shown left of the name in their card, and an
+  optional `href`: once pinned, the card links there and its PINNED tag
+  becomes Phosphor's arrow-up-right.
   `src/icons.ts` holds the project
   list's Phosphor icons (MIT License) as path data.

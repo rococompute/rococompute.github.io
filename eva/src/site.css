@@ -74,3 +74,19 @@
   height: 14px;
   color: var(--tm-ink);
 }
+
+/* A pinned card links to the project's page: an arrow where PINNED was. */
+.rc-maps .eu-tm-callout[data-link] { pointer-events: auto; }
+.rc-maps .eu-tm-callout-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rc-maps .eu-tm-callout-link:focus-visible { outline: 1px solid #859900; outline-offset: 4px; }
+.rc-maps .eu-tm-callout-arrow {
+  display: block;
+  width: 11px;
+  height: 11px;
+}
+.rc-maps .eu-tm-callout[data-link]:hover { border-color: #ffffff; }
