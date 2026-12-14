@@ -104,10 +104,31 @@
 /* Each map fills .rc-maps: the 3D stage takes the space under its head, and
    the 2D drawing scales to fit both ways, centred. */
 .rc-maps > .eu-tm,
-.rc-maps > .eu-sysmap {
+.rc-maps > .rc-sysmap,
+.rc-sysmap > .eu-sysmap {
   flex: 1 1 auto;
   min-height: 0;
 }
+
+/* The 2D map and, over the space it leaves at its top, the clicked node's
+   name, description and link as page headings (src/SystemMapView.tsx) in
+   place of the map's own SVG file block. */
+.rc-sysmap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.rc-maps .eu-sm-file { display: none; }
+.rc-sysmap-info {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+.rc-sysmap-info h2 { margin: 0 0 0.25em; font-size: 1.3em; }
+.rc-sysmap-info h3 { margin: 0 0 0.35em; font-size: 1em; font-weight: normal; }
+.rc-sysmap-info a { pointer-events: auto; }
 .rc-maps .eu-tm-stage { flex: 1 1 auto; }
 .rc-maps .eu-sysmap-svg { height: 100%; }
 

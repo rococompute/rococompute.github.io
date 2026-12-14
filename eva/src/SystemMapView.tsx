@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { EvaSystemMap, type EvaSystemMapData, type SystemMapLink, type SystemMapNode } from "./components/evangelion/system-map";
 import { ICONS } from "./icons";
 import { project } from "./projects";
@@ -45,6 +46,31 @@ const system: EvaSystemMapData = {
   groups: PROJECTS.map((p) => ({ id: p.id, label: ROLES[p.id] })),
 };
 
+// What the clicked node shows, as page headings over the top of the map
+// (src/site.css hides the map's own SVG file block): its name as an h2, its
+// description as an h3, and a link to its page.
+const INFO: Record<string, { title: string; description: string; href?: string }> = {
+  hub: { title: "PROJECTS", description: "Click on a node to learn more" },
+  ...Object.fromEntries(PROJECTS.map((p) => [p.id, { title: p.name, description: p.tagline, href: p.page }])),
+};
+
 export default function SystemMapView() {
-  return <EvaSystemMap {...system} aria-label="Rococompute projects as a system map" />;
+  const [selected, setSelected] = useState<string | null>(null);
+  const info = selected ? INFO[selected] : undefined;
+  return (
+    <div className="rc-sysmap">
+      <EvaSystemMap
+        {...system}
+        onSelect={(node) => setSelected(node?.id ?? null)}
+        aria-label="Rococompute projects as a system map"
+      />
+      {info ? (
+        <div className="rc-sysmap-info" aria-live="polite">
+          <h2>{info.title}</h2>
+          <h3>{info.description}</h3>
+          {info.href ? <a href={info.href}>Click here to learn more</a> : null}
+        </div>
+      ) : null}
+    </div>
+  );
 }

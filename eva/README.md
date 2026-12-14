@@ -15,6 +15,10 @@ topographic map with Three.js, only once 3D is chosen).
   `src/TopoView.tsx` lay them out; the 3D map picks one of four
   terrains EVA-UI's docs preview offers (not its flat plane) at random
   each time it mounts.
+- `src/SystemMapView.tsx` shows a clicked node's name, description and
+  link as HTML headings over the top of the 2D map; `src/site.css` hides
+  the map's own SVG file block, so the file-block changes to
+  `system-map.tsx` below are currently unseen.
 - `src/site.css` sets EVA-UI's colour and font variables to the site's
   palette and DepartureMono.
 - `src/components/evangelion/` is EVA-UI's source as its shadcn registry
