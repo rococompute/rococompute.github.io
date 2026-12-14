@@ -81,6 +81,9 @@ function thickness(k: number, x: number, t: number): number {
   return 1 + 0.22 * Math.sin(a) + 0.12 * Math.sin(b);
 }
 
+/** A label as drawn: its first letter a capital ("Solo5-mac", "Kykeon"). */
+const capital = (label: string) => label.charAt(0).toUpperCase() + label.slice(1);
+
 /** Which third of the width a sample is in, out of n (n a multiple of 3). */
 const third = (i: number, n: number) => Math.min(2, Math.floor((3 * i) / n));
 
@@ -271,7 +274,7 @@ function Stack() {
                     </>
                   )}
                   <text className="rc-stack-label" x={mid * width} y={y((s.top + s.bottom) / 2)}>
-                    {part.label}
+                    {capital(part.label)}
                   </text>
                 </a>
               );
