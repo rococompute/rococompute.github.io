@@ -939,7 +939,7 @@ export function EvaSystemMap({
             <text
               key={l.k}
               x={f1(L.file.x)}
-              y={f1(L.file.y + (i === 0 ? 0 : L.file.fs * 0.5 + i * L.file.fs * 1.22))}
+              y={f1(L.file.y + (i === 0 ? 0 : L.file.fs * 0.5 + i * L.file.fs * 1.22) + (l.href ? L.file.fs * 0.5 : 0))}
               data-strong={l.strong ? "" : undefined}
               style={{ "--fs": i === 0 ? L.file.fs * 1.45 : L.file.fs } as CSSProperties}
             >
