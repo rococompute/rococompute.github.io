@@ -22,6 +22,7 @@
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         if (back?.page && typeof back.title === "string") {
           document.documentElement.dataset.returning = back.page;
+          document.documentElement.dataset.noLoader = "";
           window.rcReturnTitle = back.title;
         }
         let from = sessionStorage.getItem("rc-left-home") !== null;
@@ -141,6 +142,11 @@
       html[data-return-fade] :is(#project-maps, .home-header .map-tools) {
           transition: opacity 350ms ease;
       }
+      /* ...and no loading screen (html[data-no-loader], for this visit).
+         js/hex-loader.js doesn't start one then, but a browser may still
+         run an older copy it has cached: this page keeps that one out of
+         sight. */
+      html[data-no-loader] .hex-loader { display: none; }
       .rc-fly {
           position: fixed;
           inset: 0;
