@@ -6,6 +6,7 @@
 // window widens. The view shown is mirrored on <body data-view>, which
 // index.html uses to spread the 3D map across the whole window.
 import { lazy, StrictMode, Suspense, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { type Flight, startFlight, terrainSettled } from "./flight";
 import SystemMapView from "./SystemMapView";
@@ -77,17 +78,19 @@ function ProjectMaps() {
       const from = next === "2d" ? "#project-maps .eu-tm-hotspot" : "#project-maps .eu-sm-slab";
       if (reduceMotion.matches || narrow.matches || !hasWebGL || !document.querySelector(from)) return;
       setFlying(true);
+      // the map left behind goes now, before the move clears its styles
       flight.current = startFlight(next, () => {
         flight.current = null;
-        setFlying(false);
+        flushSync(() => setFlying(false));
       });
     };
     const resize = () => {
       // narrower than a tablet, the map is 2D at once
       if (narrow.matches && flight.current) {
-        flight.current.stop();
+        const stopping = flight.current;
         flight.current = null;
-        setFlying(false);
+        flushSync(() => setFlying(false));
+        stopping.stop();
       }
       setNarrow(narrow.matches);
     };

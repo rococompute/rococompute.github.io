@@ -232,7 +232,8 @@ export interface Flight {
 
 /**
  * Starts the move to `target` from the map now showing. `done` is called
- * with the map it ends on; main.tsx then lets the other one go.
+ * with the map it ends on, and must let the other one go at once (before
+ * the next frame), as the move's styles are cleared right after.
  */
 export function startFlight(target: View, done: (view: View) => void): Flight {
   let t = target === "2d" ? 0 : END;
@@ -271,10 +272,13 @@ export function startFlight(target: View, done: (view: View) => void): Flight {
     });
   };
 
+  // The map left behind goes first (main.tsx, synchronously), then the
+  // move's styles: cleared first, they would show that map again, whole,
+  // over the new one for a frame.
   const finish = (view: View) => {
     cancelAnimationFrame(raf);
-    clear();
     done(view);
+    clear();
   };
   const clear = () => {
     layer.remove();
