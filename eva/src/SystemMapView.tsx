@@ -18,7 +18,7 @@ const ORDER = ["agora", "kykeon", "pantheon", "solo5", "soma", "browser"];
 const PROJECTS = ORDER.map((id) => project(id)!);
 
 const nodes: SystemMapNode[] = [
-  { id: "hub", label: "ROCOCOMPUTE", kind: "hub", meta: ["SITE : ROCOCOMPUTE.GITHUB.IO"] },
+  { id: "hub", label: "SOFTWARE", kind: "hub", meta: ["CLICK ON A PROJECT TO LEARN MORE!"] },
 ];
 const links: SystemMapLink[] = [];
 PROJECTS.forEach((p) => {
