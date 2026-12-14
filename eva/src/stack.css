@@ -1,9 +1,11 @@
 /* The project pages' stack (src/stack.tsx): EVA-UI's area chart as
-   blocks, as the solo5-mac page's stack diagram draws them. Each layer in its
-   project's colour (src/projects.ts's tones, styles.css's Solarized), solid;
-   the chart's lines in the page's background, as the gaps between layers;
-   labels in DepartureMono in the background colour, like the home page's 2D
-   nodes. No card, grid, ticks, tooltip or cursor. */
+   blocks, as the solo5-mac page's stack diagram draws them. Each part in its
+   project's colour (src/projects.ts's tones, styles.css's Solarized): the
+   page's own part filled, the others outlined, filling half way under the
+   pointer; the chart's lines in the page's background, as the gaps between
+   parts; labels in DepartureMono, in the background colour on the filled
+   part and in their colours elsewhere (white under the pointer, the site's
+   link colour). No card, grid, ticks, tooltip or cursor. */
 @import "./components/evangelion/styles/evangelion-area-chart.css";
 
 .rc-stack {
@@ -16,7 +18,7 @@
 }
 
 .rc-stack .eu-ac {
-  --ac-fill: 1;
+  --ac-fill: 0;
   --ac-line-w: 6px;
   --ac-glow: none;
   padding: 0;
@@ -25,43 +27,63 @@
   border: 0;
 }
 /* the plot set out over the chart's padding (src/stack.tsx's PAD, and 8 px
-   each side), so the drawing fills the box */
+   each side), so the drawing fills the box; cut 1 px in all round, as the
+   outlines are */
 .rc-stack .eu-ac-plot {
   width: calc(100% + 16px);
   margin: -10px -8px -26px;
 }
-.rc-stack .eu-ac-plot svg { pointer-events: none; }
+.rc-stack .eu-ac-plot svg {
+  pointer-events: none;
+  clip-path: inset(11px 9px 27px);
+}
 .rc-stack :is(.eu-ac-grid, .eu-ac-tick, .eu-ac-cursor, .eu-ac-tip) { display: none; }
-/* each later layer covers the top half of the line under it: 3 px gaps */
 .rc-stack .eu-ac-line { stroke: #24272d; }
 
-/* the series, bottom to top (src/stack.tsx's LAYERS) */
-.rc-stack .eu-ac-series:nth-of-type(1) { --tone: #b58900; } /* solo5-mac */
-.rc-stack .eu-ac-series:nth-of-type(2) { --tone: #d33682; } /* Soma */
-.rc-stack .eu-ac-series:nth-of-type(3) { --tone: #6c71c4; } /* Browser */
-.rc-stack .eu-ac-series:nth-of-type(4) { --tone: #2aa198; } /* Kykeon */
-.rc-stack .eu-ac-series:nth-of-type(5) { --tone: #cb4b16; } /* Pantheon */
-.rc-stack .eu-ac-series:nth-of-type(6) { --tone: #268bd2; } /* Agora */
+/* the series, bottom to top (src/stack.tsx's LAYERS), and the parts */
+.rc-stack .eu-ac-series:nth-of-type(1), .rc-stack-part[data-key="solo5"] { --tone: #b58900; }
+.rc-stack .eu-ac-series:nth-of-type(2), .rc-stack-part[data-key="soma"] { --tone: #d33682; }
+.rc-stack .eu-ac-series:nth-of-type(3), .rc-stack-part[data-key="browser"] { --tone: #6c71c4; }
+.rc-stack .eu-ac-series:nth-of-type(4), .rc-stack-part[data-key="kykeon"] { --tone: #2aa198; }
+.rc-stack .eu-ac-series:nth-of-type(5), .rc-stack-part[data-key="pantheon"] { --tone: #cb4b16; }
+.rc-stack .eu-ac-series:nth-of-type(6), .rc-stack-part[data-key="agora"] { --tone: #268bd2; }
+/* the chart fills only the page's own part */
+.rc-stack[data-here="solo5"] .eu-ac-series:nth-of-type(1),
+.rc-stack[data-here="soma"] .eu-ac-series:nth-of-type(2),
+.rc-stack[data-here="browser"] .eu-ac-series:nth-of-type(3),
+.rc-stack[data-here="kykeon"] .eu-ac-series:nth-of-type(4),
+.rc-stack[data-here="pantheon"] .eu-ac-series:nth-of-type(5),
+.rc-stack[data-here="agora"] .eu-ac-series:nth-of-type(6) { --ac-fill: 1; }
 
 .rc-stack-over {
   position: absolute;
   inset: 0;
+  overflow: visible;
   pointer-events: none;
 }
 /* the bars between the middle layer's thirds, as wide as the gaps */
-.rc-stack-split {
-  position: absolute;
-  width: 3px;
-  margin-left: -1.5px;
-  background: #24272d;
+.rc-stack-split { fill: #24272d; }
+.rc-stack-shape {
+  fill: var(--tone);
+  fill-opacity: 0;
+  stroke: var(--tone);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  transition: fill-opacity 150ms ease;
 }
+.rc-stack-part[data-here] .rc-stack-shape { fill: none; }
+a.rc-stack-part .rc-stack-shape { pointer-events: all; }
+a.rc-stack-part:is(:hover, :focus-visible) .rc-stack-shape { fill-opacity: 0.5; }
+a.rc-stack-part:focus { outline: none; }
+/* no underline (styles.css's links): the part filling says it's a link */
+a.rc-stack-part { text-decoration: none; }
 .rc-stack-label {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 0;
-  white-space: nowrap;
+  fill: var(--tone);
   font: clamp(10px, 1.4vw, 15px) / 1 "DepartureMono", monospace;
-  color: #24272d;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  transition: fill 150ms ease;
 }
+.rc-stack-part[data-here] .rc-stack-label { fill: #24272d; }
+a.rc-stack-part:is(:hover, :focus-visible) .rc-stack-label { fill: #fff; }

@@ -33,12 +33,15 @@ topographic map with Three.js, only once 3D is chosen).
   a stack:
   solo5-mac, then Soma, then Browser, Kykeon and Pantheon in thirds, then
   Agora, each in its project's colour and labelled, their thicknesses
-  swelling and thinning as they drift. The middle layer is three series,
+  swelling and thinning as they drift. On each page its own project's
+  part is filled and the others are outlined links to their pages,
+  filling half way under the pointer. The middle layer is three series,
   each nonzero over its own third, sampled every pixel so the step between
-  them stands upright under a bar laid over it with the labels.
-  `src/stack.css` gives it the site's palette, solid, the chart's lines in
-  the page background as the gaps, without its card, grid, ticks or
-  tooltip.
+  them stands upright under a bar. The chart fills only the page's part;
+  the outlines, links, labels and bars lie over it, on the chart's curve
+  (its exported `linePath`). `src/stack.css` gives it the site's palette,
+  the chart's lines in the page background as the gaps, without its card,
+  grid, ticks or tooltip.
 - `src/strips.tsx` is the Pantheon page's offset strips: EVA-UI's
   `sync/offset-strips.tsx` and `sync/model.ts` (with
   `evangelion-sync.css`, all unchanged) with the docs demo's three
