@@ -9,10 +9,21 @@
     <script>
       // Coming from a content page (a link from one, or back to this page
       // after leaving it for one), the info icon starts out of its place, to
-      // slide back in (the script at the end of <body>). Set here, before the
-      // header draws.
+      // slide back in (js/to-project.js). Left by a project page's title, the
+      // page opens as that title, to move back from it (html[data-returning],
+      // the project's page; the title's end goes in after <h1>; no loading
+      // screen). Set here, before the page draws.
       (() => {
+        let back = null;
+        try {
+          back = JSON.parse(sessionStorage.getItem("rc-to-home") ?? "null");
+          sessionStorage.removeItem("rc-to-home");
+        } catch {}
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (back?.page && typeof back.title === "string") {
+          document.documentElement.dataset.returning = back.page;
+          window.rcReturnTitle = back.title;
+        }
         let from = sessionStorage.getItem("rc-left-home") !== null;
         sessionStorage.removeItem("rc-left-home");
         try {
@@ -119,6 +130,16 @@
           opacity: 0;
           transition: opacity 350ms ease;
           pointer-events: none;
+      }
+      /* Back from a project's title: nothing but the title until the move
+         back (js/to-project.js) has brought its icon and name to the map;
+         then the rest fades in. */
+      html[data-returning] :is(#project-maps, .home-header .map-tools) {
+          opacity: 0;
+          pointer-events: none;
+      }
+      html[data-return-fade] :is(#project-maps, .home-header .map-tools) {
+          transition: opacity 350ms ease;
       }
       .rc-fly {
           position: fixed;
@@ -406,6 +427,9 @@
     <div id="content">
       <header class="home-header">
         <h1><a href="/">Rococompute</a></h1>
+        <script>
+          if (window.rcReturnTitle) document.currentScript.previousElementSibling.insertAdjacentHTML("beforeend", window.rcReturnTitle);
+        </script>
         <div class="map-tools">
           <div class="eu-seg" role="radiogroup" aria-label="Project view">
             <label class="eu-seg-item"><input type="radio" name="project-view" value="2d" />2D</label>

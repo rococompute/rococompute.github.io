@@ -9,6 +9,7 @@ import { lazy, StrictMode, Suspense, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { type Flight, startFlight, terrainSettled } from "./flight";
+import { PROJECTS } from "./projects";
 import SystemMapView from "./SystemMapView";
 import "./site.css";
 
@@ -65,6 +66,17 @@ function ProjectMaps() {
   const [isNarrow, setNarrow] = useState(narrow.matches);
   const [flying, setFlying] = useState(false);
   const [blue, setBlue] = useState(false);
+  const [preview, setPreview] = useState<string | null>(null);
+  useEffect(() => {
+    window.rcShowCard = (page) => {
+      const p = page ? PROJECTS.find((q) => q.page === page) : undefined;
+      setPreview(p?.id ?? null);
+      return p?.name ?? null;
+    };
+    return () => {
+      delete window.rcShowCard;
+    };
+  }, []);
   const flight = useRef<Flight | null>(null);
   useEffect(() => {
     const update = () => {
@@ -117,7 +129,7 @@ function ProjectMaps() {
       {view === "3d" || flying ? (
         <div className="rc-topo-layer">
           <Suspense fallback={<div className="rc-maps-loading">LOADING TERRAIN…</div>}>
-            <TopoView flying={flying} blue={flying && blue} />
+            <TopoView flying={flying} blue={flying && blue} preview={preview} />
           </Suspense>
         </div>
       ) : null}
@@ -140,6 +152,10 @@ const TONES: Record<string, string> = {
 declare global {
   interface Window {
     rcMarkers?: () => { id: number; x: number; y: number; color: string }[] | null;
+    /** Shows a project's 3D card (by its page) as if its marker were
+     *  hovered, the map holding still; null lets it go. Returns the
+     *  project's name. For js/to-project.js, coming back from its page. */
+    rcShowCard?: (page: string | null) => string | null;
   }
 }
 window.rcMarkers = () => {

@@ -97,7 +97,10 @@ topographic map with Three.js, only once 3D is chosen).
   into its pinned look (and back) over 250 ms, the two footprints
   cross-fading, rather than at once; the card takes the pointer only once
   it has settled where it belongs (80 ms), and reads its own
-  pointerenter/pointerleave. A marker out of
+  pointerenter/pointerleave. `previewMarkerId` shows a marker's card as
+  if hovered (the home page, coming back from a project's page, flies the
+  project's name onto it: `window.rcShowCard` in `src/main.tsx`, which
+  also holds the map still meanwhile). A marker out of
   sight (behind the camera, off the stage, or behind the terrain, found
   by marching the sight line over the heightfield) takes no hover or
   click. Its `markerTone` draws every marker in

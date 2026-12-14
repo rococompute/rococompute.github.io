@@ -50,8 +50,18 @@ const markers: EvaTopoMarker[] = PROJECTS.map((p) => ({
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** `flying`: the page is moving between the maps (src/flight.ts), and the
- *  map doesn't turn; `blue`: every marker is blue (heading for 2D). */
-export default function TopoView({ flying = false, blue = false }: { flying?: boolean; blue?: boolean }) {
+ *  map doesn't turn; `blue`: every marker is blue (heading for 2D);
+ *  `preview`: this project's card shows as if hovered, the map holding
+ *  still (coming back from its page, js/to-project.js). */
+export default function TopoView({
+  flying = false,
+  blue = false,
+  preview = null,
+}: {
+  flying?: boolean;
+  blue?: boolean;
+  preview?: string | null;
+}) {
   const [terrain] = useState(() => {
     terrainReset();
     const ids = Object.keys(TERRAINS);
@@ -67,7 +77,8 @@ export default function TopoView({ flying = false, blue = false }: { flying?: bo
       markers={markers}
       controls
       fullscreen={false}
-      autoRotate={still || flying ? false : 3}
+      autoRotate={still || flying || preview ? false : 3}
+      previewMarkerId={preview}
       markerTone={blue ? "blue" : undefined}
       onSurfaceLoad={terrainLoaded}
       height="auto"

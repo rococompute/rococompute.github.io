@@ -38,6 +38,9 @@
   };
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // back from a project page's title, its move back plays instead
+  // (js/to-project.js, html[data-returning])
+  if (document.documentElement.hasAttribute("data-returning")) return;
 
   const element = (tag, className, text) => {
     const e = document.createElement(tag);

@@ -385,6 +385,9 @@ export interface EvaTopoMapProps {
   /** rococompute.github.io: zoom on a plain wheel or trackpad scroll, not only with Ctrl/⌘ or a pinch (default false) */
   wheelZoom?: boolean;
   /** rococompute.github.io: with `tooltip="hover"`, how long (ms) a marker's card stays after the pointer leaves the marker, and stays while the pointer is on the card (default 0: gone at once) */
+  /** rococompute.github.io: shows this marker's card as if its marker were
+   *  hovered, until it is null again (the card then lingers as on leaving). */
+  previewMarkerId?: string | null;
   tooltipLinger?: number;
   /** rococompute.github.io: draw every marker in this tone instead of its own, without rebuilding the terrain (as a new `markers` would) */
   markerTone?: TopoTone;
@@ -2254,6 +2257,7 @@ export function EvaTopoMap({
   contourLevels = 22,
   wheelZoom = false,
   tooltipLinger = 0,
+  previewMarkerId = null,
   markerTone,
   controlsPortal = null,
   step,
@@ -2341,6 +2345,14 @@ export function EvaTopoMap({
     [tooltipLinger],
   );
   useEffect(() => () => window.clearTimeout(lingerRef.current), []);
+  // rococompute.github.io: previewMarkerId hovers its marker, and leaves it
+  const previewedRef = useRef<string | null>(null);
+  useEffect(() => {
+    const prev = previewedRef.current;
+    previewedRef.current = previewMarkerId;
+    if (previewMarkerId) hoverMarker(previewMarkerId);
+    else if (prev) leaveMarker(prev);
+  }, [previewMarkerId, hoverMarker, leaveMarker]);
 
   const pinnedMarkerId = useMemo(() => {
     if (!showMarkers) return null;
