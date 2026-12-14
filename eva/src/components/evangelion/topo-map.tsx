@@ -10,6 +10,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import {
   Dialog,
   DialogBackdrop,
@@ -377,6 +378,8 @@ export interface EvaTopoMapProps {
   footer?: ReactNode;
   /** Viewport height in px or CSS length (default 520) */
   height?: number | string;
+  /** rococompute.github.io: render the view and zoom buttons into this element (e.g. a page header) instead of over the map */
+  controlsPortal?: HTMLElement | null;
   /** rococompute.github.io: zoom on a plain wheel or trackpad scroll, not only with Ctrl/⌘ or a pinch (default false) */
   wheelZoom?: boolean;
   ariaLabel?: string;
@@ -2235,6 +2238,7 @@ export function EvaTopoMap({
   resolution = 196,
   contourLevels = 22,
   wheelZoom = false,
+  controlsPortal = null,
   step,
   relief = 1,
   waterLevel,
@@ -3891,13 +3895,13 @@ export function EvaTopoMap({
 
   const viewOptions: { id: TopoViewPreset; label: string }[] = hasLayers
     ? [
-        { id: "3d", label: "3D" },
+        { id: "3d", label: "ABOVE" }, // rococompute.github.io: was "3D"
         { id: "top", label: "TOP" },
         { id: "low", label: "LOW" },
         { id: "stack", label: "STACK" },
       ]
     : [
-        { id: "3d", label: "3D" },
+        { id: "3d", label: "ABOVE" }, // rococompute.github.io: was "3D"
         { id: "top", label: "TOP" },
         { id: "low", label: "LOW" },
       ];
@@ -3925,6 +3929,9 @@ export function EvaTopoMap({
     playSfx("cut");
     setIsFullscreen((prev) => !prev);
   }, []);
+
+  // rococompute.github.io: the floating view buttons go to controlsPortal when given.
+  const inPortal = (node: ReactNode) => (controlsPortal ? createPortal(node, controlsPortal) : node);
 
   const mapSurface = (
     <div
@@ -3964,7 +3971,7 @@ export function EvaTopoMap({
                   type="button"
                   className="eu-tm-view-btn"
                   aria-label="Zoom out"
-                  title="Zoom out (Ctrl+scroll)"
+                  title={wheelZoom ? "Zoom out (scroll)" : "Zoom out (Ctrl+scroll)"}
                   style={{ padding: "6px 8px" }}
                   onClick={() => zoomBy(1.22)}
                 >
@@ -3974,7 +3981,7 @@ export function EvaTopoMap({
                   type="button"
                   className="eu-tm-view-btn"
                   aria-label="Zoom in"
-                  title="Zoom in (Ctrl+scroll)"
+                  title={wheelZoom ? "Zoom in (scroll)" : "Zoom in (Ctrl+scroll)"}
                   style={{ padding: "6px 8px" }}
                   onClick={() => zoomBy(0.82)}
                 >
@@ -4030,7 +4037,7 @@ export function EvaTopoMap({
           <canvas ref={canvasRef} className="eu-tm-canvas" data-bloom="" aria-hidden="true" />
         )}
 
-        {header === false && (controls || fullscreen) && (
+        {header === false && (controls || fullscreen) && inPortal(
           <div className="eu-tm-floating-views" role="group" aria-label="Viewport controls">
             {controls &&
               viewOptions.map((v) => (
@@ -4050,7 +4057,7 @@ export function EvaTopoMap({
                   type="button"
                   className="eu-tm-view-btn"
                   aria-label="Zoom out"
-                  title="Zoom out (Ctrl+scroll)"
+                  title={wheelZoom ? "Zoom out (scroll)" : "Zoom out (Ctrl+scroll)"}
                   style={{ padding: "6px 8px" }}
                   onClick={() => zoomBy(1.22)}
                 >
@@ -4060,7 +4067,7 @@ export function EvaTopoMap({
                   type="button"
                   className="eu-tm-view-btn"
                   aria-label="Zoom in"
-                  title="Zoom in (Ctrl+scroll)"
+                  title={wheelZoom ? "Zoom in (scroll)" : "Zoom in (Ctrl+scroll)"}
                   style={{ padding: "6px 8px" }}
                   onClick={() => zoomBy(0.82)}
                 >

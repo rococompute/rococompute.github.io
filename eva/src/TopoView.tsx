@@ -52,6 +52,7 @@ export default function TopoView() {
       autoRotate={still ? false : 3}
       height="auto"
       wheelZoom
+      controlsPortal={document.getElementById("map-views")}
       ariaLabel="Rococompute projects as peaks on a topographic map"
     />
   );

@@ -18,7 +18,7 @@
          drops under the title. */
       @media (max-width: 520px) {
           .home-header { grid-template-columns: 1fr auto; }
-          .home-header .eu-seg { grid-row: 2; grid-column: 1 / -1; margin-bottom: 1em; }
+          .home-header .map-tools { grid-row: 2; grid-column: 1 / -1; margin-bottom: 1em; }
       }
 
       /* The column is the window's height (less the body's 8 px margins), so
@@ -179,9 +179,18 @@
       /* EVA-UI's Segmented Control (https://www.ff.bio/ui/evangelion/components/segmented-control,
          MIT License) as native radio buttons: the checked one is filled with
          the accent, Solarized green, its label in the page background. */
+      /* The 2D/3D control, and the 3D map's view and zoom buttons (#map-views,
+         filled in by eva/) to its right. */
+      .map-tools {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.75em;
+          justify-self: start;
+      }
+
       .eu-seg {
           display: inline-flex;
-          justify-self: start;
           flex-wrap: wrap;
           border: 1.5px solid #859900;
           background: #24272d;
@@ -307,9 +316,12 @@
     <div id="content">
       <header class="home-header">
         <h1>Rococompute</h1>
-        <div class="eu-seg" role="radiogroup" aria-label="Project view">
-          <label class="eu-seg-item"><input type="radio" name="project-view" value="2d" />2D</label>
-          <label class="eu-seg-item"><input type="radio" name="project-view" value="3d" checked />3D</label>
+        <div class="map-tools">
+          <div class="eu-seg" role="radiogroup" aria-label="Project view">
+            <label class="eu-seg-item"><input type="radio" name="project-view" value="2d" />2D</label>
+            <label class="eu-seg-item"><input type="radio" name="project-view" value="3d" checked />3D</label>
+          </div>
+          <div id="map-views"></div>
         </div>
         <div class="header-actions">
           <button class="info-toggle" type="button" popovertarget="about" aria-expanded="false" aria-label="What is this?" data-tip="What is this?">

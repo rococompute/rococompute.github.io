@@ -27,6 +27,9 @@ topographic map with Three.js, only once 3D is chosen).
   same optional `icon`, shown left of the name in their card, and an
   optional `href`: once pinned, the card links there and its PINNED tag
   becomes Phosphor's arrow-up-right; and `wheelZoom`, which zooms on a
-  plain scroll rather than only with Ctrl/⌘ or a pinch.
+  plain scroll rather than only with Ctrl/⌘ or a pinch (its zoom buttons'
+  tooltips then say "scroll"), and `controlsPortal`, an element to render
+  the view and zoom buttons into instead of over the map (the page puts
+  them in its header). The 3D view button reads ABOVE.
   `src/icons.ts` holds each project's
   Phosphor icon (MIT License) as path data.

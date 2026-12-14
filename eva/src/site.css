@@ -113,3 +113,19 @@
 
 /* The 3D map's cards leave out the coordinate line (GRID … · VAL …). */
 .rc-maps .eu-tm-callout-meta { display: none; }
+
+/* The 3D map's view and zoom buttons, moved into the page header (#map-views)
+   beside the 2D/3D control. They sit outside .eu-tm, so they get its colour
+   and font variables here, and lose their place over the map. */
+#map-views {
+  --eva-mono: "DepartureMono";
+  --tm-border: rgba(133, 153, 0, 0.5);
+  --tm-border-soft: rgba(133, 153, 0, 0.24);
+  --tm-accent: #859900;
+  --tm-ink: #93a1a1;
+  --tm-muted: #839496;
+  --eu-accent-ink: #24272d;
+  display: flex;
+}
+#map-views:empty { display: none; }
+#map-views .eu-tm-floating-views { position: static; }
