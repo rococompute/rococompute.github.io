@@ -7,7 +7,7 @@
 // index.html uses to spread the 3D map across the whole window.
 import { lazy, StrictMode, Suspense, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { flyTo2D, flyTo3D, terrainSettled } from "./flight";
+import { type Flight, startFlight, terrainSettled } from "./flight";
 import SystemMapView from "./SystemMapView";
 import "./site.css";
 
@@ -45,51 +45,52 @@ function slideViewsOut() {
   live.style.display = "none";
   live.after(ghost);
 }
+/** Choosing 3D again midway through the move to 2D: the buttons, still
+ *  there, slide back in where the copy was sliding out. */
+function slideViewsBack() {
+  document.querySelector("#map-views > .rc-views-leaving")?.remove();
+  const live = document.querySelector<HTMLElement>("#map-views > .eu-tm-floating-views");
+  // shown again, its slide-in (src/site.css) runs again
+  if (live?.style.display === "none") live.style.removeProperty("display");
+}
 
 // Switching between the maps, the projects travel from one to the other
-// (src/flight.ts): the 3D map's markers are blue (`blue`) while they do, and
-// the move swaps the maps over midway. Switching back midway stops the move.
+// (src/flight.ts). Both maps are up while they do (the 3D map's markers
+// blue), and switching back midway turns the move round where it is; once
+// it reaches an end, the other map goes.
 function ProjectMaps() {
   const [picked, setPicked] = useState(chosen);
   const [isNarrow, setNarrow] = useState(narrow.matches);
-  const [blue, setBlue] = useState(false);
-  const stopFlight = useRef<(() => void) | null>(null);
+  const [flying, setFlying] = useState(false);
+  const flight = useRef<Flight | null>(null);
   useEffect(() => {
     const update = () => {
       document.documentElement.dataset.mapSwitched = "";
       const next = chosen();
-      stopFlight.current?.();
-      stopFlight.current = null;
-      setBlue(false);
-      const shown3d = document.querySelector("#project-maps .eu-tm-hotspot");
-      const shown2d = document.querySelector("#project-maps .eu-sm-slab");
-      const moving = !reduceMotion.matches && !narrow.matches && hasWebGL;
-      const landed = () => {
-        stopFlight.current = null;
-      };
       if (next === "2d") slideViewsOut();
-      if (next === "2d" && shown3d && moving) {
-        setBlue(true);
-        stopFlight.current = flyTo2D(() => {
-          setBlue(false);
-          setPicked("2d");
-        }, landed);
-        return;
-      }
-      if (next === "3d" && shown2d && moving) {
-        stopFlight.current = flyTo3D(
-          () => {
-            setBlue(true);
-            setPicked("3d");
-          },
-          () => setBlue(false),
-          landed,
-        );
-        return;
-      }
+      else slideViewsBack();
       setPicked(next);
+      if (flight.current) {
+        flight.current.toward(next);
+        return;
+      }
+      const from = next === "2d" ? "#project-maps .eu-tm-hotspot" : "#project-maps .eu-sm-slab";
+      if (reduceMotion.matches || narrow.matches || !hasWebGL || !document.querySelector(from)) return;
+      setFlying(true);
+      flight.current = startFlight(next, () => {
+        flight.current = null;
+        setFlying(false);
+      });
     };
-    const resize = () => setNarrow(narrow.matches);
+    const resize = () => {
+      // narrower than a tablet, the map is 2D at once
+      if (narrow.matches && flight.current) {
+        flight.current.stop();
+        flight.current = null;
+        setFlying(false);
+      }
+      setNarrow(narrow.matches);
+    };
     radios().forEach((r) => r.addEventListener("change", update));
     narrow.addEventListener("change", resize);
     return () => {
@@ -101,12 +102,17 @@ function ProjectMaps() {
   useEffect(() => {
     document.body.dataset.view = view;
   }, [view]);
-  return view === "3d" ? (
-    <Suspense fallback={<div className="rc-maps-loading">LOADING TERRAIN…</div>}>
-      <TopoView blue={blue} />
-    </Suspense>
-  ) : (
-    <SystemMapView />
+  return (
+    <>
+      {view === "3d" || flying ? (
+        <div className="rc-topo-layer">
+          <Suspense fallback={<div className="rc-maps-loading">LOADING TERRAIN…</div>}>
+            <TopoView blue={flying} />
+          </Suspense>
+        </div>
+      ) : null}
+      {view === "2d" || flying ? <SystemMapView /> : null}
+    </>
   );
 }
 

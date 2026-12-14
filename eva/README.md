@@ -94,7 +94,9 @@ topographic map with Three.js, only once 3D is chosen).
   turn blue and `src/flight.ts` moves their cards onto the 2D map's
   nodes before the rest of it fades in; switching to 3D runs that
   backwards (the map's `onSurfaceLoad` tells it when the terrain the
-  cards aim for is in). `src/main.tsx` also gives the loading screen
+  cards aim for is in). It is one timeline that plays either way, with
+  both maps up until it ends, so switching back midway turns it round
+  where it is. `src/main.tsx` also gives the loading screen
   (`js/hex-loader.js`) `window.rcMarkers()`, where the 3D markers in view
   stand on screen and their colours, so the screen's last frame can colour
   the cell nearest each and glide it into its marker as it fades. The 3D view button reads ABOVE, and there is no TOP

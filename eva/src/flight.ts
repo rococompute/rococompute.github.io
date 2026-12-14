@@ -8,22 +8,27 @@
 //      taking on the nodes' look on the way: blue fill, dark text, green
 //      border, the cut corner;
 //   4. the nodes show in their place and the rest of the 2D map fades in.
-// 2D → 3D (flyTo3D) is the same played backwards: the rest of the 2D map
-// fades out as the nodes become cards, which fly to where the 3D map puts
-// its cards; the 3D map (its markers blue) fades in under them; the cards
-// go, and the markers take back their own colours.
+// 2D → 3D is the same played backwards: the rest of the 2D map fades out as
+// the nodes become cards, which fly to where the 3D map puts its cards; the
+// 3D map (its markers blue) fades in under them; the cards go, and the
+// markers take back their own colours.
+// It is one timeline, from the 3D map (0) to the 2D map (END), that plays
+// either way: switching back midway turns it round where it is. Both maps
+// stay up (main.tsx) until it reaches an end.
 // The cards are copies in a layer over the page (.rc-flight), built from the
 // project data (src/projects.ts, src/icons.ts) the 3D map's cards come from.
 // src/site.css has the page's part: <html data-flight> names the step.
 import { ICONS } from "./icons";
 import { PROJECTS } from "./projects";
 
-const BLUE_MS = 350; // markers blue, without the cards
-const CARDS_MS = 650; // the cards on the 3D map
-const OUT_MS = 350; // the 3D map fading away, or in
-const FLY_MS = 850; // the cards on their way between the maps
-const LAND_MS = 200; // a card giving way to its node, or taking its place
-const FADE_MS = 450; // the rest of the 2D map fading in, or out
+// The timeline, in milliseconds from the 3D map
+const CARDS_IN = 350; // markers blue, without the cards, until here
+const CARDS_ON = 500; // the cards fully shown
+const OUT = 1000; // the 3D map starts fading
+const FLY = 1350; // the 3D map gone; the cards set off
+const LAND = 2200; // the cards on the nodes, which show; the cards give way
+const GONE = 2400; // the cards gone
+const END = 2650; // the rest of the 2D map in
 const TERRAIN_WAIT_MS = 3000; // longest wait for the 3D map's terrain
 
 type Rgba = [number, number, number, number];
@@ -50,6 +55,10 @@ const step = (name: string | null) => {
 // markers standing on it, not on the flat stand-in before it comes.
 let terrainIn = false;
 let terrainAt = 0;
+/** A 3D map is mounting: its terrain isn't in yet. */
+export function terrainReset() {
+  terrainIn = false;
+}
 export function terrainLoaded() {
   terrainIn = true;
   terrainAt = performance.now();
@@ -66,7 +75,6 @@ const mix = (a: Rgba, b: Rgba, t: number) =>
   `rgba(${a.map((v, i) => (i < 3 ? Math.round(v + (b[i] - v) * t) : +(v + (b[i] - v) * t).toFixed(3))).join(",")})`;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
 
 /** Where the 3D map puts a marker's card (topo-map.tsx, the hover card):
  *  beside the marker, flipped left past 56% of the width, kept on screen.
@@ -204,7 +212,7 @@ function draw(c: Card, u: number, from: Box, to: Node, l: Looks) {
   c.body.style.transform = `translate(${(u * ((b.w - t.w) / 2 - t.left)).toFixed(1)}px, ${(u * ((b.h - t.h) / 2 - t.top)).toFixed(1)}px)`;
 }
 
-/** A card back to its plain 3D look, at `box`. */
+/** A card in its plain 3D look, at `box`. */
 function plain(c: Card, box: Box) {
   const s = c.el.style;
   for (const p of ["width", "height", "background-color", "border-color", "border-width", "--rc-tone", "--rc-detail", "clip-path"]) s.removeProperty(p);
@@ -212,182 +220,95 @@ function plain(c: Card, box: Box) {
   s.transform = `translate(${box.x}px, ${box.y}px)`;
 }
 
-function runner() {
-  let stopped = false;
+const clamp = (v: number) => Math.max(0, Math.min(1, v));
+
+export type View = "2d" | "3d";
+export interface Flight {
+  /** Head for this map from wherever the move is. */
+  toward(view: View): void;
+  /** Stop and clear away, wherever it is. */
+  stop(): void;
+}
+
+/**
+ * Starts the move to `target` from the map now showing. `done` is called
+ * with the map it ends on; main.tsx then lets the other one go.
+ */
+export function startFlight(target: View, done: (view: View) => void): Flight {
+  let t = target === "2d" ? 0 : END;
+  let dir = target === "2d" ? 1 : -1;
+  let last = performance.now();
+  let waited = 0;
   let raf = 0;
-  let layer: HTMLElement | null = null;
-  const timers: number[] = [];
-  const wait = (ms: number) =>
-    new Promise<void>((r) => {
-      timers.push(window.setTimeout(r, ms));
-    });
-  /** Every frame for `ms` (or until stopped), with the time 0..1 eased. */
-  const animate = (ms: number, each: (e: number) => void) =>
-    new Promise<void>((resolve) => {
-      const t0 = performance.now();
-      const tick = (now: number) => {
-        if (stopped) return resolve();
-        const t = Math.min(1, (now - t0) / ms);
-        each(ease(t));
-        if (t < 1) raf = requestAnimationFrame(tick);
-        else resolve();
-      };
-      raf = requestAnimationFrame(tick);
-    });
-  /** The cards on their 3D places, following the markers, until the next step. */
-  const follow = (cards: Card[]) => {
-    const go = () => {
-      places(cards).forEach((box, i) => box && plain(cards[i], box));
-      raf = requestAnimationFrame(go);
-    };
-    go();
-  };
-  const stop = () => {
-    stopped = true;
-    cancelAnimationFrame(raf);
-    timers.forEach(clearTimeout);
-    layer?.remove();
-    step(null);
-  };
-  return {
-    get stopped() {
-      return stopped;
-    },
-    wait,
-    animate,
-    follow,
-    stopFollowing: () => cancelAnimationFrame(raf),
-    setLayer: (l: HTMLElement | null) => (layer = l),
-    stop,
-  };
-}
+  const { layer, cards } = build();
+  const l = looks(cards[0].el);
+  const maps = document.getElementById("project-maps");
+  let lastPlaces: (Box | null)[] = cards.map(() => null);
+  let lastNodes: (Node | null)[] = cards.map(() => null);
+  if (target === "3d") terrainReset();
+  step("on");
 
-/**
- * Runs the 3D → 2D move. `swap` shows the 2D map (main.tsx); `done` is
- * called once it is all in place. Returns a function that stops it midway
- * and clears it away (the reader chose 3D again).
- */
-export function flyTo2D(swap: () => void, done: () => void): () => void {
-  const run = runner();
-  (async () => {
-    step("blue");
-    await run.wait(BLUE_MS);
-    if (run.stopped) return;
+  const ready3d = () => terrainSettled(150) && Boolean(document.querySelector("#project-maps .eu-tm-hotspot"));
+  const ready2d = () => Boolean(document.querySelector("#project-maps .eu-sm-slab"));
 
-    // 2. the cards, following their markers while the 3D map settles
-    const { layer, cards } = build();
-    run.setLayer(layer);
-    run.follow(cards);
-    step("cards");
-    await run.wait(CARDS_MS);
-    if (run.stopped) return;
-
-    // 3. the 3D map fades; the 2D map comes in under it, still hidden
-    run.stopFollowing();
-    const from = places(cards);
-    step("out");
-    await run.wait(OUT_MS);
-    if (run.stopped) return;
-    swap();
-    while (!run.stopped && !document.querySelector("#project-maps .eu-sm-slab")) await frame();
-    await frame();
-    if (run.stopped) return;
-    step("fly");
-    const l = looks(cards[0].el);
-    await run.animate(FLY_MS, (e) => {
-      cards.forEach((c, i) => {
-        const to = node(c.page);
-        const f = from[i];
-        if (to && f) draw(c, e, f, to, l);
-      });
-    });
-    if (run.stopped) return;
-
-    // 4. the nodes show under the cards, which give way; the rest fades in
-    step("land");
-    layer.dataset.leaving = "";
-    await run.wait(Math.max(LAND_MS, FADE_MS));
-    if (run.stopped) return;
-    run.setLayer(null);
-    layer.remove();
-    step(null);
-    done();
-  })();
-  return run.stop;
-}
-
-/**
- * Runs the 2D → 3D move, flyTo2D backwards. `swap` shows the 3D map, its
- * markers blue; `colour` gives them back their colours; `done` is called
- * once it is all in place. Returns a function that stops it midway.
- */
-export function flyTo3D(swap: () => void, colour: () => void, done: () => void): () => void {
-  const run = runner();
-  (async () => {
-    // 4 backwards: the rest of the 2D map fades out as the cards take the
-    // nodes' place
-    const { layer, cards } = build();
-    run.setLayer(layer);
-    const l = looks(cards[0].el);
-    const nodes = cards.map((c) => node(c.page));
+  const apply = () => {
+    const cardsOp = clamp((t - CARDS_IN) / (CARDS_ON - CARDS_IN)) * (1 - clamp((t - LAND) / (GONE - LAND)));
+    const leadersOp = clamp((t - CARDS_IN) / (CARDS_ON - CARDS_IN)) * (1 - clamp((t - OUT) / (FLY - OUT)));
+    layer.style.setProperty("--rc-cards", String(cardsOp));
+    layer.style.setProperty("--rc-leaders", String(leadersOp));
+    maps?.style.setProperty("--rc-topo", String(1 - clamp((t - OUT) / (FLY - OUT))));
+    maps?.style.setProperty("--rc-nodes", t >= LAND ? "1" : "0");
+    maps?.style.setProperty("--rc-rest", String(clamp((t - LAND) / (END - LAND))));
+    const u = t <= FLY ? 0 : t >= LAND ? 1 : ease((t - FLY) / (LAND - FLY));
+    const now = places(cards);
     cards.forEach((c, i) => {
-      const n = nodes[i];
-      if (n) draw(c, 1, n.box, n, l);
+      const n = node(c.page) ?? lastNodes[i];
+      lastNodes[i] = n;
+      const p = now[i] ?? lastPlaces[i];
+      lastPlaces[i] = p;
+      if (u === 0 && p) plain(c, p);
+      else if (n) draw(c, u, p ?? n.box, n, l);
     });
-    layer.dataset.arriving = "";
-    step("unland");
-    await run.wait(Math.max(LAND_MS, FADE_MS));
-    if (run.stopped) return;
+  };
 
-    // 3 backwards: the 3D map comes in, hidden, its markers blue; once its
-    // terrain is in, the cards fly to their places on it, and it fades in
-    terrainIn = false;
-    step("unfly");
-    swap();
-    const t0 = performance.now();
-    while (
-      !run.stopped &&
-      !(terrainIn && document.querySelector("#project-maps .eu-tm-hotspot")) &&
-      performance.now() - t0 < TERRAIN_WAIT_MS
-    )
-      await frame();
-    await frame();
-    await frame();
-    if (run.stopped) return;
-    await run.animate(FLY_MS, (e) => {
-      const to = places(cards);
-      cards.forEach((c, i) => {
-        const n = nodes[i];
-        const f = to[i];
-        if (n && f) draw(c, 1 - e, f, n, l);
-      });
-    });
-    if (run.stopped) return;
-    step("in");
-    delete layer.dataset.arriving;
-    layer.dataset.arrived = "";
-    run.follow(cards);
-    await run.wait(OUT_MS);
-    if (run.stopped) return;
-
-    // 2 backwards: the cards on their markers, then gone
-    step("cards");
-    await run.wait(CARDS_MS);
-    if (run.stopped) return;
-    layer.dataset.leaving = "";
-    await run.wait(LAND_MS);
-    if (run.stopped) return;
-    run.stopFollowing();
-    run.setLayer(null);
+  const finish = (view: View) => {
+    cancelAnimationFrame(raf);
+    clear();
+    done(view);
+  };
+  const clear = () => {
     layer.remove();
-
-    // 1 backwards: the markers blue a moment, then their own colours
-    step("blue");
-    await run.wait(BLUE_MS);
-    if (run.stopped) return;
-    colour();
+    maps?.style.removeProperty("--rc-nodes");
+    maps?.style.removeProperty("--rc-rest");
+    maps?.style.removeProperty("--rc-topo");
     step(null);
-    done();
-  })();
-  return run.stop;
+  };
+
+  const tick = (now: number) => {
+    const dt = Math.min(100, now - last);
+    last = now;
+    let next = t + dir * dt;
+    // the cards fly only to a map that is up: the 2D map's nodes, or the
+    // 3D map's markers on their terrain (waiting for it, up to a point)
+    if (dir > 0 && t <= FLY && next > FLY && !ready2d()) next = FLY;
+    if (dir < 0 && t >= LAND && next < LAND && !ready3d() && (waited += dt) < TERRAIN_WAIT_MS) next = LAND;
+    t = Math.max(0, Math.min(END, next));
+    apply();
+    if (dir > 0 && t >= END) return finish("2d");
+    if (dir < 0 && t <= 0) return finish("3d");
+    raf = requestAnimationFrame(tick);
+  };
+  apply();
+  raf = requestAnimationFrame(tick);
+
+  return {
+    toward(view) {
+      dir = view === "2d" ? 1 : -1;
+      waited = 0;
+    },
+    stop() {
+      cancelAnimationFrame(raf);
+      clear();
+    },
+  };
 }

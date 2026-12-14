@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { terrainLoaded } from "./flight";
+import { terrainLoaded, terrainReset } from "./flight";
 import { EvaTopoMap, type EvaTopoMarker, type TopoSurface, type TopoTerrainFeature } from "./components/evangelion/topo-map";
 import { ICONS } from "./icons";
 import { PROJECTS } from "./projects";
@@ -53,6 +53,7 @@ const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  *  is blue and the map doesn't turn. */
 export default function TopoView({ blue = false }: { blue?: boolean }) {
   const [terrain] = useState(() => {
+    terrainReset();
     const ids = Object.keys(TERRAINS);
     return ids[Math.floor(Math.random() * ids.length)];
   });

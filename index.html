@@ -25,22 +25,16 @@
       html[data-no3d] .home-header { grid-template-columns: 1fr auto; }
       html[data-no3d] .home-header .map-tools { display: none; }
 
-      /* Tablet and wider, 3D showing (body[data-view], set by eva/): the 3D
-         map fills the whole window behind the header. The header lets
-         pointer events through to the map except on its own pieces. */
+      /* Tablet and wider: the 3D map fills the whole window behind the
+         header (eva/src/site.css, .rc-topo-layer). With 3D showing
+         (body[data-view], set by eva/), the header lets pointer events
+         through to the map except on its own pieces. */
       @media (min-width: 768px) {
-          body[data-view="3d"] #project-maps {
-              position: fixed;
-              inset: 0;
-              z-index: 0;
-              margin: 0;
-              min-height: 0;
-          }
-          body[data-view="3d"] .home-header {
+          .home-header {
               position: relative;
               z-index: 1;
-              pointer-events: none;
           }
+          body[data-view="3d"] .home-header { pointer-events: none; }
           body[data-view="3d"] .home-header > * { pointer-events: auto; }
       }
 
