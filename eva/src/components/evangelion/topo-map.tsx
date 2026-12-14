@@ -2359,6 +2359,15 @@ export function EvaTopoMap({
     return pinnedMarkerId;
   }, [showMarkers, tooltip, hoveredMarkerId, pinnedMarkerId, markers]);
 
+  // rococompute.github.io: with the pointer on a marker's card, the marker
+  // shows as pinned (its marker, card and link), as if clicked, until the
+  // pointer leaves the card; clicking the card then follows its link.
+  const [cardHovered, setCardHovered] = useState(false);
+  useEffect(() => {
+    if (!displayedMarkerId) setCardHovered(false);
+  }, [displayedMarkerId]);
+  const focusedMarkerId = cardHovered && displayedMarkerId ? displayedMarkerId : pinnedMarkerId;
+
   const selectMarker = useCallback(
     (id: string | null) => {
       playSfx(id ? "select" : "click");
@@ -2825,7 +2834,7 @@ export function EvaTopoMap({
     activeView,
     layerOffsets: resolvedLayerOffsets,
     displayedMarkerId,
-    pinnedMarkerId,
+    pinnedMarkerId: focusedMarkerId, // rococompute.github.io: drawn pinned while its card is hovered
     elevMin,
     elevMax,
     elevSpan,
@@ -2857,7 +2866,7 @@ export function EvaTopoMap({
       activeView,
       layerOffsets: resolvedLayerOffsets,
       displayedMarkerId,
-      pinnedMarkerId,
+      pinnedMarkerId: focusedMarkerId, // rococompute.github.io: drawn pinned while its card is hovered
       elevMin,
       elevMax,
       elevSpan,
@@ -3798,7 +3807,7 @@ export function EvaTopoMap({
     showMarkers,
     showLabels,
     displayedMarkerId,
-    pinnedMarkerId,
+    focusedMarkerId,
     resolvedZones,
     resolvedSpikes,
   ]);
@@ -3926,7 +3935,7 @@ export function EvaTopoMap({
   }, [interactive, isFullscreen, wheelZoom]);
 
   const displayedMarker = resolvedMarkers.find((m) => m.id === displayedMarkerId) ?? null;
-  const isDisplayedPinned = Boolean(displayedMarker && displayedMarker.id === pinnedMarkerId);
+  const isDisplayedPinned = Boolean(displayedMarker && displayedMarker.id === focusedMarkerId);
   const labeledLayers = useMemo(
     () => (showLabels ? activeLayers.filter((l) => Boolean(l.label)) : []),
     [showLabels, activeLayers],
@@ -4202,6 +4211,7 @@ export function EvaTopoMap({
           {showMarkers &&
             resolvedMarkers.map((m) => {
               const pinned = m.id === pinnedMarkerId;
+              const focused = m.id === focusedMarkerId;
               const active = m.id === displayedMarkerId;
               return (
                 <button
@@ -4212,8 +4222,8 @@ export function EvaTopoMap({
                   }}
                   type="button"
                   className="eu-tm-hotspot"
-                  data-locked={pinned ? "" : undefined}
-                  data-hover={active && !pinned ? "" : undefined}
+                  data-locked={focused ? "" : undefined}
+                  data-hover={active && !focused ? "" : undefined}
                   data-tone={markerTone ?? m.tone ?? "amber"}
                   aria-pressed={pinned}
                   aria-label={`${m.label}, coordinates ${m.px.toFixed(2)}, ${m.pz.toFixed(2)}`}
@@ -4248,9 +4258,11 @@ export function EvaTopoMap({
             data-link={isDisplayedPinned && displayedMarker?.href ? "" : undefined}
             data-hoverable={tooltip === "hover" && tooltipLinger > 0 && displayedMarker ? "" : undefined}
             onPointerEnter={() => {
+              setCardHovered(true);
               if (tooltip === "hover" && tooltipLinger > 0 && hoveredMarkerId) holdHover();
             }}
             onPointerLeave={() => {
+              setCardHovered(false);
               if (tooltip === "hover" && tooltipLinger > 0 && hoveredMarkerId) leaveMarker(hoveredMarkerId);
             }}
             role="status"

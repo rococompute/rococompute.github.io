@@ -91,7 +91,9 @@ topographic map with Three.js, only once 3D is chosen).
   project's marker has its own colour (`src/site.css` colours their
   leader lines, brackets and cards). Its `tooltipLinger` keeps a marker's hover card up
   that long after the pointer leaves the marker, and while the pointer is
-  on the card (the page uses 1 s). Its `markerTone` draws every marker in
+  on the card (the page uses 1 s); with the pointer on a card, its marker
+  shows as pinned (marker, card and link), so the card highlights and a
+  click follows its link without the marker clicked first. Its `markerTone` draws every marker in
   one tone without rebuilding the terrain: switching to 2D, the markers
   turn blue and `src/flight.ts` moves their cards onto the 2D map's
   nodes before the rest of it fades in; switching to 3D runs that
