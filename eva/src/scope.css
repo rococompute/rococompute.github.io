@@ -1,0 +1,21 @@
+/* The Soma page's scope: the site palette comes from src/sync.css. Full
+   content width without the frame round the screen, and half EVA-UI's
+   height (480 x 133 instead of 480 x 266): src/scope.tsx lets the drawing
+   stretch to that box. Strokes keep their width on screen however the
+   drawing is stretched. */
+@import "./sync.css";
+
+.rc-scope .eu-sync-scope { aspect-ratio: 480 / 133; height: auto; }
+.rc-scope .eu-sync-scope-frame { stroke: none; }
+.rc-scope .eu-sync-scope :is(.eu-sync-ref, .eu-sync-trace, .eu-sync-grid) { vector-effect: non-scaling-stroke; }
+.rc-scope .eu-sync-ref { stroke-width: 4; }
+.rc-scope .eu-sync-trace { stroke-width: 2; }
+.rc-scope .eu-sync-trace[data-state="drift"] { stroke-width: 2.3; }
+.rc-scope .eu-sync-trace[data-state="out"] { stroke-width: 2.7; }
+/* thinner lines on phones, where the screen is under 100 px tall */
+@media (max-width: 600px) {
+  .rc-scope .eu-sync-ref { stroke-width: 2.4; }
+  .rc-scope .eu-sync-trace { stroke-width: 1.2; }
+  .rc-scope .eu-sync-trace[data-state="drift"] { stroke-width: 1.4; }
+  .rc-scope .eu-sync-trace[data-state="out"] { stroke-width: 1.6; }
+}
