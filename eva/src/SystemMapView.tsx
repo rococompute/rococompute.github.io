@@ -16,7 +16,7 @@ const ROLES: Record<string, string> = {
 };
 
 // Clockwise from the upper right.
-const ORDER = ["agora", "kykeon", "soma", "solo5", "browser", "pantheon"];
+const ORDER = ["agora", "pantheon", "soma", "solo5", "browser", "kykeon"];
 const PROJECTS = ORDER.map((id) => project(id)!);
 
 const nodes: SystemMapNode[] = [
@@ -49,11 +49,11 @@ const system: EvaSystemMapData = {
 
 // 500 px and narrower: a tall rectangle in two columns instead of the
 // hexagon, so the map fits a phone's width without scrolling sideways.
-// Pantheon and Agora are the top corners, Browser on the left above the centre,
-// Kykeon on the right below it, and solo5-mac and Soma the bottom
+// Kykeon and Agora are the top corners, Browser on the left above the centre,
+// Pantheon on the right below it, and solo5-mac and Soma the bottom
 // corners. Each point is a group's centre in drawing units, the PROJECTS
-// plate at 0,0. Browser and Kykeon sit a little further out than the
-// corners so the bars from the centre to Pantheon and Soma pass beside
+// plate at 0,0. Browser and Pantheon sit a little further out than the
+// corners so the bars from the centre to Kykeon and Soma pass beside
 // them, not through them.
 // The nodes there are narrower (PHONE_NOTE_WIDTH), their descriptions on
 // up to three lines. The rectangle stretches to the height under the page
@@ -66,10 +66,10 @@ const SIDE = 127;
 const MIN_REACH = 300;
 const MAX_REACH = 560;
 const tall = (reach: number): Record<string, { x: number; y: number }> => ({
-  pantheon: { x: -CORNER, y: -reach },
+  kykeon: { x: -CORNER, y: -reach },
   agora: { x: CORNER, y: -reach },
   browser: { x: -SIDE, y: -reach * 0.4 },
-  kykeon: { x: SIDE, y: reach * 0.4 },
+  pantheon: { x: SIDE, y: reach * 0.4 },
   solo5: { x: -CORNER, y: reach },
   soma: { x: CORNER, y: reach },
 });
