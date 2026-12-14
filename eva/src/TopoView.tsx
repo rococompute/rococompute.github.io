@@ -1,26 +1,40 @@
-import { EvaTopoMap, type EvaTopoMarker, type TopoTerrainFeature } from "./components/evangelion/topo-map";
+import { useState } from "react";
+import { EvaTopoMap, type EvaTopoMarker, type TopoSurface, type TopoTerrainFeature } from "./components/evangelion/topo-map";
 import { ICONS } from "./icons";
 import { PROJECTS } from "./projects";
 
-// Each project is a peak in one procedural landscape, with its marker on top:
-// hover for its one-line description, click to pin it, then click the pinned
-// card to open the project's page.
-const SITES: Record<string, { x: number; z: number; height: number; tone: EvaTopoMarker["tone"] }> = {
-  agora: { x: -0.42, z: -0.38, height: 0.62, tone: "blue" },
-  pantheon: { x: -0.7, z: 0.18, height: 0.42, tone: "blue" },
-  kykeon: { x: 0.12, z: -0.05, height: 0.9, tone: "mint" },
-  browser: { x: 0.55, z: -0.5, height: 0.5, tone: "mint" },
-  solo5: { x: 0.48, z: 0.48, height: 0.7, tone: "yellow" },
-  soma: { x: -0.12, z: 0.62, height: 0.55, tone: "yellow" },
+// The terrain is one of the five EVA-UI's Topographic Map docs preview
+// offers, chosen at random each time the map mounts (each page load, and each
+// switch back to 3D). Himalayas, Hakone and Mt. Fuji are real elevation,
+// fetched as Terrarium tiles from AWS's open elevation dataset; Tokyo-3 is
+// the docs' procedural caldera; flat is a plane.
+const TOKYO3_FEATURES: TopoTerrainFeature[] = [
+  { kind: "caldera", x: 0.02, z: 0.04, height: 1120, radius: 0.44, rim: 0.3 },
+  { kind: "ridge", x: -0.1, z: -0.68, height: 1240, radius: 0.42, angle: 14, aspect: 3 },
+  { kind: "peak", x: 0.62, z: -0.22, height: 1360, radius: 0.36 },
+  { kind: "basin", x: -0.54, z: 0.44, height: 680, radius: 0.36 },
+  { kind: "ridge", x: 0.48, z: 0.58, height: 980, radius: 0.34, angle: -26, aspect: 2.5 },
+];
+
+const TERRAINS: Record<string, TopoSurface> = {
+  himalayas: { type: "geo", lat: 27.9881, lng: 86.925, radiusKm: 14 },
+  tokyo3: { type: "custom", seed: 3, radiusKm: 10, range: [0, 1850], roughness: 0.56, octaves: 5, features: TOKYO3_FEATURES },
+  hakone: { type: "geo", lat: 35.2324, lng: 139.0246, radiusKm: 9 },
+  fuji: { type: "geo", lat: 35.3606, lng: 138.7274, radiusKm: 12 },
+  flat: "flat",
 };
 
-const features: TopoTerrainFeature[] = PROJECTS.map((p) => ({
-  kind: "peak",
-  x: SITES[p.id].x,
-  z: SITES[p.id].z,
-  height: SITES[p.id].height,
-  radius: 0.32,
-}));
+// The projects' markers, the same on every terrain: hover for the one-line
+// description, click to pin it, then click the pinned card to open the
+// project's page.
+const SITES: Record<string, { x: number; z: number; tone: EvaTopoMarker["tone"] }> = {
+  agora: { x: -0.42, z: -0.38, tone: "blue" },
+  pantheon: { x: -0.7, z: 0.18, tone: "blue" },
+  kykeon: { x: 0.12, z: -0.05, tone: "mint" },
+  browser: { x: 0.55, z: -0.5, tone: "mint" },
+  solo5: { x: 0.48, z: 0.48, tone: "yellow" },
+  soma: { x: -0.12, z: 0.62, tone: "yellow" },
+};
 
 const markers: EvaTopoMarker[] = PROJECTS.map((p) => ({
   id: p.id,
@@ -33,19 +47,20 @@ const markers: EvaTopoMarker[] = PROJECTS.map((p) => ({
   href: p.page,
 }));
 
-// Contours at the largest step the map honours: it draws span / step bands,
-// clamped to 4..64, so on this 0-1600 m range a step of 400 m gives the
-// fewest bands (4); anything larger draws the same.
-const RANGE: [number, number] = [0, 1600];
-const MAX_STEP = (RANGE[1] - RANGE[0]) / 4;
-
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function TopoView() {
+  const [terrain] = useState(() => {
+    const ids = Object.keys(TERRAINS);
+    return ids[Math.floor(Math.random() * ids.length)];
+  });
   return (
     <EvaTopoMap
-      surface={{ type: "custom", seed: 7, roughness: 0.16, octaves: 3, range: RANGE, features }}
-      step={MAX_STEP}
+      key={terrain}
+      surface={TERRAINS[terrain]}
+      // The largest contour step on any terrain: 4 bands across its range,
+      // the fewest the map draws.
+      contourLevels={4}
       markers={markers}
       controls
       fullscreen={false}
@@ -53,7 +68,7 @@ export default function TopoView() {
       height="auto"
       wheelZoom
       controlsPortal={document.getElementById("map-views")}
-      ariaLabel="Rococompute projects as peaks on a topographic map"
+      ariaLabel="Rococompute projects as markers on a topographic map"
     />
   );
 }
