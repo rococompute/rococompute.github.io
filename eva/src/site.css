@@ -69,7 +69,7 @@
 .rc-maps .eu-sm-file-link:hover text { fill: #859900; }
 .rc-maps .eu-sm-file-link:focus-visible { outline: 1px solid #859900; }
 
-/* The 3D map's marker card: the project's icon left of its name. */
+/* The 3D map's marker card: the project's icon right of its name. */
 .rc-maps .eu-tm-callout-title {
   display: inline-flex;
   align-items: center;

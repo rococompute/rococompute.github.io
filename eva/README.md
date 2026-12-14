@@ -37,7 +37,7 @@ topographic map with Three.js, only once 3D is chosen).
   it as CLICK HERE TO LEARN MORE, the block set on the svg's left edge
   (in line with the page) rather than the drawing's; a node's optional `icon` (SVG path
   data) is drawn right of its label. `topo-map.tsx`'s markers take the
-  same optional `icon`, shown left of the name in their card, and an
+  same optional `icon`, shown right of the name in their card, and an
   optional `href`: once pinned, the card links there and its PINNED tag
   becomes Phosphor's arrow-up-right; and `wheelZoom`, which zooms on a
   plain scroll rather than only with Ctrl/⌘ or a pinch (its zoom buttons'
