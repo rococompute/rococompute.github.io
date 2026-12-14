@@ -54,9 +54,147 @@
           background-color: currentColor;
           mask: var(--fill-icon) center / contain no-repeat;
       }
+
+      /* EVA-UI's Accordion (https://www.ff.bio/ui/evangelion/components/accordion,
+         MIT License) as native <details> elements sharing a name, so one opens
+         at a time without JavaScript; in the site's palette, Solarized green
+         for the accent. */
+      .eu-accordion {
+          margin: 1.5em 0;
+          border: 2px solid rgba(133, 153, 0, 0.5);
+      }
+
+      .eu-acc-item { border-bottom: 1px solid rgba(133, 153, 0, 0.24); }
+      .eu-acc-item:last-child { border-bottom: 0; }
+
+      .eu-acc-trigger {
+          display: grid;
+          grid-template-columns: 28px 1fr 16px;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          color: #93a1a1;
+          font-size: 16px;
+          line-height: 1.1;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          cursor: pointer;
+          list-style: none;
+          transition: background-color 120ms ease, color 120ms ease, scale 120ms ease;
+      }
+
+      .eu-acc-trigger::-webkit-details-marker { display: none; }
+      .eu-acc-trigger:active { scale: 0.99; }
+
+      .eu-acc-num { font-size: 12px; color: #859900; }
+
+      .eu-acc-chevron {
+          color: #859900;
+          font-size: 13px;
+          transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .eu-acc-item[open] > .eu-acc-trigger {
+          background: rgba(133, 153, 0, 0.08);
+          color: #859900;
+      }
+
+      .eu-acc-item[open] .eu-acc-chevron { transform: rotate(90deg); }
+
+      .eu-acc-panel {
+          padding: 12px 14px 14px 52px;
+          line-height: 1.55;
+          color: #839496;
+          border-top: 1px solid rgba(133, 153, 0, 0.24);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+          .eu-acc-trigger, .eu-acc-chevron { transition: none; }
+      }
+
+      /* js/hex-loader.js: the field covers the page while it spreads, then
+         fades. EVA-UI's Hex Field chrome (bands, label plate) in the site's
+         palette: the field in the accent blue, the chrome in Solarized green. */
+      .hex-loader {
+          position: fixed;
+          inset: 0;
+          z-index: 1000;
+          display: flex;
+          flex-direction: column;
+          background: #24272d;
+          cursor: pointer;
+          user-select: none;
+          transition: opacity 500ms ease;
+      }
+
+      .hex-loader-done {
+          opacity: 0;
+          pointer-events: none;
+      }
+
+      /* caution bands: green and background stripes between green rules */
+      .hex-loader-band {
+          flex: 0 0 28px;
+          border-block: 2px solid #859900;
+          background: repeating-linear-gradient(-62deg, #859900 0 13px, #24272d 13px 25px);
+          box-shadow: inset 0 0 10px rgba(133, 153, 0, 0.35);
+      }
+
+      .hex-loader-band:first-child { border-top: 0; }
+      .hex-loader-band:last-child { border-bottom: 0; }
+
+      .hex-loader-stage {
+          position: relative;
+          flex: 1 1 auto;
+          overflow: hidden;
+      }
+
+      .hex-loader-canvas {
+          position: absolute;
+          inset: 0;
+          display: block;
+          width: 100%;
+          height: 100%;
+      }
+
+      /* the double-framed label plate */
+      .hex-loader-plate {
+          position: absolute;
+          left: 50%;
+          bottom: 9%;
+          transform: translateX(-50%);
+          width: min(76%, 320px);
+          padding: 4px;
+          border: 2px solid #859900;
+          border-radius: 10px;
+          background: rgba(36, 39, 45, 0.72);
+          box-shadow: 0 0 14px rgba(133, 153, 0, 0.45), inset 0 0 10px rgba(133, 153, 0, 0.18);
+      }
+
+      .hex-loader-plate-inner {
+          border: 2px solid #859900;
+          border-radius: 6px;
+          padding: 8px 12px 9px;
+          color: #93a1a1;
+          text-shadow: 0 0 8px rgba(133, 153, 0, 0.45);
+          white-space: nowrap;
+      }
+
+      .hex-loader-title {
+          font-size: clamp(20px, 3vw, 28px);
+          line-height: 1;
+          color: #ffffff;
+      }
+
+      .hex-loader-subtitle {
+          margin-top: 6px;
+          font-size: clamp(11px, 1.5vw, 14px);
+          font-variant-numeric: tabular-nums;
+      }
     </style>
   </head>
   <body>
+    <script src="/js/hex-loader.js"></script>
     <div id="content">
       <header class="home-header">
         <h1>Rococompute</h1>
@@ -64,9 +202,32 @@
           <span class="ph ph-github-logo" aria-hidden="true"></span>
         </a>
       </header>
-      <p>Vibe coding is fundamentally different from trad coding. With trad coding, computers are dumb and you cannot expect a sentence, no matter how precise, to get back from the machine what you were looking for. With vibe coding, you can write what you want, hit enter, and get back what you were asking for.</p>
-      <p>However, it would be silly to say every prompt is a once and done. After you hit enter, even if it completely fulfills the defined ask, there are many reasons you may return to that agent. Sure, there are still some problems that aren't acceptably one-shottable yet, but, we are surprised every 3-6 months when new progress arrives.</p>
-      <p>Therefore, we can see a new bitter lesson: super intelligence should be expected to continue to improve and we should find new means of programming which let agentic software development be more self-driving.</p>
+
+      <h2>What is this?</h2>
+      <div class="eu-accordion">
+        <details class="eu-acc-item" name="length" open>
+          <summary class="eu-acc-trigger"><span class="eu-acc-num">01</span><span class="eu-acc-title">Short</span><span class="eu-acc-chevron" aria-hidden="true">&#x25B8;</span></summary>
+          <div class="eu-acc-panel">
+	    <p>We should be able to let agents <a href="https://en.wiktionary.org/wiki/go_brrr">go brrr</a> on our own computers without worrying about RAM or running out of disk space.</p>
+	  </div>
+        </details>
+        <details class="eu-acc-item" name="length">
+          <summary class="eu-acc-trigger"><span class="eu-acc-num">02</span><span class="eu-acc-title">Medium</span><span class="eu-acc-chevron" aria-hidden="true">&#x25B8;</span></summary>
+          <div class="eu-acc-panel">
+	    <p>This is a <a href="https://en.wikipedia.org/wiki/Unikernel">unikernel</a>-based stack that gives you isolated agents, browsers, or just about anything that can run on a computer; all open source, and all hostable on your own devices.</p>
+	    <p>If it helps, imagine a self-hosted version of <a href="https://www.meta.com/help/superintelligence/1047255454427887/">Muse with its cloud VM</a> or <a href="https://ampcode.com/what-are-orbs">orbs</a>.</p>
+	  </div>
+        </details>
+        <details class="eu-acc-item" name="length">
+          <summary class="eu-acc-trigger"><span class="eu-acc-num">03</span><span class="eu-acc-title">Long</span><span class="eu-acc-chevron" aria-hidden="true">&#x25B8;</span></summary>
+          <div class="eu-acc-panel">
+	    <p>Vibe coding is fundamentally different from trad coding. With trad coding, computers are dumb and you cannot expect a sentence, no matter how precise, to get back from the machine what you were looking for. With vibe coding, you can write what you want, hit enter, and get back what you were asking for.</p>
+	    <p>However, it would be silly to say every prompt is a once and done. After you hit enter, even if it completely fulfills the defined ask, there are many reasons you may return to that agent. Sure, there are still some problems that aren't acceptably one-shottable yet, but, we are surprised every 3-6 months when new progress arrives.</p>
+	    <p>Therefore, we can see a new bitter lesson: super intelligence should be expected to continue to improve and we should find new means of programming which let agentic software development be more self-driving.</p>
+	  </div>
+        </details>
+      </div>
+
       <h2>Projects</h2>
       <ul role="list">
         <li><span class="ph ph-desktop-tower" aria-hidden="true"></span><a href="/agora.html">Runtime for secure and verifiable agentic work</a></li>
