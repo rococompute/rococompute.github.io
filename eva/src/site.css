@@ -105,6 +105,9 @@
 
 /* A pinned card links to the project's page: an arrow where PINNED was. */
 .rc-maps .eu-tm-callout[data-link] { pointer-events: auto; }
+/* A hover card that lingers (topo-map.tsx's tooltipLinger) holds while the
+   pointer is on it. */
+.rc-maps .eu-tm-callout[data-hoverable] { pointer-events: auto; }
 .rc-maps .eu-tm-callout-link {
   display: block;
   color: inherit;

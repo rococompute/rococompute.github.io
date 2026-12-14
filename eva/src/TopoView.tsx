@@ -72,6 +72,9 @@ export default function TopoView({ blue = false }: { blue?: boolean }) {
       onSurfaceLoad={terrainLoaded}
       height="auto"
       wheelZoom
+      // a marker's card stays a second after the pointer leaves, so the
+      // pointer can get onto it, and stays while the pointer is on it
+      tooltipLinger={1000}
       controlsPortal={document.getElementById("map-views")}
       ariaLabel="Rococompute projects as markers on a topographic map"
     />

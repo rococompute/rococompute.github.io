@@ -384,6 +384,8 @@ export interface EvaTopoMapProps {
   controlsPortal?: HTMLElement | null;
   /** rococompute.github.io: zoom on a plain wheel or trackpad scroll, not only with Ctrl/⌘ or a pinch (default false) */
   wheelZoom?: boolean;
+  /** rococompute.github.io: with `tooltip="hover"`, how long (ms) a marker's card stays after the pointer leaves the marker, and stays while the pointer is on the card (default 0: gone at once) */
+  tooltipLinger?: number;
   /** rococompute.github.io: draw every marker in this tone instead of its own, without rebuilding the terrain (as a new `markers` would) */
   markerTone?: TopoTone;
   ariaLabel?: string;
@@ -2251,6 +2253,7 @@ export function EvaTopoMap({
   resolution = 196,
   contourLevels = 22,
   wheelZoom = false,
+  tooltipLinger = 0,
   markerTone,
   controlsPortal = null,
   step,
@@ -2314,6 +2317,30 @@ export function EvaTopoMap({
     defaultSelectedMarkerId !== undefined ? defaultSelectedMarkerId : undefined,
   );
   const [hoveredMarkerId, setHoveredMarkerId] = useState<string | null>(null);
+  // rococompute.github.io: the hover card lingers (tooltipLinger): leaving a
+  // marker, or its card, ends the hover only after the linger; entering the
+  // card, or a marker, calls that off. A new marker's card replaces the last.
+  const lingerRef = useRef<number | undefined>(undefined);
+  const holdHover = useCallback(() => {
+    window.clearTimeout(lingerRef.current);
+  }, []);
+  const hoverMarker = useCallback(
+    (id: string) => {
+      window.clearTimeout(lingerRef.current);
+      setHoveredMarkerId(id);
+    },
+    [],
+  );
+  const leaveMarker = useCallback(
+    (id: string) => {
+      window.clearTimeout(lingerRef.current);
+      const end = () => setHoveredMarkerId((prev) => (prev === id ? null : prev));
+      if (tooltipLinger > 0) lingerRef.current = window.setTimeout(end, tooltipLinger);
+      else end();
+    },
+    [tooltipLinger],
+  );
+  useEffect(() => () => window.clearTimeout(lingerRef.current), []);
 
   const pinnedMarkerId = useMemo(() => {
     if (!showMarkers) return null;
@@ -3687,6 +3714,7 @@ export function EvaTopoMap({
             if (!lastCalloutVisible) {
               lastCalloutVisible = true;
               callout.style.opacity = "1";
+              callout.style.removeProperty("pointer-events"); // rococompute.github.io: hoverable while shown
               leader.style.opacity = "1";
             }
             if (nextTransform !== lastCalloutTransform) {
@@ -3700,6 +3728,7 @@ export function EvaTopoMap({
           } else if (lastCalloutVisible) {
             lastCalloutVisible = false;
             callout.style.opacity = "0";
+            callout.style.pointerEvents = "none"; // rococompute.github.io: not while hidden
             leader.style.opacity = "0";
           }
         }
@@ -4189,20 +4218,16 @@ export function EvaTopoMap({
                   aria-pressed={pinned}
                   aria-label={`${m.label}, coordinates ${m.px.toFixed(2)}, ${m.pz.toFixed(2)}`}
                   onPointerEnter={() => {
-                    if (tooltip === "hover") setHoveredMarkerId(m.id);
+                    if (tooltip === "hover") hoverMarker(m.id);
                   }}
                   onPointerLeave={() => {
-                    if (tooltip === "hover") {
-                      setHoveredMarkerId((prev) => (prev === m.id ? null : prev));
-                    }
+                    if (tooltip === "hover") leaveMarker(m.id);
                   }}
                   onFocus={() => {
-                    if (tooltip === "hover") setHoveredMarkerId(m.id);
+                    if (tooltip === "hover") hoverMarker(m.id);
                   }}
                   onBlur={() => {
-                    if (tooltip === "hover") {
-                      setHoveredMarkerId((prev) => (prev === m.id ? null : prev));
-                    }
+                    if (tooltip === "hover") leaveMarker(m.id);
                   }}
                   onClick={(e) => {
                     e.stopPropagation();
@@ -4221,6 +4246,13 @@ export function EvaTopoMap({
             data-tone={displayedMarker?.tone ?? "red"}
             data-pinned={isDisplayedPinned ? "" : undefined}
             data-link={isDisplayedPinned && displayedMarker?.href ? "" : undefined}
+            data-hoverable={tooltip === "hover" && tooltipLinger > 0 && displayedMarker ? "" : undefined}
+            onPointerEnter={() => {
+              if (tooltip === "hover" && tooltipLinger > 0 && hoveredMarkerId) holdHover();
+            }}
+            onPointerLeave={() => {
+              if (tooltip === "hover" && tooltipLinger > 0 && hoveredMarkerId) leaveMarker(hoveredMarkerId);
+            }}
             role="status"
             aria-live="polite"
             style={{ opacity: 0 }}
