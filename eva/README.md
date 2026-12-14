@@ -21,7 +21,8 @@ topographic map with Three.js, only once 3D is chosen).
   palette, as the canvas can't read CSS variables; and `system-map.tsx`'s
   corner block reads a clicked node as its name alone, without "NODE : "
   or the KIND and STATUS lines, and links a node's optional `href` under
-  it as CLICK HERE TO LEARN MORE; a node's optional `icon` (SVG path
+  it as CLICK HERE TO LEARN MORE, the block set on the svg's left edge
+  (in line with the page) rather than the drawing's; a node's optional `icon` (SVG path
   data) is drawn left of its label. `topo-map.tsx`'s markers take the
   same optional `icon`, shown left of the name in their card, and an
   optional `href`: once pinned, the card links there and its PINNED tag

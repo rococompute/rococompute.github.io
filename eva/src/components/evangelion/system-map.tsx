@@ -589,6 +589,19 @@ export function EvaSystemMap({
   };
 
   const wrapRef = useRef<HTMLDivElement>(null);
+  // rococompute.github.io: the drawn size of the svg, to put the file block on
+  // its left edge (see fileX below).
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [svgBox, setSvgBox] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) =>
+      setSvgBox({ w: entry.contentRect.width, h: entry.contentRect.height }),
+    );
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const reduced = useReducedMotion();
   const live = animate && !reduced;
   const clock = useSteppedClock(live, wrapRef);
@@ -671,6 +684,15 @@ export function EvaSystemMap({
   const shownLines = fileLines.slice(0, L.file.max + 1);
 
   const vb = L.vb;
+  // rococompute.github.io: when the svg is wider than the drawing at its
+  // fitted scale, the drawing is centred (xMidYMid meet) and the spare width
+  // still shows; the file block sits at the svg's left edge, in line with the
+  // page's content, rather than at the drawing's.
+  const fileX = (() => {
+    if (!svgBox || svgBox.w <= 0 || svgBox.h <= 0) return vb.x;
+    const scale = Math.min(svgBox.w / vb.w, svgBox.h / vb.h);
+    return vb.x - Math.max(0, svgBox.w / scale - vb.w) / 2;
+  })();
   const label =
     ariaLabel ?? (plate?.title ? `System map ${plate.title}` : `System map, ${nodes.length} nodes`);
 
@@ -683,6 +705,7 @@ export function EvaSystemMap({
       style={style}
     >
       <svg
+        ref={svgRef}
         className="eu-sysmap-svg"
         viewBox={`${f1(vb.x)} ${f1(vb.y)} ${f1(vb.w)} ${f1(vb.h)}`}
         role="group"
@@ -972,7 +995,7 @@ export function EvaSystemMap({
             const line = (
             <text
               key={l.k}
-              x={f1(L.file.x)}
+              x={f1(fileX)}
               y={f1(L.file.y + (i === 0 ? 0 : L.file.fs * 0.5 + i * L.file.fs * 1.22) + (l.href ? L.file.fs * 0.5 : 0))}
               data-strong={l.strong ? "" : undefined}
               style={{ "--fs": i === 0 ? L.file.fs * 1.45 : L.file.fs } as CSSProperties}
