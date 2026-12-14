@@ -102,10 +102,13 @@ topographic map with Three.js, only once 3D is chosen).
   by marching the sight line over the heightfield) takes no hover or
   click. Its `markerTone` draws every marker in
   one tone without rebuilding the terrain: switching to 2D, the markers
-  turn blue and `src/flight.ts` moves their cards onto the 2D map's
-  nodes before the rest of it fades in; switching to 3D runs that
-  backwards (the map's `onSurfaceLoad` tells it when the terrain the
-  cards aim for is in). It is one timeline that plays either way, with
+  turn blue and `src/flight.ts` gives their cards the 2D map's node
+  form where they are, then moves them onto its nodes before the rest of
+  it fades in; switching to 3D runs that the other way, the nodes
+  taking a card's shape where they are, then moving as they take their
+  markers' colours (`src/projects.ts` has each project's tone) over the
+  3D map fading in, its markers in those colours throughout (the map's
+  `onSurfaceLoad` tells it when the terrain the cards aim for is in). It is one timeline that plays either way, with
   both maps up until it ends, so switching back midway turns it round
   where it is. `src/main.tsx` also gives the loading screen
   (`js/hex-loader.js`) `window.rcMarkers()`, where the 3D markers in view

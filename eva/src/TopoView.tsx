@@ -26,14 +26,14 @@ const TERRAINS: Record<string, TopoSurface> = {
 
 // The projects' markers, the same on every terrain: hover for the one-line
 // description, click to pin it, then click the pinned card to open the
-// project's page.
-const SITES: Record<string, { x: number; z: number; tone: EvaTopoMarker["tone"] }> = {
-  agora: { x: -0.42, z: -0.38, tone: "blue" },
-  pantheon: { x: -0.7, z: 0.18, tone: "orange" },
-  kykeon: { x: 0.12, z: -0.05, tone: "mint" },
-  browser: { x: 0.55, z: -0.5, tone: "violet" },
-  solo5: { x: 0.48, z: 0.48, tone: "yellow" },
-  soma: { x: -0.12, z: 0.62, tone: "magenta" },
+// project's page. Their colours are in src/projects.ts.
+const SITES: Record<string, { x: number; z: number }> = {
+  agora: { x: -0.42, z: -0.38 },
+  pantheon: { x: -0.7, z: 0.18 },
+  kykeon: { x: 0.12, z: -0.05 },
+  browser: { x: 0.55, z: -0.5 },
+  solo5: { x: 0.48, z: 0.48 },
+  soma: { x: -0.12, z: 0.62 },
 };
 
 const markers: EvaTopoMarker[] = PROJECTS.map((p) => ({
@@ -42,16 +42,16 @@ const markers: EvaTopoMarker[] = PROJECTS.map((p) => ({
   detail: p.tagline.toUpperCase(),
   x: SITES[p.id].x,
   z: SITES[p.id].z,
-  tone: SITES[p.id].tone,
+  tone: p.tone,
   icon: ICONS[p.id],
   href: p.page,
 }));
 
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** `blue`: the page is moving between the maps (src/flight.ts): every marker
- *  is blue and the map doesn't turn. */
-export default function TopoView({ blue = false }: { blue?: boolean }) {
+/** `flying`: the page is moving between the maps (src/flight.ts), and the
+ *  map doesn't turn; `blue`: every marker is blue (heading for 2D). */
+export default function TopoView({ flying = false, blue = false }: { flying?: boolean; blue?: boolean }) {
   const [terrain] = useState(() => {
     terrainReset();
     const ids = Object.keys(TERRAINS);
@@ -67,7 +67,7 @@ export default function TopoView({ blue = false }: { blue?: boolean }) {
       markers={markers}
       controls
       fullscreen={false}
-      autoRotate={still || blue ? false : 3}
+      autoRotate={still || flying ? false : 3}
       markerTone={blue ? "blue" : undefined}
       onSurfaceLoad={terrainLoaded}
       height="auto"

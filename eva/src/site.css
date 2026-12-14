@@ -241,6 +241,7 @@ html[data-flight] #project-maps .eu-sysmap-svg > :not(.eu-sm-slab) { opacity: va
   max-width: none;
   overflow: hidden;
   opacity: var(--rc-cards, 0);
+  transition: none; /* its fade is the flight's, frame by frame (not EVA's 110 ms on a card) */
 }
 .rc-flight .rc-flight-card .eu-tm-callout-detail { color: var(--rc-detail, #839496); }
 /* the first frame, before they're placed */

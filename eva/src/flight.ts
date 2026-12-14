@@ -4,17 +4,21 @@
 //      `blue`, set by main.tsx before this starts);
 //   2. all six marker cards show at once, where the 3D map would put each
 //      one's card on hover, leader line and all;
-//   3. the 3D map fades away and the cards move to their nodes in the 2D map,
-//      taking on the nodes' look on the way: blue fill, dark text, green
-//      border, the cut corner;
+//   3. the 3D map fades away as the cards, where they are, take the 2D map's
+//      node form: its size, cut corner and centred text, blue fill, dark
+//      text, green border; then they move to their nodes;
 //   4. the nodes show in their place and the rest of the 2D map fades in.
-// 2D → 3D is the same played backwards: the rest of the 2D map fades out as
-// the nodes become cards, which fly to where the 3D map puts its cards; the
-// 3D map (its markers blue) fades in under them; the cards go, and the
-// markers take back their own colours.
+// 2D → 3D runs the other way, also changing shape before moving: the rest
+// of the 2D map fades out; the nodes, where they are, take a card's shape
+// (still blue); the cards fly to where the 3D map puts its cards, taking a
+// card's colours on the way, each its own marker's (src/projects.ts), the
+// 3D map, its markers in their own colours, fading in under them as they
+// arrive; the leader lines show, and the cards go.
 // It is one timeline, from the 3D map (0) to the 2D map (END), that plays
-// either way: switching back midway turns it round where it is. Both maps
-// stay up (main.tsx) until it reaches an end.
+// either way: switching back midway turns it round where it is. Only the
+// cards' part differs by direction (`toNodes`, chosen at either end, where
+// the cards are nodes or not shown), so that turning round retraces it. Both maps stay up (main.tsx) until it
+// reaches an end.
 // The cards are copies in a layer over the page (.rc-flight), built from the
 // project data (src/projects.ts, src/icons.ts) the 3D map's cards come from.
 // src/site.css has the page's part: <html data-flight> names the step.
@@ -22,13 +26,16 @@ import { ICONS } from "./icons";
 import { PROJECTS } from "./projects";
 
 // The timeline, in milliseconds from the 3D map
-const CARDS_IN = 350; // markers blue, without the cards, until here (525 ms heading for 3D)
+const CARDS_IN = 350; // markers blue, without the cards, until here (heading for 2D; heading for 3D, it ends here)
 const CARDS_ON = 500; // the cards fully shown
-const OUT = 1000; // the 3D map starts fading
-const FLY = 1350; // the 3D map gone; the cards set off
+const OUT = 1000; // the 3D map starts fading, the cards taking the nodes' form
+const FLY = 1350; // the 3D map gone, the cards in the nodes' form; they set off
 const LAND = 2200; // the cards on the nodes, which show; the cards give way
 const GONE = 2400; // the cards gone
 const END = 2650; // the rest of the 2D map in
+// heading for 3D (the cards' part, read backwards):
+const RESHAPE = 1850; // the nodes become cards from LAND to here, then fly
+const LEADERS = 750; // the cards in their 3D places at OUT; the leaders in by here
 const TERRAIN_WAIT_MS = 3000; // longest wait for the 3D map's terrain
 
 type Rgba = [number, number, number, number];
@@ -37,6 +44,9 @@ type Node = { box: Box; points: [number, number][]; stroke: number };
 
 interface Card {
   page: string;
+  tone: string;
+  /** its own marker's colours as a 3D card: border, and name */
+  own: { border: Rgba; name: Rgba };
   el: HTMLElement;
   body: HTMLElement;
   leader: SVGPathElement;
@@ -165,7 +175,11 @@ function build(): { layer: HTMLElement; cards: Card[] } {
     const leader = document.createElementNS("http://www.w3.org/2000/svg", "path");
     leader.setAttribute("class", "eu-tm-leader-path");
     svg.append(leader);
-    return { page: p.page, el, body, leader, size: { w: el.offsetWidth, h: el.offsetHeight }, text };
+    el.dataset.tone = p.tone;
+    const name = el.querySelector(".eu-tm-callout-name");
+    const own = { border: rgba(getComputedStyle(el).borderTopColor), name: rgba(name ? getComputedStyle(name).color : "rgb(38,139,210)") };
+    el.dataset.tone = "blue";
+    return { page: p.page, tone: p.tone, own, el, body, leader, size: { w: el.offsetWidth, h: el.offsetHeight }, text };
   });
   for (const c of cards) c.body.style.width = `${c.text.w}px`;
   return { layer, cards };
@@ -190,30 +204,41 @@ function looks(card: HTMLElement) {
 }
 type Looks = ReturnType<typeof looks>;
 
-/** Draws a card `u` of the way from its 3D card (0) to its 2D node (1). */
-function draw(c: Card, u: number, from: Box, to: Node, l: Looks) {
-  const b = { x: lerp(from.x, to.box.x, u), y: lerp(from.y, to.box.y, u), w: lerp(from.w, to.box.w, u), h: lerp(from.h, to.box.h, u) };
+/** Draws a card in a 3D card's shape (`k` 0) or a 2D node's (1), in a 3D
+ *  card's colours (`col` 0: blue, or its marker's if `own`) or a node's (1),
+ *  and `u` of the way from its 3D card's place (0) to its node's (1), by
+ *  their middles. */
+function draw(c: Card, k: number, col: number, own: boolean, u: number, from: Box, to: Node, l: Looks) {
+  const w = lerp(from.w, to.box.w, k);
+  const h = lerp(from.h, to.box.h, k);
+  const b = {
+    x: lerp(from.x + from.w / 2, to.box.x + to.box.w / 2, u) - w / 2,
+    y: lerp(from.y + from.h / 2, to.box.y + to.box.h / 2, u) - h / 2,
+    w,
+    h,
+  };
   const s = c.el.style;
   s.transform = `translate(${b.x}px, ${b.y}px)`;
   s.width = `${b.w}px`;
   s.height = `${b.h}px`;
-  s.backgroundColor = mix(l.bg, l.nodeBg, u);
-  s.borderColor = mix(l.border, l.nodeBorder, u);
-  s.borderWidth = `${lerp(l.borderW, to.stroke, u)}px`;
-  s.setProperty("--rc-tone", mix(l.name, l.nodeText, u));
-  s.setProperty("--rc-detail", mix(l.detail, l.nodeText, u));
+  s.backgroundColor = mix(l.bg, l.nodeBg, col);
+  s.borderColor = mix(own ? c.own.border : l.border, l.nodeBorder, col);
+  s.borderWidth = `${lerp(l.borderW, to.stroke, col)}px`;
+  s.setProperty("--rc-tone", mix(own ? c.own.name : l.name, l.nodeText, col));
+  s.setProperty("--rc-detail", mix(l.detail, l.nodeText, col));
   // the node's outline, from the card's square corners (each point at its
   // nearest corner) to its own
   s.clipPath = `polygon(${to.points
-    .map(([px, py]) => `${(lerp(Math.round(px), px, u) * 100).toFixed(2)}% ${(lerp(Math.round(py), py, u) * 100).toFixed(2)}%`)
+    .map(([px, py]) => `${(lerp(Math.round(px), px, k) * 100).toFixed(2)}% ${(lerp(Math.round(py), py, k) * 100).toFixed(2)}%`)
     .join(",")})`;
   // the text drifts to the middle, where the node's text is
   const t = c.text;
-  c.body.style.transform = `translate(${(u * ((b.w - t.w) / 2 - t.left)).toFixed(1)}px, ${(u * ((b.h - t.h) / 2 - t.top)).toFixed(1)}px)`;
+  c.body.style.transform = `translate(${(k * ((b.w - t.w) / 2 - t.left)).toFixed(1)}px, ${(k * ((b.h - t.h) / 2 - t.top)).toFixed(1)}px)`;
 }
 
-/** A card in its plain 3D look, at `box`. */
-function plain(c: Card, box: Box) {
+/** A card in its plain 3D look, blue or its marker's colour, at `box`. */
+function plain(c: Card, box: Box, own: boolean) {
+  c.el.dataset.tone = own ? c.tone : "blue";
   const s = c.el.style;
   for (const p of ["width", "height", "background-color", "border-color", "border-width", "--rc-tone", "--rc-detail", "clip-path"]) s.removeProperty(p);
   c.body.style.removeProperty("transform");
@@ -233,9 +258,12 @@ export interface Flight {
 /**
  * Starts the move to `target` from the map now showing. `done` is called
  * with the map it ends on, and must let the other one go at once (before
- * the next frame), as the move's styles are cleared right after.
+ * the next frame), as the move's styles are cleared right after. `blue` is
+ * told whether the 3D map's markers are to be blue (as the cards are, as
+ * they head for the 2D map's nodes) or in their own colours (as the cards
+ * become, heading for 3D), whenever that changes.
  */
-export function startFlight(target: View, done: (view: View) => void): Flight {
+export function startFlight(target: View, done: (view: View) => void, blue: (on: boolean) => void): Flight {
   let t = target === "2d" ? 0 : END;
   let dir = target === "2d" ? 1 : -1;
   let last = performance.now();
@@ -252,23 +280,38 @@ export function startFlight(target: View, done: (view: View) => void): Flight {
   const ready3d = () => terrainSettled(150) && Boolean(document.querySelector("#project-maps .eu-tm-hotspot"));
   const ready2d = () => Boolean(document.querySelector("#project-maps .eu-sm-slab"));
 
+  // the cards' part as heading for 2D (reshaping and recolouring at their
+  // 3D places, blue, then flying) or for 3D (reshaping at the nodes, then
+  // flying as they take their markers' colours); it turns to the way it
+  // heads only at either end, where the two agree or the cards aren't
+  // shown, so turning round midway retraces it
+  let toNodes = target === "2d";
+  const span = (a: number, b: number) => (t <= a ? 0 : t >= b ? 1 : ease((t - a) / (b - a)));
+
   const apply = () => {
+    if ((t <= CARDS_IN || t >= LAND) && toNodes !== dir > 0) {
+      toNodes = dir > 0;
+      blue(toNodes);
+    }
     const cardsOp = clamp((t - CARDS_IN) / (CARDS_ON - CARDS_IN)) * (1 - clamp((t - LAND) / (GONE - LAND)));
-    const leadersOp = clamp((t - CARDS_IN) / (CARDS_ON - CARDS_IN)) * (1 - clamp((t - OUT) / (FLY - OUT)));
+    const leadersOp =
+      clamp((t - CARDS_IN) / (CARDS_ON - CARDS_IN)) *
+      (1 - (toNodes ? clamp((t - OUT) / (FLY - OUT)) : clamp((t - LEADERS) / (OUT - LEADERS))));
     layer.style.setProperty("--rc-cards", String(cardsOp));
     layer.style.setProperty("--rc-leaders", String(leadersOp));
     maps?.style.setProperty("--rc-topo", String(1 - clamp((t - OUT) / (FLY - OUT))));
     maps?.style.setProperty("--rc-nodes", t >= LAND ? "1" : "0");
     maps?.style.setProperty("--rc-rest", String(clamp((t - LAND) / (END - LAND))));
-    const u = t <= FLY ? 0 : t >= LAND ? 1 : ease((t - FLY) / (LAND - FLY));
+    const k = toNodes ? span(OUT, FLY) : span(RESHAPE, LAND);
+    const u = toNodes ? span(FLY, LAND) : span(OUT, RESHAPE);
     const now = places(cards);
     cards.forEach((c, i) => {
       const n = node(c.page) ?? lastNodes[i];
       lastNodes[i] = n;
       const p = now[i] ?? lastPlaces[i];
       lastPlaces[i] = p;
-      if (u === 0 && p) plain(c, p);
-      else if (n) draw(c, u, p ?? n.box, n, l);
+      if (k === 0 && u === 0 && p) plain(c, p, !toNodes);
+      else if (n) draw(c, k, toNodes ? k : u, !toNodes, u, p ?? { ...c.size, x: n.box.x + (n.box.w - c.size.w) / 2, y: n.box.y + (n.box.h - c.size.h) / 2 }, n, l);
     });
   };
 
@@ -291,18 +334,18 @@ export function startFlight(target: View, done: (view: View) => void): Flight {
   const tick = (now: number) => {
     const dt = Math.min(100, now - last);
     last = now;
-    // heading for 3D, the markers stay blue (cards gone) half as long again
-    // before their colours come back
-    const rate = dir < 0 && t <= CARDS_IN ? 1 / 1.5 : 1;
-    let next = t + dir * dt * rate;
-    // the cards fly only to a map that is up: the 2D map's nodes, or the
-    // 3D map's markers on their terrain (waiting for it, up to a point)
-    if (dir > 0 && t <= FLY && next > FLY && !ready2d()) next = FLY;
+    let next = t + dir * dt;
+    // the cards fly only to a map that is up: the 2D map's nodes (before
+    // taking on their look, which needs them), or the 3D map's markers on
+    // their terrain (waiting for it, up to a point)
+    if (dir > 0 && t <= OUT && next > OUT && !ready2d()) next = OUT;
     if (dir < 0 && t >= LAND && next < LAND && !ready3d() && (waited += dt) < TERRAIN_WAIT_MS) next = LAND;
     t = Math.max(0, Math.min(END, next));
     apply();
     if (dir > 0 && t >= END) return finish("2d");
-    if (dir < 0 && t <= 0) return finish("3d");
+    // heading for 3D, it ends with the cards gone, the markers in their own
+    // colours
+    if (dir < 0 && t <= CARDS_IN) return finish("3d");
     raf = requestAnimationFrame(tick);
   };
   apply();

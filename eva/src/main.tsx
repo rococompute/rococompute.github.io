@@ -57,12 +57,14 @@ function slideViewsBack() {
 
 // Switching between the maps, the projects travel from one to the other
 // (src/flight.ts). Both maps are up while they do (the 3D map's markers
-// blue), and switching back midway turns the move round where it is; once
-// it reaches an end, the other map goes.
+// blue while the cards are the 2D map's, heading there; their own colours
+// heading for 3D), and switching back midway turns the move round where it
+// is; once it reaches an end, the other map goes.
 function ProjectMaps() {
   const [picked, setPicked] = useState(chosen);
   const [isNarrow, setNarrow] = useState(narrow.matches);
   const [flying, setFlying] = useState(false);
+  const [blue, setBlue] = useState(false);
   const flight = useRef<Flight | null>(null);
   useEffect(() => {
     const update = () => {
@@ -78,11 +80,16 @@ function ProjectMaps() {
       const from = next === "2d" ? "#project-maps .eu-tm-hotspot" : "#project-maps .eu-sm-slab";
       if (reduceMotion.matches || narrow.matches || !hasWebGL || !document.querySelector(from)) return;
       setFlying(true);
+      setBlue(next === "2d");
       // the map left behind goes now, before the move clears its styles
-      flight.current = startFlight(next, () => {
-        flight.current = null;
-        flushSync(() => setFlying(false));
-      });
+      flight.current = startFlight(
+        next,
+        () => {
+          flight.current = null;
+          flushSync(() => setFlying(false));
+        },
+        setBlue,
+      );
     };
     const resize = () => {
       // narrower than a tablet, the map is 2D at once
@@ -110,7 +117,7 @@ function ProjectMaps() {
       {view === "3d" || flying ? (
         <div className="rc-topo-layer">
           <Suspense fallback={<div className="rc-maps-loading">LOADING TERRAIN…</div>}>
-            <TopoView blue={flying} />
+            <TopoView flying={flying} blue={flying && blue} />
           </Suspense>
         </div>
       ) : null}
