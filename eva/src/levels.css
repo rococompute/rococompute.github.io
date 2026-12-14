@@ -8,7 +8,7 @@
   --eu-accent: #859900;
   --eu-muted: #839496;
   --eu-mint: #2aa198;
-  /* the threshold line and the disks below it: the home page's green */
+  /* the disks below the threshold: the home page's green */
   --eu-alert: #859900;
   margin: 1.5em 0;
 }
@@ -25,7 +25,8 @@
 
 .rc-levels .eu-txt-alert { color: var(--eu-alert) !important; }
 .rc-levels .eu-life-head { display: flex; justify-content: space-between; font: 700 12px/1 var(--eva-telop), sans-serif; letter-spacing: 0.08em; color: var(--eu-accent); margin-bottom: 12px; }
-.rc-levels .eu-safety-line { position: absolute; inset-inline: -4px; height: 2px; background: var(--eu-alert); }
+/* the threshold line in the page's text colour (styles.css) */
+.rc-levels .eu-safety-line { position: absolute; inset-inline: -4px; height: 2px; background: #93a1a1; }
 .rc-levels .eu-life-segs { display: grid; gap: 3px; width: 100%; }
 .rc-levels .eu-life-seg { height: 10px; background: #160a0a; }
 .rc-levels .eu-life-seg[data-lit="true"] { background: var(--eu-mint); }
