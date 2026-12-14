@@ -28,9 +28,14 @@
           font-size: 24px;
       }
 
-      .github-link {
+      .header-actions {
+          display: flex;
+          align-items: center;
+      }
+
+      .github-link,
+      .info-toggle {
           font-size: 28px;
-          justify-self: end;
           display: grid;
           place-items: center;
           width: 44px;
@@ -38,6 +43,46 @@
           color: inherit;
       }
 
+      .info-toggle {
+          position: relative;
+          padding: 0;
+          border: 0;
+          background: none;
+          cursor: pointer;
+          font-family: inherit;
+      }
+
+      .info-toggle[aria-expanded="true"] { color: #859900; }
+
+      /* EVA-UI's Tooltip in the site's palette: a dark slab under the icon
+         with a green frame, on hover and keyboard focus. */
+      .info-toggle::after {
+          content: attr(data-tip);
+          position: absolute;
+          top: calc(100% + 6px);
+          right: 0;
+          padding: 0.35em 0.7em;
+          border: 1px solid #859900;
+          background: #24272d;
+          color: #859900;
+          font-size: 12px;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          white-space: nowrap;
+          pointer-events: none;
+          opacity: 0;
+          transform: translateY(-2px);
+          transition: opacity 120ms, transform 120ms;
+          z-index: 2;
+      }
+
+      .info-toggle:hover::after,
+      .info-toggle:focus-visible::after {
+          opacity: 1;
+          transform: none;
+      }
+
+      .ph-info { --fill-icon: url("/fonts/phosphor/info-fill.svg"); }
       .ph-github-logo { --fill-icon: url("/fonts/phosphor/github-logo-fill.svg"); }
       .ph-desktop-tower { --fill-icon: url("/fonts/phosphor/desktop-tower-fill.svg"); }
       .ph-cpu { --fill-icon: url("/fonts/phosphor/cpu-fill.svg"); }
@@ -47,7 +92,9 @@
       .ph-google-chrome-logo { --fill-icon: url("/fonts/phosphor/google-chrome-logo-fill.svg"); }
 
       #content li:hover > .ph::before,
-      .github-link:hover .ph-github-logo::before {
+      .github-link:hover .ph-github-logo::before,
+      .info-toggle:hover .ph-info::before,
+      .info-toggle[aria-expanded="true"] .ph-info::before {
           content: "";
           display: block;
           width: 1em;
@@ -245,13 +292,18 @@
     <div id="content">
       <header class="home-header">
         <h1>Rococompute</h1>
-        <a class="github-link" href="https://github.com/rococompute/" aria-label="rococompute on GitHub">
-          <span class="ph ph-github-logo" aria-hidden="true"></span>
-        </a>
+        <div class="header-actions">
+          <button class="info-toggle" type="button" aria-expanded="false" aria-controls="about" aria-label="What is this?" data-tip="What is this?">
+            <span class="ph ph-info" aria-hidden="true"></span>
+          </button>
+          <a class="github-link" href="https://github.com/rococompute/" aria-label="rococompute on GitHub">
+            <span class="ph ph-github-logo" aria-hidden="true"></span>
+          </a>
+        </div>
       </header>
 
-      <h2>What is this?</h2>
-      <div class="eu-accordion">
+      <!-- "What is this?", shown and hidden by the info icon in the header -->
+      <div class="eu-accordion" id="about" aria-label="What is this?" hidden>
         <details class="eu-acc-item" name="length" open>
           <summary class="eu-acc-trigger"><span class="eu-acc-num">01</span><span class="eu-acc-title">Short</span><span class="eu-acc-chevron" aria-hidden="true">&#x25B8;</span></summary>
           <div class="eu-acc-panel">
@@ -274,6 +326,18 @@
 	  </div>
         </details>
       </div>
+
+      <script>
+        (() => {
+          const toggle = document.querySelector(".info-toggle");
+          const about = document.getElementById("about");
+          toggle.addEventListener("click", () => {
+            const open = about.hidden;
+            about.hidden = !open;
+            toggle.setAttribute("aria-expanded", String(open));
+          });
+        })();
+      </script>
 
       <h2>Projects</h2>
       <div class="eu-seg" role="radiogroup" aria-label="Project view">
