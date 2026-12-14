@@ -7,11 +7,9 @@
     <link rel="stylesheet" href="/fonts/phosphor/style.css" />
     <link rel="stylesheet" href="/js/eva/eva-maps.css" />
     <script>
-      // Coming from a content page (a link from one, or back to this page
-      // after leaving it for one), the info icon starts out of its place, to
-      // slide back in (js/to-project.js). Left by a project page's title, the
-      // page opens as that title, to move back from it (html[data-returning],
-      // the project's page; the title's end goes in after <h1>; no loading
+      // Left by a project page's title, the page opens as that title, to
+      // move back from it (js/to-project.js; html[data-returning], the
+      // project's page; the title's end goes in after <h1>; no loading
       // screen). Set here, before the page draws.
       (() => {
         let back = null;
@@ -25,13 +23,6 @@
           document.documentElement.dataset.noLoader = "";
           window.rcReturnTitle = back.title;
         }
-        let from = sessionStorage.getItem("rc-left-home") !== null;
-        sessionStorage.removeItem("rc-left-home");
-        try {
-          const r = new URL(document.referrer);
-          if (r.origin === location.origin && !/^\/(index\.html)?$/.test(r.pathname)) from = true;
-        } catch {}
-        if (from) document.documentElement.dataset.infoSlide = "wait";
       })();
     </script>
     <style>
@@ -74,54 +65,7 @@
           font-size: min(2em, 9vw);
       }
 
-      .header-actions {
-          display: flex;
-          align-items: center;
-      }
 
-      .github-link,
-      .info-toggle {
-          font-size: 28px;
-          display: grid;
-          place-items: center;
-          width: 44px;
-          height: 44px;
-          color: inherit;
-      }
-
-      .info-toggle {
-          position: relative;
-          padding: 0;
-          border: 0;
-          background: none;
-          cursor: pointer;
-          font-family: inherit;
-      }
-
-      .info-toggle[aria-expanded="true"] { color: #859900; }
-
-      /* Content pages have no info icon: leaving for one, it slides out of
-         its place to the right; coming back, it slides in from the right
-         (html[data-info-slide], the script in <head> and js/to-project.js). It is clipped to its place meanwhile, so it doesn't cross
-         the octocat. */
-      html[data-info-slide] .info-toggle { clip-path: inset(0); }
-      /* its width, and the space to the right of it in its place */
-      .info-toggle .ph-info { --rc-info-off: calc(100% + 8px); }
-      html[data-info-slide="wait"] .info-toggle .ph-info { transform: translateX(var(--rc-info-off)); }
-      html[data-info-slide="in"] .info-toggle .ph-info {
-          /* an even ease-out: a sharper one covers half the way in the first
-             few frames, which reads as a snap */
-          animation: rc-info-in 0.45s cubic-bezier(0.33, 1, 0.68, 1);
-      }
-      html[data-info-slide="out"] .info-toggle .ph-info {
-          animation: rc-info-out 0.25s cubic-bezier(0.55, 0, 1, 0.45) forwards;
-      }
-      @keyframes rc-info-in {
-          from { transform: translateX(var(--rc-info-off)); }
-      }
-      @keyframes rc-info-out {
-          to { transform: translateX(var(--rc-info-off)); }
-      }
 
       /* Leaving for a project's page (js/to-project.js): all but the title
          and the octocat fades, as the project's icon and name, lifted into
@@ -170,121 +114,6 @@
       .rc-fly-title > :not(.rc-fly-dest) { visibility: hidden; }
       .rc-fly-title > .rc-fly-dest { visibility: visible; }
 
-      /* EVA-UI's Tooltip in the site's palette: a dark slab under the icon
-         with a green frame, on hover and keyboard focus. */
-      .info-toggle::after {
-          content: attr(data-tip);
-          position: absolute;
-          top: calc(100% + 6px);
-          right: 0;
-          padding: 0.35em 0.7em;
-          border: 1px solid #859900;
-          background: #24272d;
-          color: #859900;
-          font-size: 12px;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          white-space: nowrap;
-          pointer-events: none;
-          opacity: 0;
-          transform: translateY(-2px);
-          transition: opacity 120ms, transform 120ms;
-          z-index: 2;
-      }
-
-      .info-toggle:hover::after,
-      .info-toggle:focus-visible::after {
-          opacity: 1;
-          transform: none;
-      }
-
-      .ph-info { --fill-icon: url("/fonts/phosphor/info-fill.svg"); }
-      .ph-github-logo { --fill-icon: url("/fonts/phosphor/github-logo-fill.svg"); }
-
-      .github-link:hover .ph-github-logo::before,
-      .info-toggle:hover .ph-info::before,
-      .info-toggle[aria-expanded="true"] .ph-info::before {
-          content: "";
-          display: block;
-          width: 1em;
-          height: 1em;
-          background-color: currentColor;
-          mask: var(--fill-icon) center / contain no-repeat;
-      }
-
-      /* EVA-UI's Accordion (https://www.ff.bio/ui/evangelion/components/accordion,
-         MIT License) as native <details> elements sharing a name, so one opens
-         at a time without JavaScript; in the site's palette, Solarized green
-         for the accent. */
-      .eu-accordion {
-          margin: 1.5em 0;
-          border: 2px solid rgba(133, 153, 0, 0.5);
-      }
-
-      /* As a popover it floats over the page under the info icon, across the
-         content column; placed by the script below. */
-      .eu-accordion[popover] {
-          position: absolute;
-          box-sizing: border-box;
-          inset: auto;
-          margin: 0;
-          padding: 0;
-          max-height: calc(100vh - 2em);
-          overflow: auto;
-          background: #24272d;
-          color: inherit;
-          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-      }
-
-      .eu-accordion[popover]::backdrop { background: rgba(0, 0, 0, 0.25); }
-
-      .eu-acc-item { border-bottom: 1px solid rgba(133, 153, 0, 0.24); }
-      .eu-acc-item:last-child { border-bottom: 0; }
-
-      .eu-acc-trigger {
-          display: grid;
-          grid-template-columns: 28px 1fr 16px;
-          align-items: center;
-          gap: 10px;
-          padding: 12px 14px;
-          color: #93a1a1;
-          font-size: 16px;
-          line-height: 1.1;
-          letter-spacing: 0.05em;
-          text-transform: uppercase;
-          cursor: pointer;
-          list-style: none;
-          transition: background-color 120ms ease, color 120ms ease, scale 120ms ease;
-      }
-
-      .eu-acc-trigger::-webkit-details-marker { display: none; }
-      .eu-acc-trigger:active { scale: 0.99; }
-
-      .eu-acc-num { font-size: 12px; color: #859900; }
-
-      .eu-acc-chevron {
-          color: #859900;
-          font-size: 13px;
-          transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
-      }
-
-      .eu-acc-item[open] > .eu-acc-trigger {
-          background: rgba(133, 153, 0, 0.08);
-          color: #859900;
-      }
-
-      .eu-acc-item[open] .eu-acc-chevron { transform: rotate(90deg); }
-
-      .eu-acc-panel {
-          padding: 12px 14px 14px 52px;
-          line-height: 1.55;
-          color: #839496;
-          border-top: 1px solid rgba(133, 153, 0, 0.24);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-          .eu-acc-trigger, .eu-acc-chevron { transition: none; }
-      }
 
       /* EVA-UI's Segmented Control (https://www.ff.bio/ui/evangelion/components/segmented-control,
          MIT License) as native radio buttons: the checked one is filled with
@@ -345,8 +174,6 @@
       @media (max-width: 500px) {
           .home-header { column-gap: 0.5em; }
           .home-header h1 { font-size: min(2em, 8vw); }
-          .github-link,
-          .info-toggle { width: 38px; height: 38px; font-size: 26px; }
       }
     </style>
   </head>
@@ -375,51 +202,8 @@
         </div>
       </header>
 
-      <!-- "What is this?", a popover opened by the info icon in the header -->
-      <div class="eu-accordion" id="about" aria-label="What is this?" popover>
-        <details class="eu-acc-item" name="length" open>
-          <summary class="eu-acc-trigger"><span class="eu-acc-num">01</span><span class="eu-acc-title">Short</span><span class="eu-acc-chevron" aria-hidden="true">&#x25B8;</span></summary>
-          <div class="eu-acc-panel">
-	    <p>We should be able to let agents <a href="https://en.wiktionary.org/wiki/go_brrr">go brrr</a> on our own computers without worrying about RAM or running out of disk space.</p>
-	  </div>
-        </details>
-        <details class="eu-acc-item" name="length">
-          <summary class="eu-acc-trigger"><span class="eu-acc-num">02</span><span class="eu-acc-title">Medium</span><span class="eu-acc-chevron" aria-hidden="true">&#x25B8;</span></summary>
-          <div class="eu-acc-panel">
-	    <p>This is a <a href="https://en.wikipedia.org/wiki/Unikernel">unikernel</a>-based stack that gives you isolated agents, browsers, or just about anything that can run on a computer; all open source, and all hostable on your own devices.</p>
-	    <p>If it helps, imagine a self-hosted version of <a href="https://www.meta.com/help/superintelligence/1047255454427887/">Muse with its cloud VM</a> or <a href="https://ampcode.com/what-are-orbs">orbs</a>.</p>
-	  </div>
-        </details>
-        <details class="eu-acc-item" name="length">
-          <summary class="eu-acc-trigger"><span class="eu-acc-num">03</span><span class="eu-acc-title">Long</span><span class="eu-acc-chevron" aria-hidden="true">&#x25B8;</span></summary>
-          <div class="eu-acc-panel">
-	    <p>Vibe coding is fundamentally different from trad coding. With trad coding, computers are dumb and you cannot expect a sentence, no matter how precise, to get back from the machine what you were looking for. With vibe coding, you can write what you want, hit enter, and get back what you were asking for.</p>
-	    <p>However, it would be silly to say every prompt is a once and done. After you hit enter, even if it completely fulfills the defined ask, there are many reasons you may return to that agent. Sure, there are still some problems that aren't acceptably one-shottable yet, but, we are surprised every 3-6 months when new progress arrives.</p>
-	    <p>Therefore, we can see a new bitter lesson: super intelligence should be expected to continue to improve and we should find new means of programming which let agentic software development be more self-driving.</p>
-	  </div>
-        </details>
-      </div>
 
-      <script>
-        (() => {
-          const toggle = document.querySelector(".info-toggle");
-          const about = document.getElementById("about");
-          const content = document.getElementById("content");
-          // Under the icon, as wide as the content column, scrolling with the page.
-          const place = () => {
-            const icon = toggle.getBoundingClientRect();
-            const column = content.getBoundingClientRect();
-            const style = getComputedStyle(content);
-            const left = column.left + parseFloat(style.paddingLeft);
-            about.style.top = `${icon.bottom + window.scrollY + 8}px`;
-            about.style.left = `${left + window.scrollX}px`;
-            about.style.width = `${column.right - parseFloat(style.paddingRight) - left}px`;
-          };
-          about.addEventListener("beforetoggle", (e) => { if (e.newState === "open") place(); });
-          about.addEventListener("toggle", (e) => toggle.setAttribute("aria-expanded", String(e.newState === "open")));
-          window.addEventListener("resize", () => { if (about.matches(":popover-open")) place(); });
-        })();
-      </script>
+      <script src="/js/about.js"></script>
 
       <!-- EVA-UI's System Map (2D) or Topographic Map (3D), built from eva/ -->
       <div id="project-maps" class="rc-maps"></div>

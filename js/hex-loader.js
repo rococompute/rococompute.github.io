@@ -17,8 +17,8 @@
 // before the page draws. A click or key skips it.
 //
 // While it covers the page, <html data-loading> is set; when it starts to
-// fade, that goes and an "rc-loaded" event fires on window (index.html's
-// info icon waits for it).
+// fade, that goes and an "rc-loaded" event fires on window, for anything
+// that would wait for it.
 (() => {
   const DURATION = 1; // seconds for the front to cover the page
   const HOLD = 0.4; // seconds the covered field stays before fading

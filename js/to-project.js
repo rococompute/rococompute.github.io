@@ -4,9 +4,9 @@
 // To a project. Clicking a project (a 2D node, or a 3D marker's card), the
 // page becomes the project page's title before it goes there:
 //   1. everything but the project's icon and name fades away (the title,
-//      "Rococompute", and the octocat stay: the project page has them in the
-//      same place), the icon and name taking the project title's colour; the
-//      info icon slides out of its place to the right;
+//      "Rococompute", and the info icon and octocat stay: the project page
+//      has them in the same place), the icon and name taking the project
+//      title's colour;
 //   2. the caret slides in after "Rococompute", left to right, as the icon
 //      and name move to their place in the title after it, growing into the
 //      title's lettering;
@@ -25,27 +25,20 @@
 //   1. the caret slides back out, right to left, as the icon and name move
 //      from the title to the node's or card's, shrinking into its lettering;
 //   2. everything else fades back in, the icon and name taking back their
-//      colour, and the info icon slides back in from the right.
+//      colour.
 // Back to this page out of the back/forward cache after going to a project,
 // it is left as the move left it: the same plays from there.
 //
-// Other links to this site's pages only slide the info icon out first.
-// Coming back from them (or by the back button, the page loaded anew), the
-// info icon slides back in: <head>'s script sets html[data-info-slide=
-// "wait"], and it slides once the loading screen (js/hex-loader.js) starts
-// to fade, or at once without it. With reduced motion, none of it plays.
+// Other links go as usual. With reduced motion, none of it plays.
 (() => {
   const FADE = 350; // ms: the page fading, the icon and name recolouring
   const MOVE = 650; // ms: the icon and name moving between title and map
   const CARET = 400; // ms: the caret sliding
-  const INFO_OUT = 250; // ms: the info icon sliding out (index.html's CSS)
   const FETCH_WAIT = 1500; // ms: longest wait for the project page's title
   const MAP_WAIT = 3000; // ms: longest wait, coming back, for the map
   const SETTLE = 300; // ms the 3D card is left to settle, the map stopping
 
   const root = document.documentElement;
-  const toggle = document.querySelector(".info-toggle");
-  const icon = toggle?.querySelector(".ph-info");
   const h1 = document.querySelector(".home-header h1");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const home = /^\/(index\.html)?$/;
@@ -57,17 +50,6 @@
     const range = document.createRange();
     range.selectNodeContents(node);
     return range.getBoundingClientRect();
-  };
-
-  const slideIn = () => {
-    root.dataset.infoSlide = "in";
-    icon?.addEventListener(
-      "animationend",
-      () => {
-        if (root.dataset.infoSlide === "in") delete root.dataset.infoSlide;
-      },
-      { once: true },
-    );
   };
 
   /** The project page's title after "Rococompute" (caret, icon, name), as
@@ -269,9 +251,7 @@
   async function toProject(a, url) {
     const src = source(a);
     const end = titleEnd(url);
-    root.dataset.infoSlide = "out";
     if (!src || !h1) {
-      await sleep(INFO_OUT);
       location.assign(url);
       return;
     }
@@ -312,10 +292,9 @@
     const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
     if (!a || (a.getAttribute("target") ?? "_self") !== "_self" || a.hasAttribute("download")) return;
     const url = new URL(a.getAttribute("href"), location.href);
-    if (url.origin !== location.origin || home.test(url.pathname) || reduce.matches) return;
+    if (url.origin !== location.origin || home.test(url.pathname) || reduce.matches || !source(a)) return;
     e.preventDefault();
-    if (root.dataset.infoSlide === "out" || root.hasAttribute("data-returning")) return;
-    sessionStorage.setItem("rc-left-home", "");
+    if (leaving || root.hasAttribute("data-returning")) return;
     toProject(a, url.href);
   });
 
@@ -353,7 +332,6 @@
       for (const n of title.added) n.remove();
       root.dataset.returnFade = "";
       delete root.dataset.returning;
-      slideIn();
       setTimeout(() => delete root.dataset.returnFade, FADE);
     };
     if (!src) {
@@ -384,24 +362,18 @@
     const nodes = [];
     for (let n = link?.nextSibling; n; n = n.nextSibling) nodes.push(n);
     fromProject(root.dataset.returning, nodes);
-  } else if (root.dataset.infoSlide === "wait") {
-    if (root.hasAttribute("data-loading")) addEventListener("rc-loaded", slideIn, { once: true });
-    else slideIn();
   }
 
   // Back out of the back/forward cache after going to a project, the page
   // is as the move left it (the title, nothing else): the move back plays.
-  // After other links, the info icon slides back in.
   addEventListener("pageshow", (e) => {
     if (!e.persisted) return;
-    sessionStorage.removeItem("rc-left-home");
     const was = leaving;
     leaving = null;
     if (was && !reduce.matches) {
       was.lifted.layer.remove();
       root.dataset.returning = was.page;
       delete root.dataset.leaving;
-      root.dataset.infoSlide = "wait";
       if (was.added.length) {
         const nodes = [];
         for (const n of was.added) {
@@ -421,6 +393,5 @@
       for (const n of was.added) n.remove();
     }
     delete root.dataset.leaving;
-    if (root.dataset.infoSlide === "out" || root.dataset.infoSlide === "wait") slideIn();
   });
 })();

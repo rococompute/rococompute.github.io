@@ -19,26 +19,7 @@
           align-items: center;
       }
 
-      .github-link {
-          font-size: 28px;
-          justify-self: end;
-          display: grid;
-          place-items: center;
-          width: 44px;
-          height: 44px;
-          color: inherit;
-      }
-
-      .ph-github-logo { --fill-icon: url("/fonts/phosphor/github-logo-fill.svg"); }
-
-      .github-link:hover .ph-github-logo::before {
-          content: "";
-          display: block;
-          width: 1em;
-          height: 1em;
-          background-color: currentColor;
-          mask: var(--fill-icon) center / contain no-repeat;
-      }
+      .header-actions { justify-self: end; }
     </style>
   </head>
   <body>
@@ -46,10 +27,16 @@
     <div id="content">
       <header class="page-header">
         <h1><a href="/">Rococompute</a> <span class="ph ph-caret-right" aria-hidden="true"></span> <span class="ph ph-google-chrome-logo project-icon" aria-hidden="true"></span>&nbsp;browser</h1>
-        <a class="github-link" href="https://github.com/rococompute/unikernel-browser" aria-label="Kykeon on GitHub">
-          <span class="ph ph-github-logo" aria-hidden="true"></span>
-        </a>
+        <div class="header-actions">
+          <button class="info-toggle" type="button" popovertarget="about" aria-expanded="false" aria-label="What is this?" data-tip="What is this?">
+            <span class="ph ph-info" aria-hidden="true"></span>
+          </button>
+          <a class="github-link" href="https://github.com/rococompute/unikernel-browser" aria-label="Kykeon on GitHub">
+            <span class="ph ph-github-logo" aria-hidden="true"></span>
+          </a>
+        </div>
       </header>
+      <script src="/js/about.js"></script>
       <div id="stack" class="rc-stack"></div>
       <script>window.rcSwitchArrive?.()</script>
       <h2 id="what-is-it">What is it?</h2>

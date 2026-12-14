@@ -274,3 +274,154 @@ blockquote {
     font-size: clamp(11px, 1.5vw, 14px);
     font-variant-numeric: tabular-nums;
 }
+
+/* The header's icons, top right on every page: the info icon ("What is
+   this?", js/about.js) and the octocat. */
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.github-link,
+.info-toggle {
+    font-size: 28px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: inherit;
+}
+
+.info-toggle {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.info-toggle[aria-expanded="true"] { color: #859900; }
+
+/* EVA-UI's Tooltip in the site's palette: a dark slab under the icon
+   with a green frame, on hover and keyboard focus. */
+.info-toggle::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    padding: 0.35em 0.7em;
+    border: 1px solid #859900;
+    background: #24272d;
+    color: #859900;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-2px);
+    transition: opacity 120ms, transform 120ms;
+    z-index: 2;
+}
+
+.info-toggle:hover::after,
+.info-toggle:focus-visible::after {
+    opacity: 1;
+    transform: none;
+}
+
+.ph-info { --fill-icon: url("/fonts/phosphor/info-fill.svg"); }
+.ph-github-logo { --fill-icon: url("/fonts/phosphor/github-logo-fill.svg"); }
+
+.github-link:hover .ph-github-logo::before,
+.info-toggle:hover .ph-info::before,
+.info-toggle[aria-expanded="true"] .ph-info::before {
+    content: "";
+    display: block;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    mask: var(--fill-icon) center / contain no-repeat;
+}
+
+/* EVA-UI's Accordion (https://www.ff.bio/ui/evangelion/components/accordion,
+   MIT License) as native <details> elements sharing a name, so one opens
+   at a time without JavaScript; in the site's palette, Solarized green
+   for the accent. */
+.eu-accordion {
+    margin: 1.5em 0;
+    border: 2px solid rgba(133, 153, 0, 0.5);
+}
+
+/* As a popover it floats over the page under the info icon, across the
+   content column; placed by js/about.js. */
+.eu-accordion[popover] {
+    position: absolute;
+    box-sizing: border-box;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    max-height: calc(100vh - 2em);
+    overflow: auto;
+    background: #24272d;
+    color: inherit;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.eu-accordion[popover]::backdrop { background: rgba(0, 0, 0, 0.25); }
+
+.eu-acc-item { border-bottom: 1px solid rgba(133, 153, 0, 0.24); }
+.eu-acc-item:last-child { border-bottom: 0; }
+
+.eu-acc-trigger {
+    display: grid;
+    grid-template-columns: 28px 1fr 16px;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    color: #93a1a1;
+    font-size: 16px;
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 120ms ease, color 120ms ease, scale 120ms ease;
+}
+
+.eu-acc-trigger::-webkit-details-marker { display: none; }
+.eu-acc-trigger:active { scale: 0.99; }
+
+.eu-acc-num { font-size: 12px; color: #859900; }
+
+.eu-acc-chevron {
+    color: #859900;
+    font-size: 13px;
+    transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.eu-acc-item[open] > .eu-acc-trigger {
+    background: rgba(133, 153, 0, 0.08);
+    color: #859900;
+}
+
+.eu-acc-item[open] .eu-acc-chevron { transform: rotate(90deg); }
+
+.eu-acc-panel {
+    padding: 12px 14px 14px 52px;
+    line-height: 1.55;
+    color: #839496;
+    border-top: 1px solid rgba(133, 153, 0, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eu-acc-trigger, .eu-acc-chevron { transition: none; }
+}
+
+/* Phones: smaller icons, so title and icons fit 320 px without scrolling
+   sideways. */
+@media (max-width: 500px) {
+    .github-link,
+    .info-toggle { width: 38px; height: 38px; font-size: 26px; }
+}
