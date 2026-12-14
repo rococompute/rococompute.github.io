@@ -79,8 +79,11 @@
   flex: none;
   width: 14px;
   height: 14px;
-  color: var(--tm-ink);
+  color: var(--tm-mint);
 }
+
+/* The name and icon take the colour the coordinate line had (mint). */
+.rc-maps .eu-tm-callout-name { color: var(--tm-mint); }
 
 /* A pinned card links to the project's page: an arrow where PINNED was. */
 .rc-maps .eu-tm-callout[data-link] { pointer-events: auto; }
