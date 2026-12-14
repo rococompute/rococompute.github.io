@@ -10,7 +10,7 @@ const ROLES: Record<string, string> = {
   pantheon: "MARKET",
   soma: "LANGUAGE",
   solo5: "HVF",
-  browser: "BROWSERS",
+  browser: "UNGOOGLED CHROMIUM",
 };
 
 // Clockwise from the upper right. The lower-left slot takes the shortest
