@@ -103,7 +103,7 @@ topographic map with Three.js, only once 3D is chosen).
   where it is. `src/main.tsx` also gives the loading screen
   (`js/hex-loader.js`) `window.rcMarkers()`, where the 3D markers in view
   stand on screen and their colours, so the screen's last frame can colour
-  the cell nearest each and glide it into its marker as it fades. The 3D view button reads ABOVE, and there is no TOP
+  the cell nearest each and glide it into its marker as it fades. The 3D view button reads HIGH, and there is no TOP
   button.
 - `system-map.tsx` takes `linkNodes`: a node with an `href` is drawn as
   an SVG link to it instead of a selectable button, and any other node
