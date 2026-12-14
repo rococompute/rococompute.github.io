@@ -88,6 +88,11 @@
       html[data-return-fade] :is(#project-maps, .home-header .map-tools) {
           transition: opacity 350ms ease;
       }
+      /* The 3D map, dark on dark, would seem to snap in at that pace: it
+         fades in slower (js/to-project.js's MAP_FADE). */
+      html[data-return-fade] body[data-view="3d"] :is(#project-maps, .home-header .map-tools) {
+          transition: opacity 900ms ease-in-out;
+      }
       /* ...and no loading screen (html[data-no-loader], for this visit).
          js/hex-loader.js doesn't start one then, but a browser may still
          run an older copy it has cached: this page keeps that one out of

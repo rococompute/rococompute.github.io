@@ -32,6 +32,7 @@
 // Other links go as usual. With reduced motion, none of it plays.
 (() => {
   const FADE = 350; // ms: the page fading, the icon and name recolouring
+  const MAP_FADE = 900; // ms: the 3D map fading back in (index.html)
   const MOVE = 650; // ms: the icon and name moving between title and map
   const CARET = 400; // ms: the caret sliding
   const FETCH_WAIT = 1500; // ms: longest wait for the project page's title
@@ -328,11 +329,13 @@
   async function fromProject(page, nodes) {
     const title = titled(nodes);
     const src = await landing(page);
+    // how long the page takes to come back: the 3D map slower
+    const fade = () => (document.body.dataset.view === "3d" ? MAP_FADE : FADE);
     const done = () => {
       for (const n of title.added) n.remove();
       root.dataset.returnFade = "";
       delete root.dataset.returning;
-      setTimeout(() => delete root.dataset.returnFade, FADE);
+      setTimeout(() => delete root.dataset.returnFade, fade());
     };
     if (!src) {
       // no map to land on: the title's end goes, and the page comes back
@@ -350,9 +353,10 @@
     await move(lifted, title, titleCopy(lifted.layer, title.fs), false);
 
     // 2. the rest fades back in under them as they take back their colour
+    // (held over the card until the map is all in)
     done();
     recolour(lifted, null, true);
-    await sleep(FADE);
+    await sleep(fade());
     lifted.layer.remove();
     window.rcShowCard?.(null);
   }
