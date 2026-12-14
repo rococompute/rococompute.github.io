@@ -120,6 +120,23 @@
           border: 2px solid rgba(133, 153, 0, 0.5);
       }
 
+      /* As a popover it floats over the page under the info icon, across the
+         content column; placed by the script below. */
+      .eu-accordion[popover] {
+          position: absolute;
+          box-sizing: border-box;
+          inset: auto;
+          margin: 0;
+          padding: 0;
+          max-height: calc(100vh - 2em);
+          overflow: auto;
+          background: #24272d;
+          color: inherit;
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      }
+
+      .eu-accordion[popover]::backdrop { background: rgba(0, 0, 0, 0.25); }
+
       .eu-acc-item { border-bottom: 1px solid rgba(133, 153, 0, 0.24); }
       .eu-acc-item:last-child { border-bottom: 0; }
 
@@ -304,7 +321,7 @@
           <label class="eu-seg-item"><input type="radio" name="project-view" value="3d" />3D</label>
         </div>
         <div class="header-actions">
-          <button class="info-toggle" type="button" aria-expanded="false" aria-controls="about" aria-label="What is this?" data-tip="What is this?">
+          <button class="info-toggle" type="button" popovertarget="about" aria-expanded="false" aria-label="What is this?" data-tip="What is this?">
             <span class="ph ph-info" aria-hidden="true"></span>
           </button>
           <a class="github-link" href="https://github.com/rococompute/" aria-label="rococompute on GitHub">
@@ -313,8 +330,8 @@
         </div>
       </header>
 
-      <!-- "What is this?", shown and hidden by the info icon in the header -->
-      <div class="eu-accordion" id="about" aria-label="What is this?" hidden>
+      <!-- "What is this?", a popover opened by the info icon in the header -->
+      <div class="eu-accordion" id="about" aria-label="What is this?" popover>
         <details class="eu-acc-item" name="length" open>
           <summary class="eu-acc-trigger"><span class="eu-acc-num">01</span><span class="eu-acc-title">Short</span><span class="eu-acc-chevron" aria-hidden="true">&#x25B8;</span></summary>
           <div class="eu-acc-panel">
@@ -342,11 +359,20 @@
         (() => {
           const toggle = document.querySelector(".info-toggle");
           const about = document.getElementById("about");
-          toggle.addEventListener("click", () => {
-            const open = about.hidden;
-            about.hidden = !open;
-            toggle.setAttribute("aria-expanded", String(open));
-          });
+          const content = document.getElementById("content");
+          // Under the icon, as wide as the content column, scrolling with the page.
+          const place = () => {
+            const icon = toggle.getBoundingClientRect();
+            const column = content.getBoundingClientRect();
+            const style = getComputedStyle(content);
+            const left = column.left + parseFloat(style.paddingLeft);
+            about.style.top = `${icon.bottom + window.scrollY + 8}px`;
+            about.style.left = `${left + window.scrollX}px`;
+            about.style.width = `${column.right - parseFloat(style.paddingRight) - left}px`;
+          };
+          about.addEventListener("beforetoggle", (e) => { if (e.newState === "open") place(); });
+          about.addEventListener("toggle", (e) => toggle.setAttribute("aria-expanded", String(e.newState === "open")));
+          window.addEventListener("resize", () => { if (about.matches(":popover-open")) place(); });
         })();
       </script>
 
