@@ -1,14 +1,18 @@
 // The solo5-mac page's level bars (built into ../js/eva/eva-levels.js by
-// vite.levels.config.ts): EVA-UI's EvaLevelBars, its columns the last few
-// seconds of the Fibonacci sequence mod 100, where N is the number of
-// whole seconds since the page loaded. Each second a new column, F(N) mod
-// 100, comes in on the right and the oldest leaves on the left.
+// vite.levels.config.ts): EVA-UI's EvaLevelBars as its docs' "fully
+// dressed" example draws them (five disks and a threshold line), across
+// the page's width and without its box, heading, threshold label or disk
+// labels (those stay as the disks' accessible names), except the threshold
+// moves: each second it goes to F(N) mod 100 percent, N the whole seconds
+// since the page loaded, and the disks below it turn red. src/levels.css
+// slides the line between levels.
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { EvaLevelBars } from "./components/evangelion/level-bars";
 import "./levels.css";
 
-const COLUMNS = 10;
+// the example's five disks
+const DISKS = [86, 34, 44, 72, 92];
 
 /** F(n) mod 100. The sequence mod 100 repeats every 300 terms (its Pisano
  *  period), so this never needs more than 300 steps or big numbers. */
@@ -34,18 +38,13 @@ function FibLevels() {
     return () => clearTimeout(timer);
   }, [start]);
 
-  const columns = Array.from({ length: COLUMNS }, (_, i) => {
-    const k = n - (COLUMNS - 1) + i;
-    const value = k < 0 ? 0 : fibMod100(k);
-    return { key: String(i), label: k < 0 ? "" : String(value), value };
-  });
+  const level = fibMod100(n);
   return (
     <EvaLevelBars
-      columns={columns}
-      segments={10}
-      max={100}
-      label={`FIBONACCI MOD 100 · N = ${n}`}
-      aria-label="Fibonacci numbers mod 100, one per second since the page loaded"
+      columns={DISKS.map((value, i) => ({ key: String(i), label: `DISK ${i + 1}`, value }))}
+      threshold={level}
+      labels={false}
+      aria-label={`Disk levels against a threshold of ${level}%, Fibonacci number ${n} mod 100`}
     />
   );
 }

@@ -6,17 +6,25 @@
 .rc-levels {
   --eva-telop: "DepartureMono";
   --eu-accent: #859900;
-  --eu-border: rgba(133, 153, 0, 0.5);
-  --eu-surface: #2a2e35;
   --eu-muted: #839496;
   --eu-mint: #2aa198;
   --eu-alert: #dc322f;
   margin: 1.5em 0;
 }
 
+/* the threshold line slides to each new level; the disks change colour with it */
+.rc-levels .eu-safety-line { transition: bottom 0.6s ease-in-out; }
+.rc-levels .eu-life-seg,
+.rc-levels .eu-life-lbl { transition: background-color 0.3s, color 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  .rc-levels .eu-safety-line,
+  .rc-levels .eu-life-seg,
+  .rc-levels .eu-life-lbl { transition: none; }
+}
+
 .rc-levels .eu-txt-alert { color: var(--eu-alert) !important; }
 .rc-levels .eu-life-head { display: flex; justify-content: space-between; font: 700 12px/1 var(--eva-telop), sans-serif; letter-spacing: 0.08em; color: var(--eu-accent); margin-bottom: 12px; }
-.rc-levels .eu-safety-line { position: absolute; inset-inline: -4px; top: 44%; height: 2px; background: var(--eu-alert); }
+.rc-levels .eu-safety-line { position: absolute; inset-inline: -4px; height: 2px; background: var(--eu-alert); }
 .rc-levels .eu-life-segs { display: grid; gap: 3px; width: 100%; }
 .rc-levels .eu-life-seg { height: 10px; background: #160a0a; }
 .rc-levels .eu-life-seg[data-lit="true"] { background: var(--eu-mint); }
