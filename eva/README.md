@@ -87,7 +87,9 @@ topographic map with Three.js, only once 3D is chosen).
   plain scroll rather than only with Ctrl/⌘ or a pinch (its zoom buttons'
   tooltips then say "scroll"), and `controlsPortal`, an element to render
   the view and zoom buttons into instead of over the map (the page puts
-  them in its header). The 3D view button reads ABOVE, and there is no TOP
+  them in its header). Its tones add orange, violet and magenta, so each
+  project's marker has its own colour (`src/site.css` colours their
+  leader lines, brackets and cards). The 3D view button reads ABOVE, and there is no TOP
   button.
 - `system-map.tsx` takes `linkNodes`: a node with an `href` is drawn as
   an SVG link to it instead of a selectable button, and any other node

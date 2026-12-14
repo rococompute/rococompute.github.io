@@ -36,7 +36,9 @@ import "./styles/evangelion-topo-map.css";
  */
 
 export type TopoViewPreset = "3d" | "top" | "low" | "stack";
-export type TopoTone = "red" | "blue" | "yellow" | "amber" | "mint";
+// rococompute.github.io: orange, violet and magenta added, so the home
+// page's six projects each have their own colour
+export type TopoTone = "red" | "blue" | "yellow" | "amber" | "mint" | "orange" | "violet" | "magenta";
 export type TopoMarkerShape = "octahedron" | "diamond" | "pin" | "ring";
 export type TopoDemEncoding = "terrarium" | "mapbox";
 export type TopoLayerKind = "heatmap" | "grid" | "contours";
@@ -1489,6 +1491,9 @@ const TOPO_SKIN: Record<EvaTheme, TopoSkin> = {
       yellow: "#b58900",
       amber: "#b58900",
       mint: "#2aa198",
+      orange: "#cb4b16",
+      violet: "#6c71c4",
+      magenta: "#d33682",
     },
   },
   modern: {
@@ -1523,6 +1528,9 @@ const TOPO_SKIN: Record<EvaTheme, TopoSkin> = {
       yellow: "#e8c44a",
       amber: "#d5b465",
       mint: "#74c9a0",
+      orange: "#e8873a",
+      violet: "#8f86e8",
+      magenta: "#e05fa8",
     },
   },
   mono: {
@@ -1557,6 +1565,9 @@ const TOPO_SKIN: Record<EvaTheme, TopoSkin> = {
       yellow: "#dcdcdc",
       amber: "#cccccc",
       mint: "#a3a3a3",
+      orange: "#bdbdbd",
+      violet: "#8f8f8f",
+      magenta: "#b0b0b0",
     },
   },
 };

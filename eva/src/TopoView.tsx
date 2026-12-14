@@ -28,11 +28,11 @@ const TERRAINS: Record<string, TopoSurface> = {
 // project's page.
 const SITES: Record<string, { x: number; z: number; tone: EvaTopoMarker["tone"] }> = {
   agora: { x: -0.42, z: -0.38, tone: "blue" },
-  pantheon: { x: -0.7, z: 0.18, tone: "blue" },
+  pantheon: { x: -0.7, z: 0.18, tone: "orange" },
   kykeon: { x: 0.12, z: -0.05, tone: "mint" },
-  browser: { x: 0.55, z: -0.5, tone: "mint" },
+  browser: { x: 0.55, z: -0.5, tone: "violet" },
   solo5: { x: 0.48, z: 0.48, tone: "yellow" },
-  soma: { x: -0.12, z: 0.62, tone: "yellow" },
+  soma: { x: -0.12, z: 0.62, tone: "magenta" },
 };
 
 const markers: EvaTopoMarker[] = PROJECTS.map((p) => ({

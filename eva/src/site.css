@@ -164,3 +164,19 @@ html[data-map-switched] #map-views > .eu-tm-floating-views:not(.rc-views-leaving
 @media (prefers-reduced-motion: reduce) {
   html[data-map-switched] #map-views > .eu-tm-floating-views:not(.rc-views-leaving) { animation: none; }
 }
+
+/* The three marker tones the site adds to topo-map.tsx (orange, violet,
+   magenta), on the parts EVA-UI's stylesheet colours by tone: the leader
+   line, the hover brackets and the card's border and tag. */
+.rc-maps .eu-tm-leader-path[data-tone="orange"] { stroke: #cb4b16; }
+.rc-maps .eu-tm-leader-path[data-tone="violet"] { stroke: #6c71c4; }
+.rc-maps .eu-tm-leader-path[data-tone="magenta"] { stroke: #d33682; }
+.rc-maps .eu-tm-hotspot[data-tone="orange"] .eu-tm-brackets { --b: #cb4b16; }
+.rc-maps .eu-tm-hotspot[data-tone="violet"] .eu-tm-brackets { --b: #6c71c4; }
+.rc-maps .eu-tm-hotspot[data-tone="magenta"] .eu-tm-brackets { --b: #d33682; }
+.rc-maps .eu-tm-callout[data-tone="orange"] { border-color: #cb4b16; }
+.rc-maps .eu-tm-callout[data-tone="violet"] { border-color: #6c71c4; }
+.rc-maps .eu-tm-callout[data-tone="magenta"] { border-color: #d33682; }
+.rc-maps .eu-tm-callout[data-tone="orange"] .eu-tm-callout-tag { background: #cb4b16; }
+.rc-maps .eu-tm-callout[data-tone="violet"] .eu-tm-callout-tag { background: #6c71c4; }
+.rc-maps .eu-tm-callout[data-tone="magenta"] .eu-tm-callout-tag { background: #d33682; }
