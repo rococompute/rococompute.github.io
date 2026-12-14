@@ -57,9 +57,9 @@ export default function TopoView() {
     <EvaTopoMap
       key={terrain}
       surface={TERRAINS[terrain]}
-      // The largest contour step on any terrain: 4 bands across its range,
-      // the fewest the map draws.
-      contourLevels={4}
+      // 80% of the largest contour step on any terrain. The largest is the
+      // range / 4 (the fewest bands the map draws); 80% of that is range / 5.
+      contourLevels={5}
       markers={markers}
       controls
       fullscreen={false}
