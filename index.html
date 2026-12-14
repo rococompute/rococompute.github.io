@@ -112,6 +112,52 @@
           .eu-acc-trigger, .eu-acc-chevron { transition: none; }
       }
 
+      /* EVA-UI's Segmented Control (https://www.ff.bio/ui/evangelion/components/segmented-control,
+         MIT License) as native radio buttons: the checked one is filled with
+         the accent, Solarized green, its label in the page background. */
+      .eu-seg {
+          display: inline-flex;
+          align-self: flex-start;
+          flex-wrap: wrap;
+          margin-bottom: 1em;
+          border: 1.5px solid #859900;
+          background: #24272d;
+      }
+
+      .eu-seg-item {
+          padding: 6px 12px;
+          border-right: 1px solid rgba(133, 153, 0, 0.24);
+          color: #859900;
+          font-size: 12px;
+          line-height: 1;
+          letter-spacing: 0.06em;
+          cursor: pointer;
+          transition: background-color 120ms ease, color 120ms ease, scale 120ms ease;
+      }
+
+      .eu-seg-item:last-child { border-right: 0; }
+      .eu-seg-item:active { scale: 0.97; }
+
+      .eu-seg-item input {
+          position: absolute;
+          opacity: 0;
+          pointer-events: none;
+      }
+
+      .eu-seg-item:has(input:checked) {
+          background: #859900;
+          color: #24272d;
+      }
+
+      .eu-seg-item:has(input:focus-visible) {
+          outline: 1px solid #93a1a1;
+          outline-offset: -3px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+          .eu-seg-item { transition: none; }
+      }
+
       /* js/hex-loader.js: the field covers the page while it spreads, then
          fades. EVA-UI's Hex Field chrome (bands, label plate) in the site's
          palette: the field in the accent blue, the chrome in Solarized green. */
@@ -229,6 +275,10 @@
       </div>
 
       <h2>Projects</h2>
+      <div class="eu-seg" role="radiogroup" aria-label="Project view">
+        <label class="eu-seg-item"><input type="radio" name="project-view" value="2d" checked />2D</label>
+        <label class="eu-seg-item"><input type="radio" name="project-view" value="3d" />3D</label>
+      </div>
       <ul role="list">
         <li><span class="ph ph-desktop-tower" aria-hidden="true"></span><a href="/agora.html">Runtime for secure and verifiable agentic work</a></li>
         <li><span class="ph ph-cpu" aria-hidden="true"></span><a href="/kykeon.html">Coding agents in formally verified unikernels</a></li>
