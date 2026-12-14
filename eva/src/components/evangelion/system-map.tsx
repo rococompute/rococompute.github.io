@@ -133,6 +133,12 @@ export interface EvaSystemMapProps extends EvaSystemMapData {
    * every other node as plain, unclickable drawing (`data-static`).
    */
   linkNodes?: boolean;
+  /**
+   * rococompute.github.io: false leaves out the band above the drawing that
+   * holds the file block and title, for a map that shows neither, so the
+   * drawing fills the frame (clusters and ring layouts; default true)
+   */
+  headerBand?: boolean;
   /** shorter frame and file block, for a dashboard card */
   compact?: boolean;
   /** packets on the live bars and the status flicker (default true) */
@@ -349,7 +355,7 @@ function ring(
   return angles(900);
 }
 
-function layoutClusters(data: EvaSystemMapData, compact: boolean, mode: "clusters" | "ring"): Layout {
+function layoutClusters(data: EvaSystemMapData, compact: boolean, mode: "clusters" | "ring", headerBand = true): Layout {
   const core = data.nodes.find((n) => n.id === data.center);
   const outer = data.nodes.filter((n) => n.id !== data.center);
   const size = slabSize(outer.length);
@@ -468,7 +474,7 @@ function layoutClusters(data: EvaSystemMapData, compact: boolean, mode: "cluster
   const all = unionBox([...placed.map((p) => boxOf(p, 4)), ...frames.map((f) => ({ l: f.x, t: f.y - 16, r: f.x + f.w, b: f.y + f.h }))]);
   // the file block: a code line and up to `max` lines under it
   const fileMax = compact ? 3 : 5;
-  const header = Math.round(11.5 * 1.45 + fileMax * 11.5 * 1.22 + 18);
+  const header = headerBand ? Math.round(11.5 * 1.45 + fileMax * 11.5 * 1.22 + 18) : 0;
   const pad = 18;
   const vb = { x: all.l - pad, y: all.t - pad - header, w: all.r - all.l + pad * 2, h: all.b - all.t + pad * 2 + header };
   if (!data.groupAt && vb.w < 640) {
@@ -609,6 +615,7 @@ export function EvaSystemMap({
   defaultSelected = null,
   onSelect,
   linkNodes = false,
+  headerBand = true,
   compact = false,
   animate = true,
   minScale = 0.62,
@@ -619,8 +626,8 @@ export function EvaSystemMap({
   const kind = resolveLayout({ nodes, center, layout });
   const L = useMemo(() => {
     const data = { nodes, links, groups, center, layout, groupAt, noteWidth };
-    return kind === "triad" ? layoutTriad(data, compact) : layoutClusters(data, compact, kind);
-  }, [nodes, links, groups, center, layout, kind, compact, groupAt, noteWidth]);
+    return kind === "triad" ? layoutTriad(data, compact) : layoutClusters(data, compact, kind, headerBand);
+  }, [nodes, links, groups, center, layout, kind, compact, groupAt, noteWidth, headerBand]);
 
   const [internalSel, setInternalSel] = useState<string | null>(defaultSelected);
   const sel = selected !== undefined ? selected : internalSel;

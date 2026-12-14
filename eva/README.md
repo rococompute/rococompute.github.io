@@ -74,11 +74,15 @@ topographic map with Three.js, only once 3D is chosen).
 - `system-map.tsx` takes `linkNodes`: a node with an `href` is drawn as
   an SVG link to it instead of a selectable button, and any other node
   (the centre) as plain drawing that can't be clicked.
+- `system-map.tsx` takes `headerBand`: false leaves out the empty band
+  above the drawing for the file block and title, which the 2D map
+  doesn't show, so the drawing fills the space under the page header.
 - `system-map.tsx` nodes take an optional `note`, a line wrapped under
   the label (the 2D map puts each project's description there); in the
   clusters layout group hubs then grow to fit it, `noteWidth` wide.
 - `system-map.tsx` also takes `groupAt`: fixed centres for the clusters
   layout's groups, which the 2D map uses at 500 px and narrower to stand
-  the projects in a tall two-column rectangle instead of a hexagon.
+  the projects in a tall two-column rectangle instead of a hexagon,
+  stretched to the height under the page header.
   `src/icons.ts` holds each project's
   Phosphor icon (MIT License) as path data.

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { EvaSystemMap, type EvaSystemMapData, type SystemMapLink, type SystemMapNode } from "./components/evangelion/system-map";
 import { ICONS } from "./icons";
 import { project } from "./projects";
@@ -56,18 +56,23 @@ const system: EvaSystemMapData = {
 // so the bars from the centre to Browser and Pantheon pass beside them, not
 // through them.
 // The nodes there are narrower (PHONE_NOTE_WIDTH), their descriptions on
-// up to three lines.
+// up to three lines. The rectangle stretches to the height under the page
+// header: `reach` (how far the corners sit above and below the centre)
+// grows from 300 until the drawing's shape matches the space's, up to
+// MAX_REACH, so the map fills the width and the height together.
 const PHONE_NOTE_WIDTH = 160;
 const CORNER = 88;
 const SIDE = 127;
-const TALL: Record<string, { x: number; y: number }> = {
-  browser: { x: -CORNER, y: -300 },
-  agora: { x: CORNER, y: -300 },
-  soma: { x: -SIDE, y: -120 },
-  kykeon: { x: SIDE, y: 120 },
-  solo5: { x: -CORNER, y: 300 },
-  pantheon: { x: CORNER, y: 300 },
-};
+const MIN_REACH = 300;
+const MAX_REACH = 560;
+const tall = (reach: number): Record<string, { x: number; y: number }> => ({
+  browser: { x: -CORNER, y: -reach },
+  agora: { x: CORNER, y: -reach },
+  soma: { x: -SIDE, y: -reach * 0.4 },
+  kykeon: { x: SIDE, y: reach * 0.4 },
+  solo5: { x: -CORNER, y: reach },
+  pantheon: { x: CORNER, y: reach },
+});
 const phone = window.matchMedia("(max-width: 500px)");
 
 export default function SystemMapView() {
@@ -77,13 +82,39 @@ export default function SystemMapView() {
     phone.addEventListener("change", update);
     return () => phone.removeEventListener("change", update);
   }, []);
+
+  // the drawing's height grows by twice what reach grows, its width not at
+  // all, so one step from the drawn viewBox lands on the space's shape
+  const box = useRef<HTMLDivElement>(null);
+  const [reach, setReach] = useState(MIN_REACH);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || !isPhone) return;
+    const fit = () => {
+      const vb = el.querySelector("svg")?.viewBox.baseVal;
+      const { width, height } = el.getBoundingClientRect();
+      if (!vb?.width || !width || !height) return;
+      setReach((r) => {
+        const next = Math.min(MAX_REACH, Math.max(MIN_REACH, r + ((height / width) * vb.width - vb.height) / 2));
+        return Math.abs(next - r) < 1 ? r : Math.round(next);
+      });
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [isPhone, reach]);
+
+  const groupAt = useMemo(() => (isPhone ? tall(reach) : undefined), [isPhone, reach]);
+
   return (
-    <div className="rc-sysmap">
+    <div className="rc-sysmap" ref={box}>
       <EvaSystemMap
         {...system}
-        groupAt={isPhone ? TALL : undefined}
+        groupAt={groupAt}
         noteWidth={isPhone ? PHONE_NOTE_WIDTH : 215}
         linkNodes
+        headerBand={false}
         aria-label="Rococompute projects as a system map"
       />
     </div>
