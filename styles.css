@@ -59,8 +59,10 @@ a:hover {
     list-style-position: inside;
 }
 
-/* Breadcrumb separator: centre the caret on the capital letters. */
-h1 .ph-caret-right {
+/* Breadcrumb separator and the project icon after the name: centre them
+   on the capital letters. */
+h1 .ph-caret-right,
+h1 .project-icon {
     vertical-align: -0.07em;
 }
 
