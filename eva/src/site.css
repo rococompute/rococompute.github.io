@@ -119,6 +119,8 @@
   flex-direction: column;
 }
 .rc-maps .eu-sm-file { display: none; }
+/* nodes that aren't links (the PROJECTS centre) take no clicks or hover */
+.rc-maps .eu-sysmap [data-static] { cursor: default; pointer-events: none; }
 /* no link underline (styles.css) on the node links */
 .rc-maps a.eu-sm-slab,
 .rc-maps a.eu-sm-slab:hover { text-decoration: none; }

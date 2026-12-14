@@ -129,7 +129,8 @@ export interface EvaSystemMapProps extends EvaSystemMapData {
   onSelect?: (node: SystemMapNode | null) => void;
   /**
    * rococompute.github.io: draw each node with an `href` as a link to it,
-   * so clicking the node opens the page instead of selecting the node.
+   * so clicking the node opens the page instead of selecting the node, and
+   * every other node as plain, unclickable drawing (`data-static`).
    */
   linkNodes?: boolean;
   /** shorter frame and file block, for a dashboard card */
@@ -894,12 +895,16 @@ export function EvaSystemMap({
                 className="eu-sm-core"
                 data-status={shown}
                 data-selected={isSel ? "" : undefined}
-                role="button"
-                tabIndex={0}
-                aria-pressed={isSel}
                 aria-label={aria}
-                onClick={() => choose(n)}
-                onKeyDown={(e) => onKey(e, n)}
+                {...(linkNodes && !n.href
+                  ? { "data-static": "" }
+                  : {
+                      role: "button",
+                      tabIndex: 0,
+                      "aria-pressed": isSel,
+                      onClick: () => choose(n),
+                      onKeyDown: (e: ReactKeyboardEvent) => onKey(e, n),
+                    })}
               >
                 <rect
                   className="eu-sm-core-shape"
@@ -958,6 +963,8 @@ export function EvaSystemMap({
           const Slab = (link ? "a" : "g") as "g";
           const slabProps = link
             ? ({ href: link, "aria-label": n.note ? `${name}, ${n.note}` : name } as object)
+            : linkNodes
+            ? { "data-static": "" }
             : {
                 role: "button",
                 tabIndex: 0,

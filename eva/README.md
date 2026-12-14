@@ -48,7 +48,8 @@ topographic map with Three.js, only once 3D is chosen).
   them in its header). The 3D view button reads ABOVE, and there is no TOP
   button.
 - `system-map.tsx` takes `linkNodes`: a node with an `href` is drawn as
-  an SVG link to it instead of a selectable button.
+  an SVG link to it instead of a selectable button, and any other node
+  (the centre) as plain drawing that can't be clicked.
 - `system-map.tsx` nodes take an optional `note`, a line wrapped under
   the label (the 2D map puts each project's description there); in the
   clusters layout group hubs then grow to fit it, `noteWidth` wide.
