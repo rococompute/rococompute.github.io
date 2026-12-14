@@ -110,26 +110,18 @@
   min-height: 0;
 }
 
-/* The 2D map and, over the space it leaves at its top, the clicked node's
-   name, description and link as page headings (src/SystemMapView.tsx) in
-   place of the map's own SVG file block. */
+/* The 2D map. Its project nodes link to their pages (src/SystemMapView.tsx),
+   so the map's own SVG file block, which describes a clicked node, is
+   hidden. */
 .rc-sysmap {
   position: relative;
   display: flex;
   flex-direction: column;
 }
 .rc-maps .eu-sm-file { display: none; }
-.rc-sysmap-info {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  pointer-events: none;
-}
-.rc-sysmap-info h2 { margin: 0 0 0.25em; font-size: 1.3em; display: flex; align-items: center; gap: 0.4em; }
-.rc-sysmap-icon { width: 1em; height: 1em; fill: currentColor; flex: none; }
-.rc-sysmap-info h3 { margin: 0 0 0.35em; font-size: 1em; font-weight: normal; }
-.rc-sysmap-info a { pointer-events: auto; }
+/* no link underline (styles.css) on the node links */
+.rc-maps a.eu-sm-slab,
+.rc-maps a.eu-sm-slab:hover { text-decoration: none; }
 .rc-maps .eu-tm-stage { flex: 1 1 auto; }
 .rc-maps .eu-sysmap-svg { height: 100%; }
 

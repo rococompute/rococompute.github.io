@@ -127,6 +127,11 @@ export interface EvaSystemMapProps extends EvaSystemMapData {
   selected?: string | null;
   defaultSelected?: string | null;
   onSelect?: (node: SystemMapNode | null) => void;
+  /**
+   * rococompute.github.io: draw each node with an `href` as a link to it,
+   * so clicking the node opens the page instead of selecting the node.
+   */
+  linkNodes?: boolean;
   /** shorter frame and file block, for a dashboard card */
   compact?: boolean;
   /** packets on the live bars and the status flicker (default true) */
@@ -602,6 +607,7 @@ export function EvaSystemMap({
   selected,
   defaultSelected = null,
   onSelect,
+  linkNodes = false,
   compact = false,
   animate = true,
   minScale = 0.62,
@@ -946,19 +952,28 @@ export function EvaSystemMap({
                   };
                 })
               : [];
+          // rococompute.github.io: with `linkNodes`, a node with an href is an
+          // SVG link to it rather than a selectable button
+          const link = linkNodes ? n.href : undefined;
+          const Slab = (link ? "a" : "g") as "g";
+          const slabProps = link
+            ? ({ href: link, "aria-label": n.note ? `${name}, ${n.note}` : name } as object)
+            : {
+                role: "button",
+                tabIndex: 0,
+                "aria-pressed": isSel,
+                onClick: () => choose(n),
+                onKeyDown: (e: ReactKeyboardEvent) => onKey(e, n),
+              };
           return (
-            <g
+            <Slab
               key={n.id}
               className="eu-sm-slab"
               data-status={shown}
               data-kind={n.kind}
               data-selected={isSel ? "" : undefined}
-              role="button"
-              tabIndex={0}
-              aria-pressed={isSel}
               aria-label={aria}
-              onClick={() => choose(n)}
-              onKeyDown={(e) => onKey(e, n)}
+              {...slabProps}
             >
               <polygon className="eu-sm-slab-shape" points={slabPoints(p)} />
               {blocks.length > 0 && (
@@ -1048,7 +1063,7 @@ export function EvaSystemMap({
                   {VERDICT_JP[n.verdict]}
                 </text>
               )}
-            </g>
+            </Slab>
           );
         })}
 

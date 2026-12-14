@@ -47,15 +47,6 @@ const system: EvaSystemMapData = {
   groups: PROJECTS.map((p) => ({ id: p.id, label: ROLES[p.id] })),
 };
 
-// What the clicked node shows, as page headings over the top of the map
-// (src/site.css hides the map's own SVG file block): its name as an h2 with
-// a project's Phosphor icon after it, and a project's link, or the centre's
-// description as an h3. A project's description is in its node instead.
-const INFO: Record<string, { title: string; description?: string; href?: string; icon?: string }> = {
-  hub: { title: "PROJECTS", description: "Click on a node to learn more" },
-  ...Object.fromEntries(PROJECTS.map((p) => [p.id, { title: p.name, href: p.page, icon: ICONS[p.id] }])),
-};
-
 // 500 px and narrower: a tall rectangle in two columns instead of the
 // hexagon, so the map fits a phone's width without scrolling sideways.
 // Browser and Agora are the top corners, Soma on the left above the centre,
@@ -80,37 +71,21 @@ const TALL: Record<string, { x: number; y: number }> = {
 const phone = window.matchMedia("(max-width: 500px)");
 
 export default function SystemMapView() {
-  const [selected, setSelected] = useState<string | null>(null);
   const [isPhone, setPhone] = useState(phone.matches);
   useEffect(() => {
     const update = () => setPhone(phone.matches);
     phone.addEventListener("change", update);
     return () => phone.removeEventListener("change", update);
   }, []);
-  const info = selected ? INFO[selected] : undefined;
   return (
     <div className="rc-sysmap">
       <EvaSystemMap
         {...system}
         groupAt={isPhone ? TALL : undefined}
         noteWidth={isPhone ? PHONE_NOTE_WIDTH : 215}
-        onSelect={(node) => setSelected(node?.id ?? null)}
+        linkNodes
         aria-label="Rococompute projects as a system map"
       />
-      {info ? (
-        <div className="rc-sysmap-info" aria-live="polite">
-          <h2>
-            {info.title}
-            {info.icon ? (
-              <svg className="rc-sysmap-icon" viewBox="0 0 256 256" aria-hidden="true">
-                <path d={info.icon} />
-              </svg>
-            ) : null}
-          </h2>
-          {info.description ? <h3>{info.description}</h3> : null}
-          {info.href ? <a href={info.href}>Click here to learn more</a> : null}
-        </div>
-      ) : null}
     </div>
   );
 }
