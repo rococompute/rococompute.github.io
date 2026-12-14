@@ -22,11 +22,10 @@ const nodes: SystemMapNode[] = [
   { id: "hub", label: "ROCOCOMPUTE", kind: "hub", meta: ["SITE : ROCOCOMPUTE.GITHUB.IO"] },
 ];
 const links: SystemMapLink[] = [];
-PROJECTS.forEach((p, i) => {
+PROJECTS.forEach((p) => {
   nodes.push({
     id: p.id,
     label: p.name,
-    code: String(i + 1),
     kind: "project",
     group: p.id,
     hub: true,
