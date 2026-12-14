@@ -11,7 +11,8 @@
   --eva-type: "Rococompute Skeleton";
   margin: 1.5em 0;
 }
-.rc-flow-frame { height: 380px; }
+/* the shape every page's animation shares (the browser page's connector wall's) */
+.rc-flow-frame { aspect-ratio: 1070 / 260; }
 .rc-flow .eu-flow {
   --eu-flow-mint: #2aa198;
   --eu-flow-mint-ink: #2aa198;
@@ -32,9 +33,6 @@
 }
 .rc-flow-frame[data-undo] .eu-flow .eu-flow-packet[data-dir="rev"] { animation-name: eu-flow-packet; }
 
-@media (max-width: 600px) {
-  .rc-flow-frame { height: 240px; }
-}
 
 /* Only the text inside a border stays (the tags on the stacks, the listings
    in their boxes): no stack names (DMAsys, SYNCsys, KRsys), MAIN banner,

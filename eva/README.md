@@ -36,8 +36,8 @@ topographic map with Three.js, only once 3D is chosen).
 - `src/scope.tsx` is the Soma page's scope: EVA-UI's `sync/scope.tsx`
   (unchanged, on the same model) with three channels of the "contact"
   preset (inside the limit while drifting), cycling
-  1 s LOCKED, 2 s DRIFTING, 3 s LOST, and again; full width at half
-  EVA-UI's height (stretched), with no caption, unit, phase scale, alarm
+  1 s LOCKED, 2 s DRIFTING, 3 s LOST, and again; stretched to the shared
+  shape (below), with no caption, unit, phase scale, alarm
   plate or frame.
 - `src/connectors.tsx` is the browser page's connector wall: EVA-UI's
   `connectors.tsx` (with `evangelion-connectors.css`, both unchanged) on
@@ -62,6 +62,11 @@ topographic map with Three.js, only once 3D is chosen).
   `src/skeleton.woff`, built by `scripts/skeleton-font.py`.
   `src/flow.css` gives it the site's palette, cells falling to the
   solo5-mac page's green rather than red.
+- Every page's animation has the browser page's connector wall's shape:
+  full content width, 1070 x 260 (`aspect-ratio` in each page's CSS). The
+  level bars' segments share the height; the strips, like the scope,
+  stretch their drawing to it, lines keeping their width and the strips'
+  text scaled back (`src/strips.tsx`); the logic flow spreads to it.
 - `vite.pages.config.ts` builds those six apart from the maps, into
   `../js/eva/eva-levels.*`, `eva-strips.*`, `eva-wave.*`, `eva-scope.*`,
   `eva-connectors.*` and `eva-flow.*` with a shared React chunk (`eva-pages-*`), so those pages don't load the maps.

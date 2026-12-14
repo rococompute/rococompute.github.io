@@ -11,7 +11,12 @@
   /* the disks below the threshold: the home page's green */
   --eu-alert: #859900;
   margin: 1.5em 0;
+  aspect-ratio: 1070 / 260;
 }
+/* the bars fill that height: the plot takes it, each disk's segments share it */
+.rc-levels .eu-mtr-lb { height: 100%; }
+.rc-levels .eu-mtr-lb-plot { flex: 1; min-height: 0; }
+.rc-levels .eu-life-segs { height: 100%; grid-auto-rows: 1fr; }
 
 /* the threshold line slides to each new level; the disks change colour with it */
 .rc-levels .eu-safety-line { transition: bottom 0.6s ease-in-out; }
@@ -28,7 +33,7 @@
 /* the threshold line in the site's dimmer grey (styles.css's code text) */
 .rc-levels .eu-safety-line { position: absolute; inset-inline: -4px; height: 2px; background: #839496; }
 .rc-levels .eu-life-segs { display: grid; gap: 3px; width: 100%; }
-.rc-levels .eu-life-seg { height: 10px; background: #160a0a; }
+.rc-levels .eu-life-seg { min-height: 0; background: #160a0a; }
 .rc-levels .eu-life-seg[data-lit="true"] { background: var(--eu-mint); }
 .rc-levels .eu-life-seg[data-lit="true"][data-bad="true"] { background: var(--eu-alert); }
 .rc-levels .eu-life-lbl { font: 700 11px/1 var(--eva-telop), sans-serif; color: var(--eu-muted); }

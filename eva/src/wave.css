@@ -5,7 +5,7 @@
    body-text grey, on the page background. The canvas reads these. */
 .rc-wave {
   margin: 1.5em 0;
-  height: 200px;
+  aspect-ratio: 1070 / 260;
 }
 .rc-wave .eu-wf {
   --wf-bg: transparent;

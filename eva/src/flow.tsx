@@ -156,6 +156,9 @@ function AgoraFlow() {
         fitViewOptions={FIT}
         interactive={false}
         phoneFit={false}
+        // on a phone the whole graph needs about 0.1 of its size, below
+        // EvaFlow's 0.2 floor
+        minZoom={0.05}
         height="100%"
         proOptions={{ hideAttribution: true }}
       />

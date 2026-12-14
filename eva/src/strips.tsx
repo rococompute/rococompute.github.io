@@ -7,7 +7,7 @@
 // of phase (red, not orange drift) for 1 s it switches back to LOCKED; and
 // so on. With reduced motion
 // the model draws still frames, so it stays LOCKED.
-import { StrictMode, useEffect, useState } from "react";
+import { StrictMode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { EvaOffsetStrips } from "./components/evangelion/sync/offset-strips";
 import { syncPreset, useSyncModel, type SyncScenario } from "./components/evangelion/sync/model";
@@ -42,15 +42,38 @@ function PantheonStrips() {
     }
   }, [scenario, red, allGreen]);
 
+  // the drawing stretches to the box src/strips.css shapes, and its text is
+  // scaled back to its own proportions; again whenever it redraws (its
+  // layout changes on narrow screens) or the box resizes
+  const box = useRef<HTMLDivElement>(null);
+  const unsquash = () => {
+    const el = box.current;
+    const svg = el?.querySelector("svg");
+    const vb = svg?.viewBox.baseVal;
+    if (!el || !svg || !vb?.width || !vb.height) return;
+    svg.setAttribute("preserveAspectRatio", "none");
+    const { width, height } = el.getBoundingClientRect();
+    if (!width || !height) return;
+    el.style.setProperty("--rc-unsquash", String(width / vb.width / (height / vb.height)));
+  };
+  useLayoutEffect(unsquash);
+  useEffect(() => {
+    const ro = new ResizeObserver(unsquash);
+    if (box.current) ro.observe(box.current);
+    return () => ro.disconnect();
+  }, []);
+
   return (
-    <EvaOffsetStrips
-      model={model}
-      caption={null}
-      unit={null}
-      showLabels={false}
-      showTags={false}
-      ariaLabel="Three streams' offsets over the last 12 seconds, cycling between locked and lost"
-    />
+    <div ref={box} style={{ height: "100%" }}>
+      <EvaOffsetStrips
+        model={model}
+        caption={null}
+        unit={null}
+        showLabels={false}
+        showTags={false}
+        ariaLabel="Three streams' offsets over the last 12 seconds, cycling between locked and lost"
+      />
+    </div>
   );
 }
 
