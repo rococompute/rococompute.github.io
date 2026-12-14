@@ -41,7 +41,7 @@ const system: EvaSystemMapData = {
   center: "hub",
   nodes,
   links,
-  groups: PROJECTS.map((p, i) => ({ id: p.id, label: ROLES[p.id], code: `R${i + 1}` })),
+  groups: PROJECTS.map((p) => ({ id: p.id, label: ROLES[p.id] })),
 };
 
 export default function SystemMapView() {
