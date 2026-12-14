@@ -79,11 +79,18 @@
   flex: none;
   width: 14px;
   height: 14px;
-  color: var(--tm-mint);
+  color: var(--rc-tone);
 }
 
-/* The name and icon take the colour the coordinate line had (mint). */
-.rc-maps .eu-tm-callout-name { color: var(--tm-mint); }
+/* The name and icon take the marker's colour (TOPO_SKIN.original's tones). */
+.rc-maps .eu-tm-callout { --rc-tone: #2aa198; }
+.rc-maps .eu-tm-callout[data-tone="blue"] { --rc-tone: #268bd2; }
+.rc-maps .eu-tm-callout[data-tone="mint"] { --rc-tone: #2aa198; }
+.rc-maps .eu-tm-callout[data-tone="yellow"] { --rc-tone: #b58900; }
+.rc-maps .eu-tm-callout[data-tone="orange"] { --rc-tone: #cb4b16; }
+.rc-maps .eu-tm-callout[data-tone="violet"] { --rc-tone: #6c71c4; }
+.rc-maps .eu-tm-callout[data-tone="magenta"] { --rc-tone: #d33682; }
+.rc-maps .eu-tm-callout-name { color: var(--rc-tone); }
 
 /* A pinned card links to the project's page: an arrow where PINNED was. */
 .rc-maps .eu-tm-callout[data-link] { pointer-events: auto; }
