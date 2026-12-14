@@ -1,0 +1,42 @@
+/* EVA-UI's connector wall in the site's palette (styles.css, Solarized) and
+   DepartureMono, as src/sync.css does for the sync parts: mint seated, red
+   severed, orange tabs, yellow wiring and labels, on the page background. */
+.rc-connectors {
+  --eva-telop: "DepartureMono";
+  --eva-mono: "DepartureMono";
+  margin: 1.5em 0;
+}
+.rc-connectors .eu-cb-wrap {
+  background: transparent;
+  scrollbar-color: #586e75 transparent;
+}
+.rc-connectors .eu-cb {
+  --cb-on: #2aa198;
+  --cb-off: #dc322f;
+  --cb-tab: #cb4b16;
+  --cb-trace: #b58900;
+  --cb-trace-red: #dc322f;
+  --cb-text: #cb4b16;
+  --cb-plate: #dc322f;
+}
+
+
+/* Half EVA-UI's height: the whole wall fits the content width (no sideways
+   scrolling), with 10 units to spare so its first column, which EVA-UI
+   starts a little left of its edge, is whole; and only a band of it --rc-h
+   units tall, from --rc-top down, is shown. src/connectors.tsx hides the
+   connectors the band's edges would cut. */
+.rc-connectors { --rc-top: 200; --rc-h: 260; }
+.rc-connectors .eu-cb-wrap { overflow: hidden; cursor: default; }
+.rc-connectors .eu-cb-track { width: 100%; }
+.rc-connectors .eu-cb { width: calc(100% / 1.07); aspect-ratio: 1000 / var(--rc-h); }
+.rc-connectors .eu-cb-wall { left: 0.8cqw; top: calc(var(--rc-top) * -0.1cqw); }
+
+/* the trace from the fifth column's last row under the third column from the
+   right, ending in a short tick down (where EVA-UI put a caption) */
+.rc-connectors .eu-cb-trace[d="M718 368 H866 V370"] { display: none; }
+
+/* the wires out of the right of the flat pair at the foot of the fifth
+   column from the left, with their nodes */
+.rc-connectors .eu-cb-trace:is([d="M530 407 H548 V437 H580"], [d="M530 443 H548 V458 H580"]),
+.rc-connectors .eu-cb-node:is([x="545.5"][y="404.5"], [x="545.5"][y="440.5"]) { display: none; }

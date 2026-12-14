@@ -39,12 +39,19 @@ topographic map with Three.js, only once 3D is chosen).
   1 s LOCKED, 2 s DRIFTING, 3 s LOST, and again; full width at half
   EVA-UI's height (stretched), with no caption, unit, phase scale, alarm
   plate or frame.
+- `src/connectors.tsx` is the browser page's connector wall: EVA-UI's
+  `connectors.tsx` (with `evangelion-connectors.css`, both unchanged) on
+  its docs demo's ALL SEATED setting, the seating sweep replaying in a
+  loop, with no labels, BORDER-LINE plate or red leads; `src/connectors.css`
+  gives it the site's palette and shows only the lower half of the wall,
+  fitted to the content width, with the connectors its edges would cut
+  hidden, and the traces and nodes that then lead nowhere.
 - `src/wave.tsx` is the Kykeon page's waveform: EVA-UI's `waveform.tsx`
   (with `evangelion-waveform.css`, both unchanged) bare, full width, at
   phase 0. `src/wave.css` gives it the site's palette.
-- `vite.pages.config.ts` builds those four apart from the maps, into
-  `../js/eva/eva-levels.*`, `eva-strips.*`, `eva-wave.*` and `eva-scope.*`
-  with a shared React chunk (`eva-pages-*`), so those pages don't load the maps.
+- `vite.pages.config.ts` builds those five apart from the maps, into
+  `../js/eva/eva-levels.*`, `eva-strips.*`, `eva-wave.*`, `eva-scope.*`
+  and `eva-connectors.*` with a shared React chunk (`eva-pages-*`), so those pages don't load the maps.
 - `src/site.css` sets EVA-UI's colour and font variables to the site's
   palette and DepartureMono.
 - `src/components/evangelion/` is EVA-UI's source as its shadcn registry
