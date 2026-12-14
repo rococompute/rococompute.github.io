@@ -93,7 +93,10 @@ topographic map with Three.js, only once 3D is chosen).
   that long after the pointer leaves the marker, and while the pointer is
   on the card (the page uses 1 s); with the pointer on a card, its marker
   shows as pinned (marker, card and link), so the card highlights and a
-  click follows its link without the marker clicked first. Its `markerTone` draws every marker in
+  click follows its link without the marker clicked first. A marker out of
+  sight (behind the camera, off the stage, or behind the terrain, found
+  by marching the sight line over the heightfield) takes no hover or
+  click. Its `markerTone` draws every marker in
   one tone without rebuilding the terrain: switching to 2D, the markers
   turn blue and `src/flight.ts` moves their cards onto the 2D map's
   nodes before the rest of it fades in; switching to 3D runs that

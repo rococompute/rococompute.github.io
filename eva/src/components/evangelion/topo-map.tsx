@@ -3492,6 +3492,29 @@ export function EvaTopoMap({
       };
     };
 
+    // rococompute.github.io: whether terrain stands between the camera and
+    // a point (a marker's top), marching the sight line over the heightfield
+    const sight = new THREE.Vector3();
+    const hiddenByTerrain = (
+      point: THREE.Vector3,
+      surf: ResolvedSurface,
+      hw: number,
+      hd: number,
+      rel: number,
+    ) => {
+      if (surf.isFlat) return false;
+      const from = camera.position;
+      const STEPS = 48;
+      // stop short of the marker, so the ground it stands on doesn't count
+      for (let i = 1; i < STEPS - 1; i++) {
+        sight.lerpVectors(from, point, i / STEPS);
+        if (Math.abs(sight.x) > hw || Math.abs(sight.z) > hd) continue;
+        const ground = surf.normAt(sight.x / hw, sight.z / hd) * RELIEF_UNIT * rel;
+        if (sight.y < ground - 0.01) return true;
+      }
+      return false;
+    };
+
     const tick = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) return;
@@ -3680,7 +3703,18 @@ export function EvaTopoMap({
             const spY = evalSpikesAt(anchor.wx, anchor.wz, curSpikes, sa.blend);
             projectVec.set(anchor.wx, anchor.terrainY + spY + anchor.altOff, anchor.wz);
             const pt = projectToScreen(projectVec);
-            const nextState = pt.inFront
+            // rococompute.github.io: a marker out of sight (behind the
+            // camera, off the stage, or behind the terrain) takes no hover
+            // or click
+            // (on the stage while any of its 34 px target is)
+            const seen =
+              pt.inFront &&
+              pt.x >= -17 &&
+              pt.x <= w + 17 &&
+              pt.y >= -17 &&
+              pt.y <= h + 17 &&
+              !hiddenByTerrain(projectVec, surfNow, hwNow, hdNow, relNow);
+            const nextState = seen
               ? `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) translate(-50%, -50%)`
               : "0";
             if (pt.inFront && id === tipId) selScreen = { x: pt.x, y: pt.y };
@@ -3688,8 +3722,10 @@ export function EvaTopoMap({
               lastMarkerStyles.set(id, nextState);
               if (nextState === "0") {
                 btn.style.opacity = "0";
+                btn.style.pointerEvents = "none";
               } else {
                 btn.style.opacity = "1";
+                btn.style.removeProperty("pointer-events");
                 btn.style.transform = nextState;
               }
             }
