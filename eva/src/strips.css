@@ -1,0 +1,30 @@
+/* EVA-UI's offset strips in the site's palette (styles.css, Solarized) and
+   DepartureMono, as src/levels.css does for the level bars: green frame,
+   body-text ink, mint lock band and tags, yellow traces, orange drift, red
+   out of phase. */
+.rc-strips {
+  --eva-telop: "DepartureMono";
+  --eva-mono: "DepartureMono";
+  --eva-display: "DepartureMono";
+  margin: 1.5em 0;
+}
+.rc-strips .eu-sync-part {
+  --sy-frame: #859900;
+  --sy-frame-soft: rgba(133, 153, 0, 0.34);
+  --sy-grid: rgba(133, 153, 0, 0.2);
+  --sy-ink: #93a1a1;
+  --sy-muted: #839496;
+  --sy-bg: #24272d;
+  --sy-ref: #93a1a1;
+  --sy-lock: #b58900;
+  --sy-drift: #cb4b16;
+  --sy-out: #dc322f;
+  --sy-out-ink: #24272d;
+  --sy-mint: #2aa198;
+  --sy-band: rgba(42, 161, 152, 0.1);
+  --sy-band-edge: rgba(42, 161, 152, 0.55);
+}
+
+/* Narrow screens: the site font is wider than EVA-UI's condensed one, so in
+   the compact layout the values would touch the strips. */
+.rc-strips .eu-sync-strips[data-compact] .eu-sync-val { font-size: 12px; }

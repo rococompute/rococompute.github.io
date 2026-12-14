@@ -21,13 +21,21 @@ topographic map with Three.js, only once 3D is chosen).
   changes to `system-map.tsx` below are currently unseen.
 - `src/levels.tsx` is the solo5-mac page's level bars: EVA-UI's
   `level-bars.tsx` (with `progress.tsx` and `evangelion-meter.css`, which
-  it uses, both unchanged) drawn as EVA-UI's docs example (five disks
-  and a threshold line, full width, no box, heading or labels), the threshold moving each second to
-  F(8 + N) mod 100 percent (21, 34, 55, ...), N the seconds since the
-  page loaded. `vite.levels.config.ts` builds
-  it on its own into `../js/eva/eva-levels.js` and `eva-levels.css`, so
-  the solo5-mac page doesn't load the maps; `src/levels.css` gives it the
-  site's palette and the few base EVA-UI rules it needs.
+  it uses, both unchanged) drawn as EVA-UI's docs example (five disks and
+  a threshold line, full width, no box, heading or labels), the threshold
+  moving each second to F(8 + N) mod 100 percent (21, 34, 55, ...), N the
+  seconds since the page loaded. `src/levels.css` gives it the site's
+  palette and the few base EVA-UI rules it needs.
+- `src/strips.tsx` is the Pantheon page's offset strips: EVA-UI's
+  `sync/offset-strips.tsx` and `sync/model.ts` (with
+  `evangelion-sync.css`, all unchanged) with the docs demo's three
+  channels (no caption, scale note, channel labels or state tags),
+  cycling on their own: LOCKED until all three have been green
+  for 0.5 s, then LOST until at least two have been red for 1 s, and
+  again. `src/strips.css` gives it the site's palette.
+- `vite.pages.config.ts` builds those two apart from the maps, into
+  `../js/eva/eva-levels.*` and `eva-strips.*` with a shared React chunk
+  (`eva-pages-*`), so those pages don't load the maps.
 - `src/site.css` sets EVA-UI's colour and font variables to the site's
   palette and DepartureMono.
 - `src/components/evangelion/` is EVA-UI's source as its shadcn registry

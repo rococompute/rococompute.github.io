@@ -4,7 +4,7 @@
   "description": "EVA-UI's System Map and Topographic Map for the home page's Projects section, built into ../js/eva",
   "type": "module",
   "scripts": {
-    "build": "vite build && vite build -c vite.levels.config.ts"
+    "build": "vite build && vite build -c vite.pages.config.ts"
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.24",
