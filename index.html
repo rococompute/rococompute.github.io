@@ -48,11 +48,6 @@
          the maps under the header take the rest of it. */
       #content { height: calc(100dvh - 16px); justify-content: flex-start; }
 
-      /* Wider than a tablet: the content takes 80% of the screen. */
-      @media (min-width: 1025px) {
-          #content { max-width: 80vw; }
-      }
-
       .home-header h1 {
           font-size: min(2em, 9vw);
       }
@@ -334,9 +329,8 @@
       }
 
       /* Phones: a tighter header so title and icons fit 320 px without
-         scrolling sideways. */
+         scrolling sideways (styles.css narrows the side padding too). */
       @media (max-width: 500px) {
-          #content { padding-inline: 16px; }
           .home-header { column-gap: 0.5em; }
           .home-header h1 { font-size: min(2em, 8vw); }
           .github-link,

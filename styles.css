@@ -40,6 +40,20 @@ a:hover {
     padding-inline: 25px;
 }
 
+/* Wider than a tablet, the content takes 80% of the screen. */
+@media (min-width: 1025px) {
+    #content {
+        max-width: 80vw;
+    }
+}
+
+/* Phones: narrower side padding. */
+@media (max-width: 500px) {
+    #content {
+        padding-inline: 16px;
+    }
+}
+
 #content > ul {
     padding-inline-start: 0;
     list-style-position: inside;
