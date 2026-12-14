@@ -6,7 +6,7 @@
 // moves: each second it goes to F(8 + N) mod 100 percent, N the whole
 // seconds since the page loaded (21, 34, 55, 89, 44, ...), and the disks
 // below it turn the site's green (EVA-UI's red there); the line is the
-// page's text colour. src/levels.css sets the colours and slides the line
+// site's dimmer grey. src/levels.css sets the colours and slides the line
 // between levels.
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
