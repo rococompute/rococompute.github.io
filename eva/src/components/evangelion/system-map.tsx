@@ -66,6 +66,8 @@ export interface SystemMapNode {
   value?: string;
   /** extra lines for the file block when the node is selected */
   meta?: string[];
+  /** rococompute.github.io: a link the file block offers under the meta lines when the node is selected */
+  href?: string;
 }
 
 export interface SystemMapLink {
@@ -651,7 +653,7 @@ export function EvaSystemMap({
   }, [links, byId, L.bar]);
 
   const selNode = sel ? nodes.find((n) => n.id === sel) : undefined;
-  const fileLines: { k: string; text: string; strong?: boolean }[] = [];
+  const fileLines: { k: string; text: string; strong?: boolean; href?: string }[] = [];
   if (selNode) {
     // rococompute.github.io: the node's name alone, without "NODE : ", and no
     // KIND or STATUS lines.
@@ -659,6 +661,7 @@ export function EvaSystemMap({
     if (selNode.verdict) fileLines.push({ k: "v", text: `VERDICT : ${VERDICT_EN[selNode.verdict]}` });
     if (selNode.value) fileLines.push({ k: "val", text: `VALUE : ${selNode.value}` });
     (selNode.meta ?? []).forEach((m, i) => fileLines.push({ k: `m${i}`, text: m }));
+    if (selNode.href) fileLines.push({ k: "href", text: "CLICK HERE TO LEARN MORE", href: selNode.href });
   } else {
     if (plate?.code) fileLines.push({ k: "c", text: `CODE : ${plate.code}`, strong: true });
     (plate?.lines ?? []).forEach((m, i) => fileLines.push({ k: `l${i}`, text: m }));
@@ -931,7 +934,8 @@ export function EvaSystemMap({
 
         {/* file block */}
         <g className="eu-sm-file" data-selected={selNode ? "" : undefined}>
-          {shownLines.map((l, i) => (
+          {shownLines.map((l, i) => {
+            const line = (
             <text
               key={l.k}
               x={f1(L.file.x)}
@@ -941,7 +945,15 @@ export function EvaSystemMap({
             >
               {fit(l.text, L.file.width, i === 0 ? L.file.fs * 1.45 : L.file.fs, 0.55)}
             </text>
-          ))}
+            );
+            return l.href ? (
+              <a key={l.k} href={l.href} className="eu-sm-file-link">
+                {line}
+              </a>
+            ) : (
+              line
+            );
+          })}
         </g>
 
         {/* title and result */}

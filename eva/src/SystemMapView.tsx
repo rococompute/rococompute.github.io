@@ -30,6 +30,7 @@ PROJECTS.forEach((p) => {
     hub: true,
     status: "ok",
     meta: [p.tagline.toUpperCase()],
+    href: p.page,
   });
   links.push({ from: "hub", to: p.id, weight: 3 });
 });

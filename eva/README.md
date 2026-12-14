@@ -20,4 +20,5 @@ topographic map with Three.js, only once 3D is chosen).
   changes: `TOPO_SKIN.original` in `topo-map.tsx` carries the site's
   palette, as the canvas can't read CSS variables; and `system-map.tsx`'s
   corner block reads a clicked node as its name alone, without "NODE : "
-  or the KIND and STATUS lines.
+  or the KIND and STATUS lines, and links a node's optional `href` under
+  it as CLICK HERE TO LEARN MORE.

@@ -52,3 +52,12 @@
   padding: 1em 0;
   color: #839496;
 }
+
+/* The 2D map's "click here to learn more" link: white like the page's links. */
+.rc-maps .eu-sm-file-link text {
+  fill: #ffffff;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.rc-maps .eu-sm-file-link:hover text { fill: #859900; }
+.rc-maps .eu-sm-file-link:focus-visible { outline: 1px solid #859900; }
