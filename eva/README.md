@@ -16,6 +16,8 @@ topographic map with Three.js, only once 3D is chosen).
 - `src/site.css` sets EVA-UI's colour and font variables to the site's
   palette and DepartureMono.
 - `src/components/evangelion/` is EVA-UI's source as its shadcn registry
-  ships it (https://www.ff.bio/ui/evangelion, MIT License). The one
-  change: `TOPO_SKIN.original` in `topo-map.tsx` carries the site's
-  palette, as the canvas can't read CSS variables.
+  ships it (https://www.ff.bio/ui/evangelion, MIT License), with two
+  changes: `TOPO_SKIN.original` in `topo-map.tsx` carries the site's
+  palette, as the canvas can't read CSS variables; and `system-map.tsx`'s
+  corner block reads a clicked node as its name alone, without "NODE : "
+  or the KIND and STATUS lines.

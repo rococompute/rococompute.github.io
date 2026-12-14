@@ -653,9 +653,9 @@ export function EvaSystemMap({
   const selNode = sel ? nodes.find((n) => n.id === sel) : undefined;
   const fileLines: { k: string; text: string; strong?: boolean }[] = [];
   if (selNode) {
-    fileLines.push({ k: "n", text: `NODE : ${nameOf(selNode)}`, strong: true });
-    if (selNode.kind) fileLines.push({ k: "k", text: `KIND : ${selNode.kind.toUpperCase()}` });
-    fileLines.push({ k: "s", text: `STATUS : ${STATUS_WORD[selNode.status ?? "ok"]}` });
+    // rococompute.github.io: the node's name alone, without "NODE : ", and no
+    // KIND or STATUS lines.
+    fileLines.push({ k: "n", text: nameOf(selNode), strong: true });
     if (selNode.verdict) fileLines.push({ k: "v", text: `VERDICT : ${VERDICT_EN[selNode.verdict]}` });
     if (selNode.value) fileLines.push({ k: "val", text: `VALUE : ${selNode.value}` });
     (selNode.meta ?? []).forEach((m, i) => fileLines.push({ k: `m${i}`, text: m }));
