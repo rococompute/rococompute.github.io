@@ -10,7 +10,7 @@
 // JavaScript or with reduced motion. Load it at the top of <body>, without
 // defer, so the field is up before the page draws. A click or key skips it.
 (() => {
-  const DURATION = 6; // seconds for the front to cover the page
+  const DURATION = 4; // seconds for the front to cover the page
   const HOLD = 0.4; // seconds the covered field stays before fading
   const FADE = 500; // milliseconds of fade, as in .hex-loader
   const LABEL = { title: "SWARMING", subtitle: "PROGRESS" };
