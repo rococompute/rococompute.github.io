@@ -1,0 +1,67 @@
+/* The solo5-mac page's stack (src/stack.tsx): EVA-UI's area chart as
+   blocks, as the page's stack diagram draws them. Each layer in its
+   project's colour (src/projects.ts's tones, styles.css's Solarized), solid;
+   the chart's lines in the page's background, as the gaps between layers;
+   labels in DepartureMono in the background colour, like the home page's 2D
+   nodes. No card, grid, ticks, tooltip or cursor. */
+@import "./components/evangelion/styles/evangelion-area-chart.css";
+
+.rc-stack {
+  margin: 1.5em 0;
+  aspect-ratio: 1070 / 260;
+}
+.rc-stack-box {
+  position: relative;
+  height: 100%;
+}
+
+.rc-stack .eu-ac {
+  --ac-fill: 1;
+  --ac-line-w: 6px;
+  --ac-glow: none;
+  padding: 0;
+  gap: 0;
+  background: none;
+  border: 0;
+}
+/* the plot set out over the chart's padding (src/stack.tsx's PAD, and 8 px
+   each side), so the drawing fills the box */
+.rc-stack .eu-ac-plot {
+  width: calc(100% + 16px);
+  margin: -10px -8px -26px;
+}
+.rc-stack .eu-ac-plot svg { pointer-events: none; }
+.rc-stack :is(.eu-ac-grid, .eu-ac-tick, .eu-ac-cursor, .eu-ac-tip) { display: none; }
+/* each later layer covers the top half of the line under it: 3 px gaps */
+.rc-stack .eu-ac-line { stroke: #24272d; }
+
+/* the series, bottom to top (src/stack.tsx's LAYERS) */
+.rc-stack .eu-ac-series:nth-of-type(1) { --tone: #b58900; } /* solo5-mac */
+.rc-stack .eu-ac-series:nth-of-type(2) { --tone: #d33682; } /* Soma */
+.rc-stack .eu-ac-series:nth-of-type(3) { --tone: #6c71c4; } /* Browser */
+.rc-stack .eu-ac-series:nth-of-type(4) { --tone: #2aa198; } /* Kykeon */
+.rc-stack .eu-ac-series:nth-of-type(5) { --tone: #cb4b16; } /* Pantheon */
+.rc-stack .eu-ac-series:nth-of-type(6) { --tone: #268bd2; } /* Agora */
+
+.rc-stack-over {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* the bars between the middle layer's thirds, as wide as the gaps */
+.rc-stack-split {
+  position: absolute;
+  width: 3px;
+  margin-left: -1.5px;
+  background: #24272d;
+}
+.rc-stack-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  white-space: nowrap;
+  font: clamp(10px, 1.4vw, 15px) / 1 "DepartureMono", monospace;
+  color: #24272d;
+}

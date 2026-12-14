@@ -26,6 +26,18 @@ topographic map with Three.js, only once 3D is chosen).
   moving each second to F(8 + N) mod 100 percent (21, 34, 55, ...), N the
   seconds since the page loaded. `src/levels.css` gives it the site's
   palette and the few base EVA-UI rules it needs.
+- `src/stack.tsx` is the solo5-mac page's stack, at the top of the page
+  (its level bars are at the bottom): EVA-UI's `area-chart.tsx` (with
+  `evangelion-area-chart.css`, both unchanged) stacked and expanded, drawn
+  as the page's diagram of VMs, containers and unikernels draws a stack:
+  solo5-mac, then Soma, then Browser, Kykeon and Pantheon in thirds, then
+  Agora, each in its project's colour and labelled, their thicknesses
+  swelling and thinning as they drift. The middle layer is three series,
+  each nonzero over its own third, sampled every pixel so the step between
+  them stands upright under a bar laid over it with the labels.
+  `src/stack.css` gives it the site's palette, solid, the chart's lines in
+  the page background as the gaps, without its card, grid, ticks or
+  tooltip.
 - `src/strips.tsx` is the Pantheon page's offset strips: EVA-UI's
   `sync/offset-strips.tsx` and `sync/model.ts` (with
   `evangelion-sync.css`, all unchanged) with the docs demo's three
@@ -67,9 +79,9 @@ topographic map with Three.js, only once 3D is chosen).
   level bars' segments share the height; the strips, like the scope,
   stretch their drawing to it, lines keeping their width and the strips'
   text scaled back (`src/strips.tsx`); the logic flow spreads to it.
-- `vite.pages.config.ts` builds those six apart from the maps, into
-  `../js/eva/eva-levels.*`, `eva-strips.*`, `eva-wave.*`, `eva-scope.*`,
-  `eva-connectors.*` and `eva-flow.*` with a shared React chunk (`eva-pages-*`), so those pages don't load the maps.
+- `vite.pages.config.ts` builds those seven apart from the maps, into
+  `../js/eva/eva-levels.*`, `eva-stack.*`, `eva-strips.*`, `eva-wave.*`,
+  `eva-scope.*`, `eva-connectors.*` and `eva-flow.*` with a shared React chunk (`eva-pages-*`), so those pages don't load the maps.
 - `src/site.css` sets EVA-UI's colour and font variables to the site's
   palette and DepartureMono.
 - `src/components/evangelion/` is EVA-UI's source as its shadcn registry

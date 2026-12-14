@@ -9,6 +9,8 @@
     <script src="/js/section-links.js" defer></script>
     <link rel="stylesheet" href="/js/eva/eva-levels.css" />
     <script type="module" src="/js/eva/eva-levels.js"></script>
+    <link rel="stylesheet" href="/js/eva/eva-stack.css" />
+    <script type="module" src="/js/eva/eva-stack.js"></script>
     <style>
       .page-header {
           display: grid;
@@ -47,6 +49,7 @@
           <span class="ph ph-github-logo" aria-hidden="true"></span>
         </a>
       </header>
+      <div id="stack" class="rc-stack"></div>
       <h2 id="tldr"><a class="section-link" href="#tldr">TLDR</a></h2>
       <p>In order to leverage <a href="https://mirage.io/">MirageOS</a> unikernels, some changes were needed to <a href="https://github.com/Solo5/solo5">Solo5</a> (a secure environment for running unikernels) to work on an ARM-based Macbook. The rest of this page explains what and why unikernels as well as how it ties into the <a href="/">Rococompute</a> stack.</p>
       <h2 id="unikernels"><a class="section-link" href="#unikernels">Unikernels</a></h2>
