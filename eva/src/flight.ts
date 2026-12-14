@@ -22,7 +22,7 @@ import { ICONS } from "./icons";
 import { PROJECTS } from "./projects";
 
 // The timeline, in milliseconds from the 3D map
-const CARDS_IN = 350; // markers blue, without the cards, until here
+const CARDS_IN = 350; // markers blue, without the cards, until here (525 ms heading for 3D)
 const CARDS_ON = 500; // the cards fully shown
 const OUT = 1000; // the 3D map starts fading
 const FLY = 1350; // the 3D map gone; the cards set off
@@ -291,7 +291,10 @@ export function startFlight(target: View, done: (view: View) => void): Flight {
   const tick = (now: number) => {
     const dt = Math.min(100, now - last);
     last = now;
-    let next = t + dir * dt;
+    // heading for 3D, the markers stay blue (cards gone) half as long again
+    // before their colours come back
+    const rate = dir < 0 && t <= CARDS_IN ? 1 / 1.5 : 1;
+    let next = t + dir * dt * rate;
     // the cards fly only to a map that is up: the 2D map's nodes, or the
     // 3D map's markers on their terrain (waiting for it, up to a point)
     if (dir > 0 && t <= FLY && next > FLY && !ready2d()) next = FLY;
