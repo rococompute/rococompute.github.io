@@ -3,10 +3,11 @@
 // dressed" example draws them (five disks and a threshold line), across
 // the page's width and without its box, heading, threshold label or disk
 // labels (those stay as the disks' accessible names), except the threshold
-// moves: each second it goes to F(N) mod 100 percent, N the whole seconds
-// since the page loaded, and the disks below it turn the site's green
-// (EVA-UI's red there); the line is the page's text colour. src/levels.css
-// sets the colours and slides the line between levels.
+// moves: each second it goes to F(8 + N) mod 100 percent, N the whole
+// seconds since the page loaded (21, 34, 55, 89, 44, ...), and the disks
+// below it turn the site's green (EVA-UI's red there); the line is the
+// page's text colour. src/levels.css sets the colours and slides the line
+// between levels.
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { EvaLevelBars } from "./components/evangelion/level-bars";
@@ -14,6 +15,8 @@ import "./levels.css";
 
 // the example's five disks
 const DISKS = [86, 34, 44, 72, 92];
+// the sequence starts at F(8) = 21, then 34, 55, 89, 144 (44), ...
+const FIRST = 8;
 
 /** F(n) mod 100. The sequence mod 100 repeats every 300 terms (its Pisano
  *  period), so this never needs more than 300 steps or big numbers. */
@@ -39,13 +42,14 @@ function FibLevels() {
     return () => clearTimeout(timer);
   }, [start]);
 
-  const level = fibMod100(n);
+  const k = FIRST + n;
+  const level = fibMod100(k);
   return (
     <EvaLevelBars
       columns={DISKS.map((value, i) => ({ key: String(i), label: `DISK ${i + 1}`, value }))}
       threshold={level}
       labels={false}
-      aria-label={`Disk levels against a threshold of ${level}%, Fibonacci number ${n} mod 100`}
+      aria-label={`Disk levels against a threshold of ${level}%, Fibonacci number ${k} mod 100`}
     />
   );
 }

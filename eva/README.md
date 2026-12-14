@@ -23,7 +23,8 @@ topographic map with Three.js, only once 3D is chosen).
   `level-bars.tsx` (with `progress.tsx` and `evangelion-meter.css`, which
   it uses, both unchanged) drawn as EVA-UI's docs example (five disks
   and a threshold line, full width, no box, heading or labels), the threshold moving each second to
-  F(N) mod 100 percent, N the seconds since the page loaded. `vite.levels.config.ts` builds
+  F(8 + N) mod 100 percent (21, 34, 55, ...), N the seconds since the
+  page loaded. `vite.levels.config.ts` builds
   it on its own into `../js/eva/eva-levels.js` and `eva-levels.css`, so
   the solo5-mac page doesn't load the maps; `src/levels.css` gives it the
   site's palette and the few base EVA-UI rules it needs.
