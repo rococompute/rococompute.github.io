@@ -6,14 +6,15 @@
 // Caution bands run above and below the field, and a plate near the bottom
 // carries the label, its last line counting the share of the page covered.
 //
-// When the page opens on the 3D map, the field then waits for the map's
+// When the page opens on the 3D map (the home page), the field then waits for the map's
 // markers (window.rcMarkers, from eva/src/main.tsx): the cell nearest each
 // marker that can be seen takes the marker's colour, and as the field fades
 // those cells glide and shrink into their markers.
 //
-// The script makes its own overlay, so the page shows as usual without
-// JavaScript or with reduced motion. Load it at the top of <body>, without
-// defer, so the field is up before the page draws. A click or key skips it.
+// Every page has it (styles.css styles it). The script makes its own
+// overlay, so the page shows as usual without JavaScript or with reduced
+// motion. Load it at the top of <body>, without defer, so the field is up
+// before the page draws. A click or key skips it.
 //
 // While it covers the page, <html data-loading> is set; when it starts to
 // fade, that goes and an "rc-loaded" event fires on window (index.html's
@@ -38,9 +39,11 @@
   };
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  // back from a project page's title, its move back plays instead
-  // (js/to-project.js, html[data-returning])
-  if (document.documentElement.hasAttribute("data-returning")) return;
+  // the moves between the home page and a project page's title play
+  // instead: back home (js/to-project.js, html[data-returning]), or into
+  // the project page (js/project-page.js, html[data-arriving])
+  const root = document.documentElement;
+  if (root.hasAttribute("data-returning") || root.hasAttribute("data-arriving")) return;
 
   const element = (tag, className, text) => {
     const e = document.createElement(tag);
