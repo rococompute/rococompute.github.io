@@ -332,6 +332,16 @@
           font-size: clamp(11px, 1.5vw, 14px);
           font-variant-numeric: tabular-nums;
       }
+
+      /* Phones: a tighter header so title and icons fit 320 px without
+         scrolling sideways. */
+      @media (max-width: 500px) {
+          #content { padding-inline: 16px; }
+          .home-header { column-gap: 0.5em; }
+          .home-header h1 { font-size: min(2em, 8vw); }
+          .github-link,
+          .info-toggle { width: 38px; height: 38px; font-size: 26px; }
+      }
     </style>
   </head>
   <body>

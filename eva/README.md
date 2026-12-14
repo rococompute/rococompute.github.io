@@ -38,5 +38,8 @@ topographic map with Three.js, only once 3D is chosen).
   the view and zoom buttons into instead of over the map (the page puts
   them in its header). The 3D view button reads ABOVE, and there is no TOP
   button.
+- `system-map.tsx` also takes `groupAt`: fixed centres for the clusters
+  layout's groups, which the 2D map uses at 500 px and narrower to stand
+  the projects in a tall two-column rectangle instead of a hexagon.
   `src/icons.ts` holds each project's
   Phosphor icon (MIT License) as path data.

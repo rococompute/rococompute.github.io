@@ -106,6 +106,12 @@ export interface EvaSystemMapData {
   center?: string;
   plate?: SystemMapPlate;
   layout?: SystemMapLayout;
+  /**
+   * rococompute.github.io: in the clusters layout, fixed centres for groups
+   * (drawing units, the centre plate at 0,0) instead of spacing them evenly
+   * round it; the drawing is then not widened to 640 units.
+   */
+  groupAt?: Record<string, { x: number; y: number }>;
 }
 
 export interface EvaSystemMapProps extends EvaSystemMapData {
@@ -373,7 +379,7 @@ function layoutClusters(data: EvaSystemMapData, compact: boolean, mode: "cluster
     };
     const coreHit = coreBox ? boxOf(coreBox, 26) : null;
     let d = G === 1 && !core ? 0 : 40;
-    for (; d < 2000; d += 6) {
+    for (; !data.groupAt && d < 2000; d += 6) {
       const bs = built.map((b) => shifted(b, d).box);
       const pad = (x: Box): Box => ({ l: x.l - 14, t: x.t - 22, r: x.r + 14, b: x.b + 14 });
       let ok = !coreHit || bs.every((b) => !overlaps(pad(b), coreHit));
@@ -382,7 +388,10 @@ function layoutClusters(data: EvaSystemMapData, compact: boolean, mode: "cluster
       if (ok) break;
     }
     for (const b of built) {
-      const { ox, oy, box } = shifted(b, d);
+      const at = data.groupAt?.[b.id];
+      const { ox, oy, box } = at
+        ? { ox: at.x, oy: at.y, box: { l: b.box.l + at.x, r: b.box.r + at.x, t: b.box.t + at.y, b: b.box.b + at.y } }
+        : shifted(b, d);
       const hubAt = { x: ox, y: oy };
       for (const it of b.items) {
         const p = { x: it.p.x + ox, y: it.p.y + oy };
@@ -425,7 +434,7 @@ function layoutClusters(data: EvaSystemMapData, compact: boolean, mode: "cluster
   const header = Math.round(11.5 * 1.45 + fileMax * 11.5 * 1.22 + 18);
   const pad = 18;
   const vb = { x: all.l - pad, y: all.t - pad - header, w: all.r - all.l + pad * 2, h: all.b - all.t + pad * 2 + header };
-  if (vb.w < 640) {
+  if (!data.groupAt && vb.w < 640) {
     vb.x -= (640 - vb.w) / 2;
     vb.w = 640;
   }
@@ -557,6 +566,7 @@ export function EvaSystemMap({
   center,
   plate,
   layout = "auto",
+  groupAt,
   selected,
   defaultSelected = null,
   onSelect,
@@ -569,9 +579,9 @@ export function EvaSystemMap({
 }: EvaSystemMapProps) {
   const kind = resolveLayout({ nodes, center, layout });
   const L = useMemo(() => {
-    const data = { nodes, links, groups, center, layout };
+    const data = { nodes, links, groups, center, layout, groupAt };
     return kind === "triad" ? layoutTriad(data, compact) : layoutClusters(data, compact, kind);
-  }, [nodes, links, groups, center, layout, kind, compact]);
+  }, [nodes, links, groups, center, layout, kind, compact, groupAt]);
 
   const [internalSel, setInternalSel] = useState<string | null>(defaultSelected);
   const sel = selected !== undefined ? selected : internalSel;

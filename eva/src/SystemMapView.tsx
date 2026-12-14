@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { EvaSystemMap, type EvaSystemMapData, type SystemMapLink, type SystemMapNode } from "./components/evangelion/system-map";
 import { ICONS } from "./icons";
 import { project } from "./projects";
@@ -54,13 +54,40 @@ const INFO: Record<string, { title: string; description: string; href?: string }
   ...Object.fromEntries(PROJECTS.map((p) => [p.id, { title: p.name, description: p.tagline, href: p.page }])),
 };
 
+// 500 px and narrower: a tall rectangle in two columns instead of the
+// hexagon, so the map fits a phone's width without scrolling sideways.
+// Browser and Agora are the top corners, Soma on the left above the centre,
+// Kykeon on the right below it, and solo5-mac and Pantheon the bottom
+// corners. Each point is a group's centre in drawing units, the PROJECTS
+// plate at 0,0. Soma and Kykeon sit a little further out than the corners
+// so the bars from the centre to Browser and Pantheon pass beside them, not
+// through them.
+const CORNER = 80;
+const SIDE = 108;
+const TALL: Record<string, { x: number; y: number }> = {
+  browser: { x: -CORNER, y: -300 },
+  agora: { x: CORNER, y: -300 },
+  soma: { x: -SIDE, y: -120 },
+  kykeon: { x: SIDE, y: 120 },
+  solo5: { x: -CORNER, y: 300 },
+  pantheon: { x: CORNER, y: 300 },
+};
+const phone = window.matchMedia("(max-width: 500px)");
+
 export default function SystemMapView() {
   const [selected, setSelected] = useState<string | null>(null);
+  const [isPhone, setPhone] = useState(phone.matches);
+  useEffect(() => {
+    const update = () => setPhone(phone.matches);
+    phone.addEventListener("change", update);
+    return () => phone.removeEventListener("change", update);
+  }, []);
   const info = selected ? INFO[selected] : undefined;
   return (
     <div className="rc-sysmap">
       <EvaSystemMap
         {...system}
+        groupAt={isPhone ? TALL : undefined}
         onSelect={(node) => setSelected(node?.id ?? null)}
         aria-label="Rococompute projects as a system map"
       />
