@@ -48,10 +48,11 @@ const system: EvaSystemMapData = {
 
 // What the clicked node shows, as page headings over the top of the map
 // (src/site.css hides the map's own SVG file block): its name as an h2, its
-// description as an h3, and a link to its page.
-const INFO: Record<string, { title: string; description: string; href?: string }> = {
+// description as an h3, and a link to its page; a project's Phosphor icon
+// follows its name.
+const INFO: Record<string, { title: string; description: string; href?: string; icon?: string }> = {
   hub: { title: "PROJECTS", description: "Click on a node to learn more" },
-  ...Object.fromEntries(PROJECTS.map((p) => [p.id, { title: p.name, description: p.tagline, href: p.page }])),
+  ...Object.fromEntries(PROJECTS.map((p) => [p.id, { title: p.name, description: p.tagline, href: p.page, icon: ICONS[p.id] }])),
 };
 
 // 500 px and narrower: a tall rectangle in two columns instead of the
@@ -93,7 +94,14 @@ export default function SystemMapView() {
       />
       {info ? (
         <div className="rc-sysmap-info" aria-live="polite">
-          <h2>{info.title}</h2>
+          <h2>
+            {info.title}
+            {info.icon ? (
+              <svg className="rc-sysmap-icon" viewBox="0 0 256 256" aria-hidden="true">
+                <path d={info.icon} />
+              </svg>
+            ) : null}
+          </h2>
           <h3>{info.description}</h3>
           {info.href ? <a href={info.href}>Click here to learn more</a> : null}
         </div>

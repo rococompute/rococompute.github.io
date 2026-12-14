@@ -126,7 +126,8 @@
   right: 0;
   pointer-events: none;
 }
-.rc-sysmap-info h2 { margin: 0 0 0.25em; font-size: 1.3em; }
+.rc-sysmap-info h2 { margin: 0 0 0.25em; font-size: 1.3em; display: flex; align-items: center; gap: 0.4em; }
+.rc-sysmap-icon { width: 1em; height: 1em; fill: currentColor; flex: none; }
 .rc-sysmap-info h3 { margin: 0 0 0.35em; font-size: 1em; font-weight: normal; }
 .rc-sysmap-info a { pointer-events: auto; }
 .rc-maps .eu-tm-stage { flex: 1 1 auto; }
