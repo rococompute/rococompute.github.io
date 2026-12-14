@@ -11,7 +11,8 @@
     "/agora.html": `<p>Agora provides a runtime and service for <a href="/kykeon.html">Kykeon</a> unikernels in <a href="/pantheon.html">Pantheon</a> markets.</p>`,
     "/browser.html": `<p>It's <a href="https://github.com/ungoogled-software/ungoogled-chromium">ungoogled-chromium</a> in a <a href="https://github.com/solo5/solo5">solo5</a> unikernel.</p>`,
     "/kykeon.html": `<p>Kykeon is a project for <a href="#coding-agents">coding agents</a> in <a href="#formally-verified">formally verified</a> <a href="#unikernels">unikernels</a>.</p>`,
-    "/solo5-mac.html": `<p>In order to leverage <a href="https://mirage.io/">MirageOS</a> unikernels, some changes were needed to <a href="https://github.com/Solo5/solo5">Solo5</a> (a secure environment for running unikernels) to work on an ARM-based Macbook. The rest of this page explains what and why unikernels as well as how it ties into the <a href="/">Rococompute</a> stack.</p>`,
+    "/solo5-mac.html": `<p>To use <a href="https://mirage.io/">MirageOS</a> unikernels on an ARM-based Macbook, some changes were needed to <a href="https://github.com/Solo5/solo5">Solo5</a> (a secure environment for running unikernels). The rest of this page explains what and why unikernels as well as how it ties into the <a href="/">Rococompute</a> stack.</p>`,
+    "/soma.html": `<p>Language with gradual dependent types</p>`,
   };
   const toggle = document.querySelector(".info-toggle");
   const content = document.getElementById("content");
