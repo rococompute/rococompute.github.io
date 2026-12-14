@@ -1,4 +1,5 @@
 import { EvaTopoMap, type EvaTopoMarker, type TopoTerrainFeature } from "./components/evangelion/topo-map";
+import { ICONS } from "./icons";
 import { PROJECTS } from "./projects";
 
 // Each project is a peak in one procedural landscape, with its marker on top:
@@ -27,6 +28,7 @@ const markers: EvaTopoMarker[] = PROJECTS.map((p) => ({
   x: SITES[p.id].x,
   z: SITES[p.id].z,
   tone: SITES[p.id].tone,
+  icon: ICONS[p.id],
 }));
 
 // Contours at the largest step the map honours: it draws span / step bands,
