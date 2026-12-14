@@ -66,7 +66,7 @@ export interface SystemMapNode {
   value?: string;
   /** extra lines for the file block when the node is selected */
   meta?: string[];
-  /** rococompute.github.io: an icon drawn left of the label, as SVG path data on a 256 x 256 grid */
+  /** rococompute.github.io: an icon drawn right of the label, as SVG path data on a 256 x 256 grid */
   icon?: string;
   /** rococompute.github.io: a link the file block offers under the meta lines when the node is selected */
   href?: string;
@@ -929,8 +929,8 @@ export function EvaSystemMap({
                 </g>
               )}
               {(() => {
-                // rococompute.github.io: with an icon, the icon and the label are
-                // centred together. Label width is estimated from the site font's
+                // rococompute.github.io: with an icon, the label and the icon to
+                // its right are centred together. Label width is estimated from the site font's
                 // advance (DepartureMono: 0.636 em) plus the 0.04 em letter-spacing.
                 const label = fit(name, p.w - 12, p.fs);
                 if (!n.icon) {
@@ -948,19 +948,20 @@ export function EvaSystemMap({
                 }
                 const size = p.fs * 1.15;
                 const gap = p.fs * 0.45;
-                const left = p.x - (size + gap + label.length * p.fs * 0.676) / 2;
+                const labelW = label.length * p.fs * 0.676;
+                const left = p.x - (labelW + gap + size) / 2;
                 const top = ly + lift - p.fs * 0.36 - size / 2;
                 return (
                   <>
                     <path
                       className="eu-sm-slab-label eu-sm-slab-icon"
                       d={n.icon}
-                      transform={`translate(${f1(left)} ${f1(top)}) scale(${(size / 256).toFixed(4)})`}
+                      transform={`translate(${f1(left + labelW + gap)} ${f1(top)}) scale(${(size / 256).toFixed(4)})`}
                       aria-hidden
                     />
                     <text
                       className="eu-sm-slab-label"
-                      x={f1(left + size + gap)}
+                      x={f1(left)}
                       y={f1(ly + lift)}
                       style={{ "--fs": p.fs } as CSSProperties}
                     >
