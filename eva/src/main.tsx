@@ -9,6 +9,7 @@ import { lazy, StrictMode, Suspense, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { type Flight, startFlight, terrainSettled } from "./flight";
+import "./new-terrain";
 import { PROJECTS } from "./projects";
 import SystemMapView from "./SystemMapView";
 import "./site.css";

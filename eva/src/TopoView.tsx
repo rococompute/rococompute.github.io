@@ -2,13 +2,16 @@ import { useState } from "react";
 import { markerScreens, terrainLoaded, terrainReset } from "./flight";
 import { EvaTopoMap, type EvaTopoMarker, type TopoSurface, type TopoTerrainFeature } from "./components/evangelion/topo-map";
 import { ICONS } from "./icons";
+import { takeNewTerrain } from "./new-terrain";
 import { PROJECTS } from "./projects";
 
 // The terrain is one of four EVA-UI's Topographic Map docs preview offers
 // (all but its flat plane), chosen at random each time the map mounts (each
 // page load, and each switch back to 3D). Himalayas, Hakone and Mt. Fuji are
 // real elevation, fetched as Terrarium tiles from AWS's open elevation
-// dataset; Tokyo-3 is the docs' procedural caldera.
+// dataset; Tokyo-3 is the docs' procedural caldera. Come from the home
+// page's own "Rococompute" link, it's one made up for the visit instead
+// (src/new-terrain.ts).
 const TOKYO3_FEATURES: TopoTerrainFeature[] = [
   { kind: "caldera", x: 0.02, z: 0.04, height: 1120, radius: 0.44, rim: 0.3 },
   { kind: "ridge", x: -0.1, z: -0.68, height: 1240, radius: 0.42, angle: 14, aspect: 3 },
@@ -64,13 +67,16 @@ export default function TopoView({
 }) {
   const [terrain] = useState(() => {
     terrainReset();
+    const made = takeNewTerrain();
+    if (made) return { id: "made-up", surface: made };
     const ids = Object.keys(TERRAINS);
-    return ids[Math.floor(Math.random() * ids.length)];
+    const id = ids[Math.floor(Math.random() * ids.length)];
+    return { id, surface: TERRAINS[id] };
   });
   return (
     <EvaTopoMap
-      key={terrain}
-      surface={TERRAINS[terrain]}
+      key={terrain.id}
+      surface={terrain.surface}
       // 80% of the largest contour step on any terrain. The largest is the
       // range / 4 (the fewest bands the map draws); 80% of that is range / 5.
       contourLevels={5}
