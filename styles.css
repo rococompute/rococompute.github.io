@@ -7,7 +7,7 @@
 }
 
 /* Ioskeley Mono (fonts/IoskeleyMono, SIL OFL), for the body of the project
-   pages; see .stack-drawer ~ * below. */
+   pages (.stack-drawer ~ * below) and the info popup (.eu-accordion). */
 @font-face {
     font-family: 'Ioskeley Mono';
     src: url('fonts/IoskeleyMono/IoskeleyMono-Regular.woff2') format('woff2');
@@ -121,8 +121,8 @@ html[data-stack-open] .stack-drawer {
 }
 
 /* A project page's own content, all that follows the title and the stack, is
-   in Ioskeley Mono; those two, the info popup and the home page stay in
-   DepartureMono. The widgets at the foot name the font themselves
+   in Ioskeley Mono, as is the info popup (.eu-accordion); those two and the
+   home page stay in DepartureMono. The widgets at the foot name the font themselves
    (eva/src/*.css). */
 .stack-drawer ~ * {
     font-family: 'Ioskeley Mono', monospace;
@@ -454,6 +454,7 @@ html[data-homeward] .header-actions > .stack-toggle {
    at a time without JavaScript; in the site's palette, Everforest green
    for the accent. */
 .eu-accordion {
+    font-family: 'Ioskeley Mono', monospace;
     margin: 1.5em 0;
     border: 2px solid rgba(167, 192, 128, 0.5);
 }
