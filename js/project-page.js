@@ -51,8 +51,10 @@
   if (switching) root.dataset.stackOpen = "";
 
   /** The title's icon and name in a span of their own that slides, clipped
-   *  at the caret: { inner, away } (away: px to slide it out of sight), or
-   *  null. undo() puts them back as they were. */
+   *  at the caret (or, on a narrow screen, where they have a line to
+   *  themselves and the caret is hidden, at their left edge):
+   *  { inner, away } (away: px to slide it out of sight), or null. undo()
+   *  puts them back as they were. */
   const slot = (h1) => {
     const caret = h1?.querySelector(".ph-caret-right");
     let n = caret?.nextSibling;
@@ -69,7 +71,8 @@
     }
     outer.append(inner);
     h1.append(outer);
-    const gap = outer.getBoundingClientRect().left - caret.getBoundingClientRect().right;
+    const at = caret.getBoundingClientRect();
+    const gap = at.width ? outer.getBoundingClientRect().left - at.right : 0;
     outer.style.clipPath = `inset(-0.5em -0.5em -0.5em ${-gap}px)`;
     const undo = () => {
       outer.replaceWith(...inner.childNodes);

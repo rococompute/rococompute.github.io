@@ -14,7 +14,9 @@
 //      rest of it unfurls under the title.
 // The title's end (caret, icon, name) comes from the project page itself,
 // fetched on the click, so it is the same as there (and the page is cached
-// for the move).
+// for the move). Narrower than a tablet, the title has no caret and its icon
+// and name go under "Rococompute" (styles.css, index.html); the info icon
+// and octocat, elsewhere there, fade with the rest.
 //
 // Back from a project, the same played backwards. Left by its title's
 // "Rococompute", the project page rolls up into its title and says which
@@ -222,7 +224,7 @@
       fill: "forwards",
     });
     // the caret slides in from the left edge of its place, or back out
-    if (title.caret) {
+    if (title.caret && getComputedStyle(title.caret).display !== "none") {
       const caret = title.caret;
       caret.style.display = "inline-block";
       const frames = [

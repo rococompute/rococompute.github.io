@@ -444,11 +444,13 @@ html[data-stack-open] .stack-toggle .ph::after { opacity: 1; }
    (js/project-page.js), the icon makes or gives up its room, so the info
    icon slides between its places on the two. */
 .stack-toggle { transition: width 350ms ease, opacity 350ms ease; }
-html[data-arriving]:not([data-switching]) .header-actions > .stack-toggle,
-html[data-homeward] .header-actions > .stack-toggle {
-    width: 0;
-    opacity: 0;
-    pointer-events: none;
+@media (min-width: 768px) {
+    html[data-arriving]:not([data-switching]) .header-actions > .stack-toggle,
+    html[data-homeward] .header-actions > .stack-toggle {
+        width: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -539,9 +541,48 @@ html[data-homeward] .header-actions > .stack-toggle {
     .github-link,
     .info-toggle,
     .stack-toggle { width: 38px; height: 38px; font-size: 26px; }
-    /* three on a project page: closer, leaving the title its room */
-    .header-actions:has(.stack-toggle) > * { width: 30px; }
 }
-@media (max-width: 350px) {
-    .header-actions:has(.stack-toggle) > * { width: 25px; font-size: 22px; }
+
+/* Narrower than a tablet, the header stacks, all from the left edge:
+   "Rococompute", on a project page the project's icon and name under it
+   without the caret, and the icons under those. The title is the same size on
+   the home page (index.html), which lays its end out the same way while
+   moving to or from a project (js/to-project.js). */
+@media (max-width: 767px) {
+    header:is(.page-header, .home-header),
+    html[data-no3d] header.home-header { grid-template-columns: 1fr; }
+    header:is(.page-header, .home-header) h1 { margin-bottom: 0.2em; }
+    header.page-header h1 { font-size: min(2em, 9vw); }
+    .page-header h1 > a {
+        display: block;
+        width: fit-content;
+    }
+    .page-header h1 > .ph-caret-right { display: none; }
+
+    /* the first icon's drawing, not its button, on the left edge */
+    header:is(.page-header, .home-header) .header-actions {
+        justify-self: start;
+        margin-inline-start: -8px;
+    }
+    .page-header .header-actions { transition: opacity 350ms ease; }
+    /* their tooltips run right from the icon, not off the screen's left */
+    .header-actions > ::after {
+        right: auto;
+        left: 0;
+    }
+
+    /* The home page has its icons a line higher, right under "Rococompute":
+       these come in with the page, and go with it. */
+    html[data-arriving]:not([data-switching]) .page-header .header-actions,
+    html[data-homeward] .page-header .header-actions {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+@media (max-width: 500px) {
+    header.page-header h1 { font-size: min(2em, 8vw); }
+    header:is(.page-header, .home-header) .header-actions { margin-inline-start: -6px; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+    .page-header .header-actions { transition: none; }
 }

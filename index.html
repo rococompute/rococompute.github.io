@@ -34,9 +34,9 @@
       }
 
       /* Narrower than a tablet the map is always 2D (eva/src/main.tsx), so
-         the 2D/3D control is hidden. */
+         the 2D/3D control is hidden (and the icons go under the title,
+         below). */
       @media (max-width: 767px) {
-          .home-header { grid-template-columns: 1fr auto; }
           .home-header .map-tools { display: none; }
       }
 
@@ -119,6 +119,34 @@
       .rc-fly-title > :not(.rc-fly-dest) { visibility: hidden; }
       .rc-fly-title > .rc-fly-dest { visibility: visible; }
 
+      /* Narrower than a tablet, the title's end goes under "Rococompute",
+         without the caret, as on the project pages (styles.css, which puts
+         the icons under the title on both). In its span (js/to-project.js) it
+         takes no room, so the map under the header stays put, and it goes
+         where the icons are here, one line above the project pages': they go
+         and come with the rest. */
+      @media (max-width: 767px) {
+          .home-header h1 { position: relative; }
+          :is(.home-header h1, .rc-fly-title) > a {
+              display: block;
+              width: fit-content;
+          }
+          :is(.home-header h1, .rc-fly-title) > .ph-caret-right { display: none; }
+          :is(.home-header h1, .rc-fly-title) > span:not(.ph) {
+              position: absolute;
+              top: 100%;
+              left: 0;
+              white-space: nowrap;
+          }
+          html:is([data-leaving], [data-returning]) .home-header .header-actions {
+              opacity: 0;
+              pointer-events: none;
+          }
+          html:is([data-leaving], [data-return-fade]) .home-header .header-actions {
+              transition: opacity 350ms ease;
+          }
+      }
+
 
       /* EVA-UI's Segmented Control (https://www.ff.bio/ui/evangelion/components/segmented-control,
          MIT License) as native radio buttons: the checked one is filled with
@@ -175,10 +203,8 @@
           .eu-seg-item { transition: none; }
       }
 
-      /* Phones: a tighter header so title and icons fit 320 px without
-         scrolling sideways (styles.css narrows the side padding too). */
+      /* Phones: a smaller title (styles.css has the project pages'). */
       @media (max-width: 500px) {
-          .home-header { column-gap: 0.5em; }
           .home-header h1 { font-size: min(2em, 8vw); }
       }
     </style>
