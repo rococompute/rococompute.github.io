@@ -156,7 +156,7 @@
    beside the 2D/3D control. They sit outside .eu-tm, so they get its colour
    and font variables here, and lose their place over the map. */
 #map-views {
-  --eva-mono: "DepartureMono";
+  --eva-mono: "Ioskeley Mono"; /* as the 2D/3D control (index.html) */
   --tm-border: rgba(167, 192, 128, 0.5);
   --tm-border-soft: rgba(167, 192, 128, 0.24);
   --tm-accent: #a7c080;
