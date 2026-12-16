@@ -29,7 +29,7 @@
     <details class="eu-acc-item" name="length" open>
       <summary class="eu-acc-trigger"><span class="eu-acc-num">01</span><span class="eu-acc-title">Short</span><span class="eu-acc-chevron" aria-hidden="true">&#x25B8;</span></summary>
       <div class="eu-acc-panel">
-        <p>We should be able to let agents <a href="https://en.wiktionary.org/wiki/go_brrr">go brrr</a> on our own computers without worrying about RAM or running out of disk space.</p>
+        <p>Working towards being able to let agents <a href="https://en.wiktionary.org/wiki/go_brrr">go brrr</a> on our own computers without worrying about RAM or running out of disk space.</p>
     </div>
     </details>
     <details class="eu-acc-item" name="length">
