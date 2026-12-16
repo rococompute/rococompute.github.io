@@ -360,9 +360,12 @@ blockquote {
     color: inherit;
 }
 
+.github-link,
+.info-toggle,
+.stack-toggle { position: relative; }
+
 .info-toggle,
 .stack-toggle {
-    position: relative;
     padding: 0;
     border: 0;
     background: none;
@@ -374,6 +377,7 @@ blockquote {
 
 /* EVA-UI's Tooltip in the site's palette: a dark slab under the icon
    with a green frame, on hover and keyboard focus. */
+.github-link::after,
 .info-toggle::after,
 .stack-toggle::after {
     content: attr(data-tip);
@@ -396,6 +400,8 @@ blockquote {
     z-index: 2;
 }
 
+.github-link:hover::after,
+.github-link:focus-visible::after,
 .info-toggle:hover::after,
 .info-toggle:focus-visible::after,
 .stack-toggle:hover::after,
