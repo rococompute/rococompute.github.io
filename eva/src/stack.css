@@ -1,10 +1,10 @@
 /* The project pages' stack (src/stack.tsx): EVA-UI's area chart as
    blocks, as the solo5-mac page's stack diagram draws them. Each part in its
-   project's colour (src/projects.ts's tones, styles.css's Solarized): the
+   project's colour (src/projects.ts's tones, styles.css's Everforest): the
    page's own part filled, the others outlined, filling half way under the
    pointer; the chart's lines in the page's background, as the gaps between
    parts; labels in DepartureMono, in the background colour on the filled
-   part and in their colours elsewhere (base3 under the pointer, the site's
+   part and in their colours elsewhere (fg under the pointer, the site's
    link colour). No card, grid, ticks, tooltip or cursor. */
 @import "./components/evangelion/styles/evangelion-area-chart.css";
 
@@ -38,17 +38,17 @@
   clip-path: inset(11px 9px 27px);
 }
 .rc-stack :is(.eu-ac-grid, .eu-ac-tick, .eu-ac-cursor, .eu-ac-tip) { display: none; }
-.rc-stack .eu-ac-line { stroke: #24272d; }
+.rc-stack .eu-ac-line { stroke: #333c43; }
 /* a part filling or emptying, going to another project's page */
 .rc-stack .eu-ac-area { transition: fill-opacity 450ms ease; }
 
 /* the series, bottom to top (src/stack.tsx's LAYERS), and the parts */
-.rc-stack .eu-ac-series:nth-of-type(1), .rc-stack-part[data-key="solo5"] { --tone: #b58900; }
-.rc-stack .eu-ac-series:nth-of-type(2), .rc-stack-part[data-key="soma"] { --tone: #d33682; }
-.rc-stack .eu-ac-series:nth-of-type(3), .rc-stack-part[data-key="browser"] { --tone: #6c71c4; }
-.rc-stack .eu-ac-series:nth-of-type(4), .rc-stack-part[data-key="kykeon"] { --tone: #2aa198; }
-.rc-stack .eu-ac-series:nth-of-type(5), .rc-stack-part[data-key="market"] { --tone: #cb4b16; }
-.rc-stack .eu-ac-series:nth-of-type(6), .rc-stack-part[data-key="agora"] { --tone: #268bd2; }
+.rc-stack .eu-ac-series:nth-of-type(1), .rc-stack-part[data-key="solo5"] { --tone: #dbbc7f; }
+.rc-stack .eu-ac-series:nth-of-type(2), .rc-stack-part[data-key="soma"] { --tone: #e67e80; }
+.rc-stack .eu-ac-series:nth-of-type(3), .rc-stack-part[data-key="browser"] { --tone: #d699b6; }
+.rc-stack .eu-ac-series:nth-of-type(4), .rc-stack-part[data-key="kykeon"] { --tone: #83c092; }
+.rc-stack .eu-ac-series:nth-of-type(5), .rc-stack-part[data-key="market"] { --tone: #e69875; }
+.rc-stack .eu-ac-series:nth-of-type(6), .rc-stack-part[data-key="agora"] { --tone: #7fbbb3; }
 /* the chart fills only the page's own part */
 .rc-stack[data-here="solo5"] .eu-ac-series:nth-of-type(1),
 .rc-stack[data-here="soma"] .eu-ac-series:nth-of-type(2),
@@ -64,7 +64,7 @@
   pointer-events: none;
 }
 /* the bars between the middle layer's thirds, as wide as the gaps */
-.rc-stack-split { fill: #24272d; }
+.rc-stack-split { fill: #333c43; }
 .rc-stack-shape {
   fill: var(--tone);
   fill-opacity: 0;
@@ -81,7 +81,7 @@ a.rc-stack-part[href]:not([data-here]):is(:hover, :focus-visible) .rc-stack-shap
 }
 /* the ripple from where a part was clicked, inside the part */
 .rc-stack-ripple {
-  fill: #fdf6e3;
+  fill: #d3c6aa;
   transform-box: fill-box;
   transform-origin: center;
   pointer-events: none;
@@ -102,8 +102,8 @@ a.rc-stack-part { text-decoration: none; }
   pointer-events: none;
   transition: fill 450ms ease;
 }
-.rc-stack-part[data-here] .rc-stack-label { fill: #24272d; }
+.rc-stack-part[data-here] .rc-stack-label { fill: #333c43; }
 a.rc-stack-part[href]:not([data-here]):is(:hover, :focus-visible) .rc-stack-label {
-  fill: #fdf6e3;
+  fill: #d3c6aa;
   transition-duration: 150ms;
 }

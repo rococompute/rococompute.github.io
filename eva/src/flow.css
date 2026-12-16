@@ -1,4 +1,4 @@
-/* EVA-UI's logic flow in the site's palette (styles.css, Solarized): mint
+/* EVA-UI's logic flow in the site's palette (styles.css, Everforest): mint
    cells and lines that fall to the green of the solo5-mac page's levels,
    on the page background without the CRT tube's black and vignette. Its
    text is skeleton bars: src/skeleton.woff (scripts/skeleton-font.py) draws
@@ -14,15 +14,15 @@
 /* the shape every page's animation shares (the browser page's connector wall's) */
 .rc-flow-frame { aspect-ratio: 1070 / 260; }
 .rc-flow .eu-flow {
-  --eu-flow-mint: #2aa198;
-  --eu-flow-mint-ink: #2aa198;
-  --eu-flow-mint-line: #2aa198;
-  --eu-flow-mint-glow: rgba(42, 161, 152, 0.45);
-  --eu-flow-red: #859900;
-  --eu-flow-red-ink: #859900;
-  --eu-flow-red-line: #859900;
-  --eu-flow-red-glow: rgba(133, 153, 0, 0.45);
-  --eu-flow-strike: #fdf6e3;
+  --eu-flow-mint: #83c092;
+  --eu-flow-mint-ink: #83c092;
+  --eu-flow-mint-line: #83c092;
+  --eu-flow-mint-glow: rgba(131, 192, 146, 0.45);
+  --eu-flow-red: #a7c080;
+  --eu-flow-red-ink: #a7c080;
+  --eu-flow-red-line: #a7c080;
+  --eu-flow-red-glow: rgba(167, 192, 128, 0.45);
+  --eu-flow-strike: #d3c6aa;
   background: transparent;
 }
 .rc-flow .eu-flow::after { display: none; }

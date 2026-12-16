@@ -32,9 +32,9 @@
   // The site's palette (styles.css): the page background, the accent blue
   // for the field, the code-block outline grey for the mesh
   const skin = {
-    bg: "#24272d",
-    wire: "rgba(123, 123, 123, 0.5)",
-    cells: ["rgba(38, 139, 210, 0.95)", "rgba(38, 139, 210, 0.62)", "rgba(38, 139, 210, 0.32)"],
+    bg: "#333c43",
+    wire: "rgba(122, 132, 120, 0.5)",
+    cells: ["rgba(127, 187, 179, 0.95)", "rgba(127, 187, 179, 0.62)", "rgba(127, 187, 179, 0.32)"],
     scanlines: 0.1,
   };
 

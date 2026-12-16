@@ -1,5 +1,5 @@
 /* EVA-UI's sync parts (src/strips.tsx, src/scope.tsx) in the site's palette
-   (styles.css, Solarized) and DepartureMono: green frame, body-text ink and
+   (styles.css, Everforest) and DepartureMono: green frame, body-text ink and
    reference, mint lock band and tags, yellow traces, orange drift, red out
    of phase. Each page's widget sits in a .rc-sync container.
    EVA-UI's own sync stylesheet is imported here too: sync/model.ts imports
@@ -13,18 +13,18 @@
   margin: 1.5em 0;
 }
 .rc-sync .eu-sync-part {
-  --sy-frame: #859900;
-  --sy-frame-soft: rgba(133, 153, 0, 0.34);
-  --sy-grid: rgba(133, 153, 0, 0.2);
-  --sy-ink: #93a1a1;
-  --sy-muted: #839496;
-  --sy-bg: #24272d;
-  --sy-ref: #93a1a1;
-  --sy-lock: #b58900;
-  --sy-drift: #cb4b16;
-  --sy-out: #dc322f;
-  --sy-out-ink: #24272d;
-  --sy-mint: #2aa198;
-  --sy-band: rgba(42, 161, 152, 0.1);
-  --sy-band-edge: rgba(42, 161, 152, 0.55);
+  --sy-frame: #a7c080;
+  --sy-frame-soft: rgba(167, 192, 128, 0.34);
+  --sy-grid: rgba(167, 192, 128, 0.2);
+  --sy-ink: #9da9a0;
+  --sy-muted: #9da9a0;
+  --sy-bg: #333c43;
+  --sy-ref: #9da9a0;
+  --sy-lock: #dbbc7f;
+  --sy-drift: #e69875;
+  --sy-out: #e67e80;
+  --sy-out-ink: #333c43;
+  --sy-mint: #83c092;
+  --sy-band: rgba(131, 192, 146, 0.1);
+  --sy-band-edge: rgba(131, 192, 146, 0.55);
 }

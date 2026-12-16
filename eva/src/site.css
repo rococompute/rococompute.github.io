@@ -1,5 +1,5 @@
 /* EVA-UI's maps in the site's palette (styles.css): the page background, the
-   accent blue, Solarized green for frames and accents, Solarized tones for
+   accent blue, Everforest green for frames and accents, Everforest tones for
    status, the body greys for text, DepartureMono for every face. */
 .rc-maps {
   --eva-telop: "DepartureMono";
@@ -11,16 +11,16 @@
   --font-geist-sans: "DepartureMono";
   --font-geist-mono: "DepartureMono";
 
-  --eu-accent: #859900;
-  --eu-accent-ink: #24272d;
-  --eu-border: rgba(133, 153, 0, 0.5);
-  --eu-border-soft: rgba(133, 153, 0, 0.24);
-  --eu-ink: #93a1a1;
-  --eu-muted: #839496;
-  --eu-surface-2: #2a2e35;
-  --eu-mint: #2aa198;
-  --eu-blue: #268bd2;
-  --eu-alert: #dc322f;
+  --eu-accent: #a7c080;
+  --eu-accent-ink: #333c43;
+  --eu-border: rgba(167, 192, 128, 0.5);
+  --eu-border-soft: rgba(167, 192, 128, 0.24);
+  --eu-ink: #9da9a0;
+  --eu-muted: #9da9a0;
+  --eu-surface-2: #3a464c;
+  --eu-mint: #83c092;
+  --eu-blue: #7fbbb3;
+  --eu-alert: #e67e80;
 
   margin-bottom: 1.5em;
 
@@ -33,26 +33,26 @@
 }
 
 .rc-maps .eu-sysmap {
-  --sm-frame: #859900;
-  --sm-ink: #24272d;
-  --sm-ok: #268bd2;
-  --sm-ok-ink: #24272d;
-  --sm-warn: #b58900;
-  --sm-warn-ink: #24272d;
-  --sm-fail: #dc322f;
-  --sm-fail-ink: #24272d;
-  --sm-fail-block: rgba(220, 50, 47, 0.45);
-  --sm-idle: #2aa198;
-  --sm-idle-ink: #24272d;
-  --sm-off: #24272d;
-  --sm-off-line: #586e75;
-  --sm-off-ink: #839496;
-  --sm-select: #fdf6e3;
+  --sm-frame: #a7c080;
+  --sm-ink: #333c43;
+  --sm-ok: #7fbbb3;
+  --sm-ok-ink: #333c43;
+  --sm-warn: #dbbc7f;
+  --sm-warn-ink: #333c43;
+  --sm-fail: #e67e80;
+  --sm-fail-ink: #333c43;
+  --sm-fail-block: rgba(230, 126, 128, 0.45);
+  --sm-idle: #83c092;
+  --sm-idle-ink: #333c43;
+  --sm-off: #333c43;
+  --sm-off-line: #859289;
+  --sm-off-ink: #9da9a0;
+  --sm-select: #d3c6aa;
 }
 
 .rc-maps .eu-tm {
-  --tm-bg: #24272d;
-  --tm-yellow: #b58900;
+  --tm-bg: #333c43;
+  --tm-yellow: #dbbc7f;
 }
 
 /* The 3D map fills the whole window, behind the page's header (index.html),
@@ -68,17 +68,17 @@
 
 .rc-maps-loading {
   padding: 1em 0;
-  color: #839496;
+  color: #9da9a0;
 }
 
-/* The 2D map's "click here to learn more" link: base3 like the page's links. */
+/* The 2D map's "click here to learn more" link: fg like the page's links. */
 .rc-maps .eu-sm-file-link text {
-  fill: #fdf6e3;
+  fill: #d3c6aa;
   text-decoration: underline;
   cursor: pointer;
 }
-.rc-maps .eu-sm-file-link:hover text { fill: #859900; }
-.rc-maps .eu-sm-file-link:focus-visible { outline: 1px solid #859900; }
+.rc-maps .eu-sm-file-link:hover text { fill: #a7c080; }
+.rc-maps .eu-sm-file-link:focus-visible { outline: 1px solid #a7c080; }
 
 /* The 3D map's marker card: the project's icon left of its name. */
 .rc-maps .eu-tm-callout-title {
@@ -94,13 +94,13 @@
 }
 
 /* The name and icon take the marker's colour (TOPO_SKIN.original's tones). */
-.rc-maps .eu-tm-callout { --rc-tone: #2aa198; }
-.rc-maps .eu-tm-callout[data-tone="blue"] { --rc-tone: #268bd2; }
-.rc-maps .eu-tm-callout[data-tone="mint"] { --rc-tone: #2aa198; }
-.rc-maps .eu-tm-callout[data-tone="yellow"] { --rc-tone: #b58900; }
-.rc-maps .eu-tm-callout[data-tone="orange"] { --rc-tone: #cb4b16; }
-.rc-maps .eu-tm-callout[data-tone="violet"] { --rc-tone: #6c71c4; }
-.rc-maps .eu-tm-callout[data-tone="magenta"] { --rc-tone: #d33682; }
+.rc-maps .eu-tm-callout { --rc-tone: #83c092; }
+.rc-maps .eu-tm-callout[data-tone="blue"] { --rc-tone: #7fbbb3; }
+.rc-maps .eu-tm-callout[data-tone="mint"] { --rc-tone: #83c092; }
+.rc-maps .eu-tm-callout[data-tone="yellow"] { --rc-tone: #dbbc7f; }
+.rc-maps .eu-tm-callout[data-tone="orange"] { --rc-tone: #e69875; }
+.rc-maps .eu-tm-callout[data-tone="violet"] { --rc-tone: #d699b6; }
+.rc-maps .eu-tm-callout[data-tone="magenta"] { --rc-tone: #e67e80; }
 .rc-maps .eu-tm-callout-name { color: var(--rc-tone); }
 
 /* A pinned card links to the project's page: an arrow where PINNED was. */
@@ -114,13 +114,13 @@
   text-decoration: none;
   cursor: pointer;
 }
-.rc-maps .eu-tm-callout-link:focus-visible { outline: 1px solid #859900; outline-offset: 4px; }
+.rc-maps .eu-tm-callout-link:focus-visible { outline: 1px solid #a7c080; outline-offset: 4px; }
 .rc-maps .eu-tm-callout-arrow {
   display: block;
   width: 11px;
   height: 11px;
 }
-.rc-maps .eu-tm-callout[data-link]:hover { border-color: #fdf6e3; }
+.rc-maps .eu-tm-callout[data-link]:hover { border-color: #d3c6aa; }
 
 /* Each map fills .rc-maps: the 3D stage takes the space under its head, and
    the 2D drawing scales to fit both ways, centred. */
@@ -157,12 +157,12 @@
    and font variables here, and lose their place over the map. */
 #map-views {
   --eva-mono: "DepartureMono";
-  --tm-border: rgba(133, 153, 0, 0.5);
-  --tm-border-soft: rgba(133, 153, 0, 0.24);
-  --tm-accent: #859900;
-  --tm-ink: #93a1a1;
-  --tm-muted: #839496;
-  --eu-accent-ink: #24272d;
+  --tm-border: rgba(167, 192, 128, 0.5);
+  --tm-border-soft: rgba(167, 192, 128, 0.24);
+  --tm-accent: #a7c080;
+  --tm-ink: #9da9a0;
+  --tm-muted: #9da9a0;
+  --eu-accent-ink: #333c43;
   display: flex;
 }
 #map-views:empty { display: none; }
@@ -190,18 +190,18 @@ html[data-map-switched] #map-views > .eu-tm-floating-views:not(.rc-views-leaving
 /* The three marker tones the site adds to topo-map.tsx (orange, violet,
    magenta), on the parts EVA-UI's stylesheet colours by tone: the leader
    line, the hover brackets and the card's border and tag. */
-.rc-maps .eu-tm-leader-path[data-tone="orange"] { stroke: #cb4b16; }
-.rc-maps .eu-tm-leader-path[data-tone="violet"] { stroke: #6c71c4; }
-.rc-maps .eu-tm-leader-path[data-tone="magenta"] { stroke: #d33682; }
-.rc-maps .eu-tm-hotspot[data-tone="orange"] .eu-tm-brackets { --b: #cb4b16; }
-.rc-maps .eu-tm-hotspot[data-tone="violet"] .eu-tm-brackets { --b: #6c71c4; }
-.rc-maps .eu-tm-hotspot[data-tone="magenta"] .eu-tm-brackets { --b: #d33682; }
-.rc-maps .eu-tm-callout[data-tone="orange"] { border-color: #cb4b16; }
-.rc-maps .eu-tm-callout[data-tone="violet"] { border-color: #6c71c4; }
-.rc-maps .eu-tm-callout[data-tone="magenta"] { border-color: #d33682; }
-.rc-maps .eu-tm-callout[data-tone="orange"] .eu-tm-callout-tag { background: #cb4b16; }
-.rc-maps .eu-tm-callout[data-tone="violet"] .eu-tm-callout-tag { background: #6c71c4; }
-.rc-maps .eu-tm-callout[data-tone="magenta"] .eu-tm-callout-tag { background: #d33682; }
+.rc-maps .eu-tm-leader-path[data-tone="orange"] { stroke: #e69875; }
+.rc-maps .eu-tm-leader-path[data-tone="violet"] { stroke: #d699b6; }
+.rc-maps .eu-tm-leader-path[data-tone="magenta"] { stroke: #e67e80; }
+.rc-maps .eu-tm-hotspot[data-tone="orange"] .eu-tm-brackets { --b: #e69875; }
+.rc-maps .eu-tm-hotspot[data-tone="violet"] .eu-tm-brackets { --b: #d699b6; }
+.rc-maps .eu-tm-hotspot[data-tone="magenta"] .eu-tm-brackets { --b: #e67e80; }
+.rc-maps .eu-tm-callout[data-tone="orange"] { border-color: #e69875; }
+.rc-maps .eu-tm-callout[data-tone="violet"] { border-color: #d699b6; }
+.rc-maps .eu-tm-callout[data-tone="magenta"] { border-color: #e67e80; }
+.rc-maps .eu-tm-callout[data-tone="orange"] .eu-tm-callout-tag { background: #e69875; }
+.rc-maps .eu-tm-callout[data-tone="violet"] .eu-tm-callout-tag { background: #d699b6; }
+.rc-maps .eu-tm-callout[data-tone="magenta"] .eu-tm-callout-tag { background: #e67e80; }
 
 /* Moving between the maps (src/flight.ts, <html data-flight>): both maps
    are up. The 3D map's own card and lines give way to the copies over the
@@ -233,7 +233,7 @@ html[data-flight] #project-maps .eu-sysmap-svg > :not(.eu-sm-slab) { opacity: va
   background: none;
   overflow: visible;
 }
-.rc-flight .eu-tm-leader-path { stroke: #268bd2; }
+.rc-flight .eu-tm-leader-path { stroke: #7fbbb3; }
 .rc-flight .eu-tm-leader-svg { opacity: var(--rc-leaders, 0); }
 .rc-flight .rc-flight-card {
   box-sizing: border-box;
@@ -243,7 +243,7 @@ html[data-flight] #project-maps .eu-sysmap-svg > :not(.eu-sm-slab) { opacity: va
   opacity: var(--rc-cards, 0);
   transition: none; /* its fade is the flight's, frame by frame (not EVA's 110 ms on a card) */
 }
-.rc-flight .rc-flight-card .eu-tm-callout-detail { color: var(--rc-detail, #839496); }
+.rc-flight .rc-flight-card .eu-tm-callout-detail { color: var(--rc-detail, #9da9a0); }
 /* the parts of a card's text that move and grow into the node's
    (src/flight.ts), and the node's note, copied in */
 .rc-flight .rc-flight-card :is(.eu-tm-callout-icon, .eu-tm-callout-name, .eu-tm-callout-detail) { transform-origin: 0 0; }

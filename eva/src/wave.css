@@ -1,4 +1,4 @@
-/* EVA-UI's waveform in the site's palette (styles.css, Solarized) and
+/* EVA-UI's waveform in the site's palette (styles.css, Everforest) and
    DepartureMono, as src/levels.css and src/strips.css do for the other
    pages: the signal tube blue, magenta and orange (EVA-UI's blue, pink and
    orange), the carrier and alert red, the rails, crosses and scale in the
@@ -9,14 +9,14 @@
 }
 .rc-wave .eu-wf {
   --wf-bg: transparent;
-  --wf-grid: rgba(147, 161, 161, 0.72);
-  --wf-back: rgba(220, 50, 47, 0.42);
-  --wf-main-1: rgba(38, 139, 210, 0.9);
-  --wf-main-2: rgba(211, 54, 130, 0.9);
-  --wf-main-3: rgba(203, 75, 22, 0.92);
-  --wf-offset: rgba(203, 75, 22, 0.65);
-  --wf-offset-alert: rgba(220, 50, 47, 0.92);
-  --wf-rail: #93a1a1;
-  --wf-scale: #93a1a1;
+  --wf-grid: rgba(157, 169, 160, 0.72);
+  --wf-back: rgba(230, 126, 128, 0.42);
+  --wf-main-1: rgba(127, 187, 179, 0.9);
+  --wf-main-2: rgba(230, 126, 128, 0.9);
+  --wf-main-3: rgba(230, 152, 117, 0.92);
+  --wf-offset: rgba(230, 152, 117, 0.65);
+  --wf-offset-alert: rgba(230, 126, 128, 0.92);
+  --wf-rail: #9da9a0;
+  --wf-scale: #9da9a0;
   --wf-font: 700 11px "DepartureMono", monospace;
 }

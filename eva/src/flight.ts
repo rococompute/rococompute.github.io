@@ -264,7 +264,7 @@ function build(): { layer: HTMLElement; cards: Card[] } {
     };
     el.dataset.tone = p.tone;
     const name = el.querySelector(".eu-tm-callout-name");
-    const own = { border: rgba(getComputedStyle(el).borderTopColor), name: rgba(name ? getComputedStyle(name).color : "rgb(38,139,210)") };
+    const own = { border: rgba(getComputedStyle(el).borderTopColor), name: rgba(name ? getComputedStyle(name).color : "rgb(127,187,179)") };
     el.dataset.tone = "blue";
     const zero = { x: 0, y: 0, w: 0, h: 0 };
     return {
@@ -313,12 +313,12 @@ function looks(card: HTMLElement) {
     bg: rgba(look.backgroundColor),
     border: rgba(look.borderTopColor),
     borderW: parseFloat(look.borderTopWidth) || 1,
-    name: rgba(name ? getComputedStyle(name).color : "rgb(38,139,210)"),
-    detail: rgba(detail ? getComputedStyle(detail).color : "rgb(131,148,150)"),
+    name: rgba(name ? getComputedStyle(name).color : "rgb(127,187,179)"),
+    detail: rgba(detail ? getComputedStyle(detail).color : "rgb(157,169,160)"),
     // the 2D map's node colours (src/site.css, .rc-maps .eu-sysmap)
-    nodeBg: rgba("rgb(38,139,210)"),
-    nodeBorder: rgba("rgb(133,153,0)"),
-    nodeText: rgba("rgb(36,39,45)"),
+    nodeBg: rgba("rgb(127,187,179)"),
+    nodeBorder: rgba("rgb(167,192,128)"),
+    nodeText: rgba("rgb(51,60,67)"),
   };
 }
 type Looks = ReturnType<typeof looks>;

@@ -5,11 +5,11 @@
 
 .rc-levels {
   --eva-telop: "DepartureMono";
-  --eu-accent: #859900;
-  --eu-muted: #839496;
-  --eu-mint: #2aa198;
+  --eu-accent: #a7c080;
+  --eu-muted: #9da9a0;
+  --eu-mint: #83c092;
   /* the disks below the threshold: the home page's green */
-  --eu-alert: #859900;
+  --eu-alert: #a7c080;
   margin: 1.5em 0;
   aspect-ratio: 1070 / 260;
 }
@@ -31,9 +31,9 @@
 .rc-levels .eu-txt-alert { color: var(--eu-alert) !important; }
 .rc-levels .eu-life-head { display: flex; justify-content: space-between; font: 700 12px/1 var(--eva-telop), sans-serif; letter-spacing: 0.08em; color: var(--eu-accent); margin-bottom: 12px; }
 /* the threshold line in the site's dimmer grey (styles.css's code text) */
-.rc-levels .eu-safety-line { position: absolute; inset-inline: -4px; height: 2px; background: #839496; }
+.rc-levels .eu-safety-line { position: absolute; inset-inline: -4px; height: 2px; background: #9da9a0; }
 .rc-levels .eu-life-segs { display: grid; gap: 3px; width: 100%; }
-.rc-levels .eu-life-seg { min-height: 0; background: #160a0a; }
+.rc-levels .eu-life-seg { min-height: 0; background: #293136; }
 .rc-levels .eu-life-seg[data-lit="true"] { background: var(--eu-mint); }
 .rc-levels .eu-life-seg[data-lit="true"][data-bad="true"] { background: var(--eu-alert); }
 .rc-levels .eu-life-lbl { font: 700 11px/1 var(--eva-telop), sans-serif; color: var(--eu-muted); }

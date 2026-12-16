@@ -1,4 +1,4 @@
-/* EVA-UI's connector wall in the site's palette (styles.css, Solarized) and
+/* EVA-UI's connector wall in the site's palette (styles.css, Everforest) and
    DepartureMono, as src/sync.css does for the sync parts: mint seated, red
    severed, orange tabs, yellow wiring and labels, on the page background. */
 .rc-connectors {
@@ -8,16 +8,16 @@
 }
 .rc-connectors .eu-cb-wrap {
   background: transparent;
-  scrollbar-color: #586e75 transparent;
+  scrollbar-color: #859289 transparent;
 }
 .rc-connectors .eu-cb {
-  --cb-on: #2aa198;
-  --cb-off: #dc322f;
-  --cb-tab: #cb4b16;
-  --cb-trace: #b58900;
-  --cb-trace-red: #dc322f;
-  --cb-text: #cb4b16;
-  --cb-plate: #dc322f;
+  --cb-on: #83c092;
+  --cb-off: #e67e80;
+  --cb-tab: #e69875;
+  --cb-trace: #dbbc7f;
+  --cb-trace-red: #e67e80;
+  --cb-text: #e69875;
+  --cb-plate: #e67e80;
 }
 
 

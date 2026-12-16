@@ -6,23 +6,26 @@
     font-display: swap;
 }
 
+/* The site's palette is Everforest Dark Soft, as c12's: bg0 #333c43 under
+   everything, grey2 #9da9a0 for text, fg #d3c6aa for links and code, green
+   #a7c080 for frames and highlights. */
 :root {
     color-scheme: dark;
-    background-color: #24272d;
-    color: #93a1a1;
+    background-color: #333c43;
+    color: #9da9a0;
 }
 
 body {
     font-family: 'DepartureMono';
 }
 
-/* Solarized base1, the body text's colour. */
+/* Everforest grey2, the body text's colour. */
 :is(h1, h2, h3, h4, h5, h6):not(:has(.section-link)) {
-    color: #93a1a1;
+    color: #9da9a0;
 }
 
 a {
-    color: #fdf6e3;
+    color: #d3c6aa;
     text-decoration: none;
 }
 
@@ -173,32 +176,32 @@ pre, code {
 }
 
 /* Code looks like an unfocused c12 terminal pane: the terminal background
-   (#24272d), Solarized Dark text, and a 1px outline in Solarized base00 with
+   (#333c43), Everforest text, and a 1px outline in Everforest grey0 with
    the pane's 8px corners. */
 #content > pre {
     box-sizing: border-box;
     padding: 12px 16px;
     overflow-x: auto;
-    background: #24272d;
-    color: #839496;
-    border: 1px solid #657b83;
+    background: #333c43;
+    color: #d3c6aa;
+    border: 1px solid #7a8478;
     border-radius: 8px;
 }
 
-/* highlight.js: soma (js/soma.js) and typescript, in Solarized accents */
-.hljs-comment { color: #586e75; }
-.hljs-keyword { color: #859900; }
-.hljs-built_in { color: #dc322f; }
-.hljs-type, .hljs-attr { color: #b58900; }
-.hljs-title.function_, .hljs-title { color: #268bd2; }
-.hljs-string { color: #2aa198; }
-.hljs-number, .hljs-literal, .hljs-meta { color: #d33682; }
-.hljs-operator { color: #93a1a1; }
+/* highlight.js: soma (js/soma.js) and typescript, in Everforest accents */
+.hljs-comment { color: #859289; }
+.hljs-keyword { color: #a7c080; }
+.hljs-built_in { color: #e67e80; }
+.hljs-type, .hljs-attr { color: #dbbc7f; }
+.hljs-title.function_, .hljs-title { color: #7fbbb3; }
+.hljs-string { color: #83c092; }
+.hljs-number, .hljs-literal, .hljs-meta { color: #d699b6; }
+.hljs-operator { color: #d3c6aa; }
 
 p code {
-    background: #24272d;
-    color: #839496;
-    border: 1px solid #657b83;
+    background: #333c43;
+    color: #d3c6aa;
+    border: 1px solid #7a8478;
     padding: 0 4px;
     border-radius: 4px;
 }
@@ -214,19 +217,19 @@ p code {
 blockquote {
     margin-inline: 0;
     padding-inline-start: 1em;
-    border-left: 2px solid lightgrey;
+    border-left: 2px solid #859289;
 }
 
 /* js/hex-loader.js (every page): the field covers the page while it spreads, then
    fades. EVA-UI's Hex Field chrome (bands, label plate) in the site's
-   palette: the field in the accent blue, the chrome in Solarized green. */
+   palette: the field in the accent blue, the chrome in Everforest green. */
 .hex-loader {
     position: fixed;
     inset: 0;
     z-index: 1000;
     display: flex;
     flex-direction: column;
-    background: #24272d;
+    background: #333c43;
     cursor: pointer;
     user-select: none;
     transition: opacity 500ms ease;
@@ -240,9 +243,9 @@ blockquote {
 /* caution bands: green and background stripes between green rules */
 .hex-loader-band {
     flex: 0 0 28px;
-    border-block: 2px solid #859900;
-    background: repeating-linear-gradient(-62deg, #859900 0 13px, #24272d 13px 25px);
-    box-shadow: inset 0 0 10px rgba(133, 153, 0, 0.35);
+    border-block: 2px solid #a7c080;
+    background: repeating-linear-gradient(-62deg, #a7c080 0 13px, #333c43 13px 25px);
+    box-shadow: inset 0 0 10px rgba(167, 192, 128, 0.35);
 }
 
 .hex-loader-band:first-child { border-top: 0; }
@@ -270,25 +273,25 @@ blockquote {
     transform: translateX(-50%);
     width: min(76%, 320px);
     padding: 4px;
-    border: 2px solid #859900;
+    border: 2px solid #a7c080;
     border-radius: 10px;
-    background: rgba(36, 39, 45, 0.72);
-    box-shadow: 0 0 14px rgba(133, 153, 0, 0.45), inset 0 0 10px rgba(133, 153, 0, 0.18);
+    background: rgba(51, 60, 67, 0.72);
+    box-shadow: 0 0 14px rgba(167, 192, 128, 0.45), inset 0 0 10px rgba(167, 192, 128, 0.18);
 }
 
 .hex-loader-plate-inner {
-    border: 2px solid #859900;
+    border: 2px solid #a7c080;
     border-radius: 6px;
     padding: 8px 12px 9px;
-    color: #93a1a1;
-    text-shadow: 0 0 8px rgba(133, 153, 0, 0.45);
+    color: #9da9a0;
+    text-shadow: 0 0 8px rgba(167, 192, 128, 0.45);
     white-space: nowrap;
 }
 
 .hex-loader-title {
     font-size: clamp(20px, 3vw, 28px);
     line-height: 1;
-    color: #fdf6e3;
+    color: #d3c6aa;
 }
 
 .hex-loader-subtitle {
@@ -326,7 +329,7 @@ blockquote {
     font-family: inherit;
 }
 
-.info-toggle[aria-expanded="true"] { color: #859900; }
+.info-toggle[aria-expanded="true"] { color: #a7c080; }
 
 /* EVA-UI's Tooltip in the site's palette: a dark slab under the icon
    with a green frame, on hover and keyboard focus. */
@@ -337,9 +340,9 @@ blockquote {
     top: calc(100% + 6px);
     right: 0;
     padding: 0.35em 0.7em;
-    border: 1px solid #859900;
-    background: #24272d;
-    color: #859900;
+    border: 1px solid #a7c080;
+    background: #333c43;
+    color: #a7c080;
     font-size: 12px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -409,11 +412,11 @@ html[data-homeward] .header-actions > .stack-toggle {
 
 /* EVA-UI's Accordion (https://www.ff.bio/ui/evangelion/components/accordion,
    MIT License) as native <details> elements sharing a name, so one opens
-   at a time without JavaScript; in the site's palette, Solarized green
+   at a time without JavaScript; in the site's palette, Everforest green
    for the accent. */
 .eu-accordion {
     margin: 1.5em 0;
-    border: 2px solid rgba(133, 153, 0, 0.5);
+    border: 2px solid rgba(167, 192, 128, 0.5);
 }
 
 /* As a popover it floats over the page under the info icon, across the
@@ -426,14 +429,14 @@ html[data-homeward] .header-actions > .stack-toggle {
     padding: 0;
     max-height: calc(100vh - 2em);
     overflow: auto;
-    background: #24272d;
+    background: #333c43;
     color: inherit;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
 .eu-accordion[popover]::backdrop { background: rgba(0, 0, 0, 0.25); }
 
-.eu-acc-item { border-bottom: 1px solid rgba(133, 153, 0, 0.24); }
+.eu-acc-item { border-bottom: 1px solid rgba(167, 192, 128, 0.24); }
 .eu-acc-item:last-child { border-bottom: 0; }
 
 .eu-acc-trigger {
@@ -442,7 +445,7 @@ html[data-homeward] .header-actions > .stack-toggle {
     align-items: center;
     gap: 10px;
     padding: 12px 14px;
-    color: #93a1a1;
+    color: #9da9a0;
     font-size: 16px;
     line-height: 1.1;
     letter-spacing: 0.05em;
@@ -455,17 +458,17 @@ html[data-homeward] .header-actions > .stack-toggle {
 .eu-acc-trigger::-webkit-details-marker { display: none; }
 .eu-acc-trigger:active { scale: 0.99; }
 
-.eu-acc-num { font-size: 12px; color: #859900; }
+.eu-acc-num { font-size: 12px; color: #a7c080; }
 
 .eu-acc-chevron {
-    color: #859900;
+    color: #a7c080;
     font-size: 13px;
     transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .eu-acc-item[open] > .eu-acc-trigger {
-    background: rgba(133, 153, 0, 0.08);
-    color: #859900;
+    background: rgba(167, 192, 128, 0.08);
+    color: #a7c080;
 }
 
 .eu-acc-item[open] .eu-acc-chevron { transform: rotate(90deg); }
@@ -473,8 +476,8 @@ html[data-homeward] .header-actions > .stack-toggle {
 .eu-acc-panel {
     padding: 12px 14px 14px 52px;
     line-height: 1.55;
-    color: #839496;
-    border-top: 1px solid rgba(133, 153, 0, 0.24);
+    color: #9da9a0;
+    border-top: 1px solid rgba(167, 192, 128, 0.24);
 }
 
 @media (prefers-reduced-motion: reduce) {

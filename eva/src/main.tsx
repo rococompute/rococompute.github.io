@@ -143,12 +143,12 @@ function ProjectMaps() {
 // can be seen stand on screen, each with its colour (TOPO_SKIN.original's
 // tones), once its terrain is in; null until then, or when 3D isn't showing.
 const TONES: Record<string, string> = {
-  blue: "#268bd2",
-  mint: "#2aa198",
-  yellow: "#b58900",
-  orange: "#cb4b16",
-  violet: "#6c71c4",
-  magenta: "#d33682",
+  blue: "#7fbbb3",
+  mint: "#83c092",
+  yellow: "#dbbc7f",
+  orange: "#e69875",
+  violet: "#d699b6",
+  magenta: "#e67e80",
 };
 declare global {
   interface Window {
