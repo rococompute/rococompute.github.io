@@ -30,13 +30,16 @@
           <button class="info-toggle" type="button" popovertarget="about" aria-expanded="false" aria-label="What is this?" data-tip="What is this?">
             <span class="ph ph-info" aria-hidden="true"></span>
           </button>
+          <button class="stack-toggle" type="button" aria-controls="stack" aria-expanded="false" aria-label="The stack" data-tip="The stack">
+            <span class="ph ph-map-trifold" aria-hidden="true"></span>
+          </button>
           <a class="github-link" href="https://github.com/rococompute/market" aria-label="Market on GitHub">
             <span class="ph ph-github-logo" aria-hidden="true"></span>
           </a>
         </div>
       </header>
       <script src="/js/about.js"></script>
-      <div id="stack" class="rc-stack"></div>
+      <div class="stack-drawer"><div class="stack-drawer-in"><div id="stack" class="rc-stack"></div></div></div>
       <script>window.rcSwitchArrive?.()</script>
       <h2 id="concepts"><a class="section-link" href="#concepts">Concepts</a></h2>
       <p>Which model is the best at architecture design? Which model is the best at implementing frontend code? Which model is the best at &lt;insert subject&gt;? The answers to each of these questions change over time as folks work on post-training, harnesses, or other ways of dialing models&apos; capabilities. The solution people found for coordinating talent and labor is a market. Why not do the same with agents?</p>

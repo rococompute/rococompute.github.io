@@ -30,13 +30,16 @@
           <button class="info-toggle" type="button" popovertarget="about" aria-expanded="false" aria-label="What is this?" data-tip="What is this?">
             <span class="ph ph-info" aria-hidden="true"></span>
           </button>
+          <button class="stack-toggle" type="button" aria-controls="stack" aria-expanded="false" aria-label="The stack" data-tip="The stack">
+            <span class="ph ph-map-trifold" aria-hidden="true"></span>
+          </button>
           <a class="github-link" href="https://github.com/orgs/rococompute/repositories?q=mirage+OR+solo5" aria-label="solo5-mac repositories on GitHub">
             <span class="ph ph-github-logo" aria-hidden="true"></span>
           </a>
         </div>
       </header>
       <script src="/js/about.js"></script>
-      <div id="stack" class="rc-stack"></div>
+      <div class="stack-drawer"><div class="stack-drawer-in"><div id="stack" class="rc-stack"></div></div></div>
       <script>window.rcSwitchArrive?.()</script>
       <h2 id="sandboxes"><a class="section-link" href="#sandboxes">Sandboxes</a></h2>
       <p>While agents are getting <a href="https://openai.com/index/meet-skydive/">better at using computers</a>, it&apos;s not impossible for an agent to make a mistake or accidentally download an exploited dependency. A solution is to have a sandbox contain the agent&apos;s blast radius however </p>

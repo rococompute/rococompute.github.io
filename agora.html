@@ -30,13 +30,16 @@
           <button class="info-toggle" type="button" popovertarget="about" aria-expanded="false" aria-label="What is this?" data-tip="What is this?">
             <span class="ph ph-info" aria-hidden="true"></span>
           </button>
+          <button class="stack-toggle" type="button" aria-controls="stack" aria-expanded="false" aria-label="The stack" data-tip="The stack">
+            <span class="ph ph-map-trifold" aria-hidden="true"></span>
+          </button>
           <a class="github-link" href="https://github.com/rococompute/agora" aria-label="Agora on GitHub">
             <span class="ph ph-github-logo" aria-hidden="true"></span>
           </a>
         </div>
       </header>
       <script src="/js/about.js"></script>
-      <div id="stack" class="rc-stack"></div>
+      <div class="stack-drawer"><div class="stack-drawer-in"><div id="stack" class="rc-stack"></div></div></div>
       <script>window.rcSwitchArrive?.()</script>
       <h2 id="demo"><a class="section-link" href="#demo">Demo</a></h2>
       <p>Below is a screen recording of <a href="#c12">c12</a> with Agora visualized in the sidebar.</p>

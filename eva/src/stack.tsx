@@ -17,6 +17,10 @@
 // to the other: the stack hands it its drawing and clock (window.rcStackSave),
 // so it carries on there as it was (window.rcStackClock).
 //
+// The page keeps it put away until its header's map icon opens it
+// (js/project-page.js, styles.css's .stack-drawer); it isn't redrawn while
+// out of sight, its clock running on.
+//
 // The middle layer is three series, each its layer's thickness over its
 // own third and nothing elsewhere; the chart's lines, in the page's
 // background colour, are the gaps between layers. The chart fills only the
@@ -148,7 +152,8 @@ function Stack() {
     let raf = 0;
     const start = performance.now() - clock0() * 1000;
     const frame = (now: number) => {
-      setT((now - start) / 1000);
+      // put away (styles.css's .stack-drawer), there is nothing to redraw
+      if (root?.checkVisibility?.({ visibilityProperty: true }) !== false) setT((now - start) / 1000);
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);

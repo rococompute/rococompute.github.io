@@ -34,13 +34,16 @@
           <button class="info-toggle" type="button" popovertarget="about" aria-expanded="false" aria-label="What is this?" data-tip="What is this?">
             <span class="ph ph-info" aria-hidden="true"></span>
           </button>
+          <button class="stack-toggle" type="button" aria-controls="stack" aria-expanded="false" aria-label="The stack" data-tip="The stack">
+            <span class="ph ph-map-trifold" aria-hidden="true"></span>
+          </button>
           <a class="github-link" href="https://github.com/rococompute/soma" aria-label="Soma on GitHub">
             <span class="ph ph-github-logo" aria-hidden="true"></span>
           </a>
         </div>
       </header>
       <script src="/js/about.js"></script>
-      <div id="stack" class="rc-stack"></div>
+      <div class="stack-drawer"><div class="stack-drawer-in"><div id="stack" class="rc-stack"></div></div></div>
       <script>window.rcSwitchArrive?.()</script>
       <h2 id="context"><a class="section-link" href="#context">Context</a></h2>
       <p>Dynamically typed languages, where you don't tell the computer whether a variable is a number or a string, are good for expressiveness and readability. However, being sure of certain behaviors requires tools like static analysis in your application code or representing abstracted states with formal verification. Eventually, the repo looks less like the codification of business logic and more like a salad of microservices, which defeats the original benefit of an expressive language.</p>

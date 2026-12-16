@@ -1,5 +1,5 @@
 // "What is this?": the popover the info icon in every page's header opens
-// (<button class="info-toggle" popovertarget="about">, in each page beside
+// (<button class="info-toggle" popovertarget="about">, in each page by
 // the octocat; styles.css styles both). On a project page with a short
 // answer of its own (BLURBS, by the page's path), it shows that; elsewhere,
 // the site's short, medium and long answers, as EVA-UI's

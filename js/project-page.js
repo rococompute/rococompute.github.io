@@ -15,6 +15,10 @@
 // clock, in sessionStorage, "rc-stack-snap"; no loading screen), slides
 // its icon and name out of the caret as its page unfurls under the stack.
 //
+// The stack is put away until the header's map icon (.stack-toggle) opens it:
+// <html data-stack-open>, which styles.css animates. A page starts with it
+// put away, but for one reached by the stack, which keeps it open.
+//
 // Load it in <head>, without defer: it marks <html data-arriving> before the
 // page draws, and styles.css keeps everything under the title unseen until
 // the page is laid out (under the stack too, coming by the stack:
@@ -44,6 +48,7 @@
   } catch {}
   if ((arriving || switching) && !reduce.matches) root.dataset.arriving = "";
   if (switching && !reduce.matches) root.dataset.switching = "";
+  if (switching) root.dataset.stackOpen = "";
 
   /** The title's icon and name in a span of their own that slides, clipped
    *  at the caret: { inner, away } (away: px to slide it out of sight), or
@@ -135,6 +140,23 @@
     const unmask = () => (content.style.maskImage = content.style.webkitMaskImage = "");
 
     const stack = document.getElementById("stack");
+    const toggle = header.querySelector(".stack-toggle");
+    const told = () => toggle?.setAttribute("aria-expanded", String(root.hasAttribute("data-stack-open")));
+    told();
+    toggle?.addEventListener("click", () => {
+      root.toggleAttribute("data-stack-open");
+      told();
+    });
+    // with reduced motion the stack's links go as usual (eva/src/stack.tsx):
+    // the next page still opens with its stack out
+    stack?.addEventListener("click", (e) => {
+      if (!reduce.matches || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!e.target.closest("a[href]")) return;
+      try {
+        sessionStorage.setItem("rc-switch", "");
+      } catch {}
+    });
+
     if (root.hasAttribute("data-arriving")) {
       const by = root.hasAttribute("data-switching") ? stack : null;
       const { hidden, shown, under } = ends(content, header, by);
@@ -176,6 +198,7 @@
       e.preventDefault();
       if (leaving) return;
       leaving = true;
+      root.dataset.homeward = "";
       const { hidden, shown } = ends(content, header);
       await sweep(content, shown, hidden, (t) => t ** 3);
       const rest = document.createElement("div");
@@ -189,6 +212,7 @@
     addEventListener("pageshow", (e) => {
       if (!e.persisted || !leaving) return;
       leaving = false;
+      delete root.dataset.homeward;
       unmask();
       leavingSlot?.undo();
       leavingSlot = null;
