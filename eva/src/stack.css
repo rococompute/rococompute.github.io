@@ -4,7 +4,7 @@
    page's own part filled, the others outlined, filling half way under the
    pointer; the chart's lines in the page's background, as the gaps between
    parts; labels in DepartureMono, in the background colour on the filled
-   part and in their colours elsewhere (white under the pointer, the site's
+   part and in their colours elsewhere (base3 under the pointer, the site's
    link colour). No card, grid, ticks, tooltip or cursor. */
 @import "./components/evangelion/styles/evangelion-area-chart.css";
 
@@ -81,7 +81,7 @@ a.rc-stack-part[href]:not([data-here]):is(:hover, :focus-visible) .rc-stack-shap
 }
 /* the ripple from where a part was clicked, inside the part */
 .rc-stack-ripple {
-  fill: #fff;
+  fill: #fdf6e3;
   transform-box: fill-box;
   transform-origin: center;
   pointer-events: none;
@@ -104,6 +104,6 @@ a.rc-stack-part { text-decoration: none; }
 }
 .rc-stack-part[data-here] .rc-stack-label { fill: #24272d; }
 a.rc-stack-part[href]:not([data-here]):is(:hover, :focus-visible) .rc-stack-label {
-  fill: #fff;
+  fill: #fdf6e3;
   transition-duration: 150ms;
 }

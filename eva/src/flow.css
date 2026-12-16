@@ -22,6 +22,7 @@
   --eu-flow-red-ink: #859900;
   --eu-flow-red-line: #859900;
   --eu-flow-red-glow: rgba(133, 153, 0, 0.45);
+  --eu-flow-strike: #fdf6e3;
   background: transparent;
 }
 .rc-flow .eu-flow::after { display: none; }

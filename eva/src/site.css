@@ -47,7 +47,7 @@
   --sm-off: #24272d;
   --sm-off-line: #586e75;
   --sm-off-ink: #839496;
-  --sm-select: #ffffff;
+  --sm-select: #fdf6e3;
 }
 
 .rc-maps .eu-tm {
@@ -71,9 +71,9 @@
   color: #839496;
 }
 
-/* The 2D map's "click here to learn more" link: white like the page's links. */
+/* The 2D map's "click here to learn more" link: base3 like the page's links. */
 .rc-maps .eu-sm-file-link text {
-  fill: #ffffff;
+  fill: #fdf6e3;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -120,7 +120,7 @@
   width: 11px;
   height: 11px;
 }
-.rc-maps .eu-tm-callout[data-link]:hover { border-color: #ffffff; }
+.rc-maps .eu-tm-callout[data-link]:hover { border-color: #fdf6e3; }
 
 /* Each map fills .rc-maps: the 3D stage takes the space under its head, and
    the 2D drawing scales to fit both ways, centred. */
