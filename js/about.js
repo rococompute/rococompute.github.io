@@ -11,6 +11,7 @@
     "/agora.html": `<p>Agora provides a runtime and service for <a href="/kykeon.html">Kykeon</a> unikernels in <a href="/market.html">Market</a> markets.</p>`,
     "/browser.html": `<p>It's <a href="https://github.com/ungoogled-software/ungoogled-chromium">ungoogled-chromium</a> in a <a href="https://github.com/solo5/solo5">solo5</a> unikernel.</p>`,
     "/kykeon.html": `<p>Kykeon is a project for coding agents in <a href="/soma.html">formally verified</a> <a href="/solo5-mac.html">unikernels</a>.</p>`,
+    "/market.html": `<p>Labor market for coordinating agents</p>`,
     "/solo5-mac.html": `<p>To use <a href="https://mirage.io/">MirageOS</a> unikernels on an ARM-based Macbook, some changes were done to <a href="https://github.com/Solo5/solo5">Solo5</a> (a secure environment for running unikernels).</p>`,
     "/soma.html": `<p>Language with gradual dependent types</p>`,
   };
