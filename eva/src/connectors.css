@@ -1,9 +1,9 @@
 /* EVA-UI's connector wall in the site's palette (styles.css, Everforest) and
-   DepartureMono, as src/sync.css does for the sync parts: mint seated, red
+   Ioskeley Mono, as src/sync.css does for the sync parts: mint seated, red
    severed, orange tabs, yellow wiring and labels, on the page background. */
 .rc-connectors {
-  --eva-telop: "DepartureMono";
-  --eva-mono: "DepartureMono";
+  --eva-telop: "Ioskeley Mono";
+  --eva-mono: "Ioskeley Mono";
   margin: 1.5em 0;
 }
 .rc-connectors .eu-cb-wrap {

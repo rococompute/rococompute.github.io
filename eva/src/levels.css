@@ -1,10 +1,10 @@
-/* EVA-UI's level bars in the site's palette and DepartureMono (src/site.css
+/* EVA-UI's level bars in the site's palette and Ioskeley Mono (src/site.css
    does the same for the maps), plus the rules from EVA-UI's base stylesheet
    (evangelion.css) that the level bars use, which the site doesn't load. */
 @import "./components/evangelion/styles/evangelion-meter.css";
 
 .rc-levels {
-  --eva-telop: "DepartureMono";
+  --eva-telop: "Ioskeley Mono";
   --eu-accent: #a7c080;
   --eu-muted: #9da9a0;
   --eu-mint: #83c092;

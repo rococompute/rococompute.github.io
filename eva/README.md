@@ -96,7 +96,9 @@ topographic map with Three.js, only once 3D is chosen).
   `../js/eva/eva-levels.*`, `eva-stack.*`, `eva-strips.*`, `eva-wave.*`,
   `eva-scope.*`, `eva-connectors.*` and `eva-flow.*` with a shared React chunk (`eva-pages-*`), so those pages don't load the maps.
 - `src/site.css` sets EVA-UI's colour and font variables to the site's
-  palette and DepartureMono.
+  palette and DepartureMono. The stack keeps DepartureMono too; the widgets
+  at the foot of the project pages are in Ioskeley Mono, like the text above
+  them (`../styles.css`).
 - `src/components/evangelion/` is EVA-UI's source as its shadcn registry
   ships it (https://www.ff.bio/ui/evangelion, MIT License), with two
   changes: `TOPO_SKIN.original` in `topo-map.tsx` carries the site's

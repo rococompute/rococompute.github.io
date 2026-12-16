@@ -1,5 +1,5 @@
 /* EVA-UI's sync parts (src/strips.tsx, src/scope.tsx) in the site's palette
-   (styles.css, Everforest) and DepartureMono: green frame, body-text ink and
+   (styles.css, Everforest) and Ioskeley Mono: green frame, body-text ink and
    reference, mint lock band and tags, yellow traces, orange drift, red out
    of phase. Each page's widget sits in a .rc-sync container.
    EVA-UI's own sync stylesheet is imported here too: sync/model.ts imports
@@ -7,9 +7,9 @@
    neither page loads. */
 @import "./components/evangelion/styles/evangelion-sync.css";
 .rc-sync {
-  --eva-telop: "DepartureMono";
-  --eva-mono: "DepartureMono";
-  --eva-display: "DepartureMono";
+  --eva-telop: "Ioskeley Mono";
+  --eva-mono: "Ioskeley Mono";
+  --eva-display: "Ioskeley Mono";
   margin: 1.5em 0;
 }
 .rc-sync .eu-sync-part {
