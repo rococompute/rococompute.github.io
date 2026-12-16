@@ -7,7 +7,7 @@
 //   3. the 3D map fades away as the cards, where they are, take the 2D map's
 //      node form: its size, cut corner, blue fill, dark text, green
 //      border, and its text (the icon and name growing into the node's,
-//      centred, the detail line giving way to the node's note); then they
+//      the detail line giving way to the node's note); then they
 //      move to their nodes;
 //   4. the nodes show in their place and the rest of the 2D map fades in.
 // 2D → 3D runs the other way, also changing shape before moving: the rest
@@ -69,12 +69,10 @@ interface Card {
   size: { w: number; h: number };
   text: { w: number; h: number; left: number; top: number };
   /** the parts of its text that become the node's, where they sit in the
-   *  3D card (from its top left), and the name's size in pixels and width
-   *  with the node's letter-spacing */
+   *  3D card (from its top left), and the name's size in pixels */
   parts: { icon: SVGSVGElement | null; name: HTMLElement; detail: HTMLElement };
   at: { icon: Box | null; name: Box; detail: Box };
   nameFs: number;
-  nameW: number;
   /** the node's note, copied in as the card's detail gives way to it */
   note: SVGSVGElement;
   noteG: SVGGElement;
@@ -280,7 +278,6 @@ function build(): { layer: HTMLElement; cards: Card[] } {
       parts,
       at: { icon: null, name: zero, detail: zero },
       nameFs: 12,
-      nameW: 0,
       note,
       noteG,
       noted: false,
@@ -296,10 +293,6 @@ function build(): { layer: HTMLElement; cards: Card[] } {
     const { icon, name, detail } = c.parts;
     c.at = { icon: icon ? at(icon) : null, name: at(name), detail: at(detail) };
     c.nameFs = parseFloat(getComputedStyle(name).fontSize) || 12;
-    // its width with the node's letter-spacing (system-map: 0.04em)
-    name.style.letterSpacing = "0.04em";
-    c.nameW = name.getBoundingClientRect().width;
-    name.style.removeProperty("letter-spacing");
   }
   return { layer, cards };
 }
@@ -364,7 +357,8 @@ function plain(c: Card, box: Box, own: boolean) {
 
 /** The card's text `k` of the way from a 3D card's (0) to its node's (1),
  *  in the card's box `b` (border `bw`): the icon and name move and grow to
- *  the node's, centred, and the detail line gives way to the node's note. */
+ *  the node's, and the detail line gives way to the node's note. Both are
+ *  left-aligned, so each part goes by its left edge. */
 function text(c: Card, k: number, b?: Box, to?: Node, bw = 0) {
   const { icon, name, detail } = c.parts;
   const T = to?.text;
@@ -376,23 +370,20 @@ function text(c: Card, k: number, b?: Box, to?: Node, bw = 0) {
     return;
   }
   const box = to.box;
-  // the node's text sits in its box as the card's (now `b`) will, middle
-  // to middle
-  const dx = (b.w - box.w) / 2;
+  // the node's text sits in its box as the card's (now `b`) will: from the
+  // left edge across, middle to middle down
   const dy = (b.h - box.h) / 2;
-  const move = (e: HTMLElement | SVGSVGElement, from: Box, goal: Box, scale: number, w1 = from.w) => {
+  const move = (e: HTMLElement | SVGSVGElement, from: Box, goal: Box, scale: number) => {
     const s = lerp(1, scale, k);
-    const w = lerp(from.w, w1, k) * s;
     const h = from.h * s;
-    const cx = lerp(from.x + from.w / 2, goal.x + dx + goal.w / 2, k);
     const cy = lerp(from.y + from.h / 2, goal.y + dy + goal.h / 2, k);
-    e.style.transform = `translate(${(cx - w / 2 - from.x).toFixed(2)}px, ${(cy - h / 2 - from.y).toFixed(2)}px) scale(${s.toFixed(4)})`;
+    e.style.transform = `translate(${((goal.x - from.x) * k).toFixed(2)}px, ${(cy - h / 2 - from.y).toFixed(2)}px) scale(${s.toFixed(4)})`;
   };
   if (icon && c.at.icon && T.icon) move(icon, c.at.icon, T.icon, T.icon.h / c.at.icon.h);
   if (T.name && T.nameFs) {
     const scale = T.nameFs / c.nameFs;
     name.style.letterSpacing = `${lerp(0.08, 0.04, k).toFixed(4)}em`;
-    move(name, c.at.name, T.name, scale, c.nameW);
+    move(name, c.at.name, T.name, scale);
   }
   if (T.note) move(detail, c.at.detail, T.note, 1);
   detail.style.opacity = String(1 - k);
@@ -411,7 +402,7 @@ function text(c: Card, k: number, b?: Box, to?: Node, bw = 0) {
   }
   const m = T.ctm;
   c.note.style.left = c.note.style.top = `${-bw}px`;
-  c.noteG.setAttribute("transform", `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e - box.x + dx} ${m.f - box.y + dy})`);
+  c.noteG.setAttribute("transform", `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e - box.x} ${m.f - box.y + dy})`);
   c.note.style.opacity = String(0.8 * k);
 }
 

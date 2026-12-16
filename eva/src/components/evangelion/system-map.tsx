@@ -311,10 +311,12 @@ function layoutTriad(data: EvaSystemMapData, compact: boolean): Layout {
 // side margin for notes, wide enough to clear a cut corner
 const NOTE_PAD = 30;
 const NOTE_LEAD = 1.3;
+/** the note's text stays this far from a cut corner */
+const NOTE_CLEAR = 6;
 const noteFsOf = (fs: number) => Math.max(8.5, fs * 0.74);
-/** greedy word wrap by the site font's advance (0.676 em with letter-spacing) */
+/** greedy word wrap by the note font's advance (Ioskeley Mono: 0.6 em, plus the 0.04 em letter-spacing) */
 function wrapNote(note: string, width: number, fs: number): string[] {
-  const per = Math.max(4, Math.floor(width / (fs * 0.676)));
+  const per = Math.max(4, Math.floor(width / (fs * 0.64)));
   const lines: string[] = [];
   for (const word of note.split(/\s+/).filter(Boolean)) {
     const last = lines[lines.length - 1];
@@ -935,7 +937,8 @@ export function EvaSystemMap({
           const big = L.kind === "triad";
           const hasValue = !!n.value && p.h >= p.fs * 2.3;
           // rococompute.github.io: with a note, the label and the note's
-          // lines are centred together as one block (cap heights ~0.72 em)
+          // lines are centred up and down together as one block (cap heights
+          // ~0.72 em), and all start at one left edge (textX, below)
           const noteFs = noteFsOf(p.fs);
           const noteLines = n.note ? wrapNote(n.note, p.w - NOTE_PAD, noteFs) : [];
           const noteGap = p.fs * 0.6;
@@ -946,6 +949,17 @@ export function EvaSystemMap({
           const vfs = big ? 12 : Math.max(8.5, p.fs * 0.74);
           // the label sits off any cut corner so it reads centred in the solid part
           const lift = big && p.cuts.length === 1 ? (p.cuts[0].startsWith("t") ? p.h * 0.1 : -p.h * 0.1) : 0;
+          // that edge is the node's left padding, or further in where a cut
+          // corner would reach the top or bottom line
+          const cutIn = (corner: Corner, depth: number) => (p.cuts.includes(corner) ? p.cut - depth + NOTE_CLEAR : 0);
+          const textX = noteLines.length
+            ? p.x - p.w / 2 +
+              Math.max(
+                NOTE_PAD / 2,
+                cutIn("tl", ly - p.fs * 0.94 - (p.y - p.h / 2)),
+                cutIn("bl", p.y + p.h / 2 - (p.y + block / 2 + noteFs * 0.2)),
+              )
+            : undefined;
           const blocks =
             p.status === "fail" && big
               ? Array.from({ length: 9 }, (_, i) => {
@@ -999,16 +1013,16 @@ export function EvaSystemMap({
               )}
               {(() => {
                 // rococompute.github.io: with an icon, the icon and the label to
-                // its right are centred together. Label width is estimated from the site font's
+                // its right are centred together, or start at textX. Label width is estimated from the site font's
                 // advance (DepartureMono: 0.636 em) plus the 0.04 em letter-spacing.
                 const label = fit(name, p.w - 12, p.fs);
                 if (!n.icon) {
                   return (
                     <text
                       className="eu-sm-slab-label"
-                      x={f1(p.x)}
+                      x={f1(textX ?? p.x)}
                       y={f1(ly + lift)}
-                      textAnchor="middle"
+                      textAnchor={textX === undefined ? "middle" : "start"}
                       style={{ "--fs": p.fs } as CSSProperties}
                     >
                       {label}
@@ -1018,7 +1032,7 @@ export function EvaSystemMap({
                 const size = p.fs * 1.15;
                 const gap = p.fs * 0.45;
                 const labelW = label.length * p.fs * 0.676;
-                const left = p.x - (size + gap + labelW) / 2;
+                const left = textX ?? p.x - (size + gap + labelW) / 2;
                 const top = ly + lift - p.fs * 0.36 - size / 2;
                 return (
                   <>
@@ -1043,9 +1057,8 @@ export function EvaSystemMap({
                 <text
                   key={i}
                   className="eu-sm-slab-value eu-sm-slab-note"
-                  x={f1(p.x)}
+                  x={f1(textX ?? p.x)}
                   y={f1(ly + lift + noteGap + noteFs * 0.72 + i * noteFs * NOTE_LEAD)}
-                  textAnchor="middle"
                   style={{ "--fs": noteFs } as CSSProperties}
                 >
                   {line}

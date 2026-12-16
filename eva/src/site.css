@@ -1,6 +1,7 @@
 /* EVA-UI's maps in the site's palette (styles.css): the page background, the
    accent blue, Everforest green for frames and accents, Everforest tones for
-   status, the body greys for text, DepartureMono for every face. */
+   status, the body greys for text, DepartureMono for every face but the
+   projects' descriptions (below). */
 .rc-maps {
   --eva-telop: "DepartureMono";
   --eva-mono: "DepartureMono";
@@ -121,6 +122,11 @@
   height: 11px;
 }
 .rc-maps .eu-tm-callout[data-link]:hover { border-color: #d3c6aa; }
+
+/* A project's description, on its 3D card (the flight's copies too) and its
+   2D node, in Ioskeley Mono as the project pages' text. */
+.rc-maps .eu-tm-callout-detail,
+.rc-maps .eu-sm-slab-note { font-family: "Ioskeley Mono", monospace; }
 
 /* Each map fills .rc-maps: the 3D stage takes the space under its head, and
    the 2D drawing scales to fit both ways, centred. */
